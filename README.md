@@ -33,19 +33,28 @@ If a number appears in a result, it should be traceable to a single line.
 
 ## Package structure
 
+```text
 nuclere/
 ├── src/
-│   ├── NuclearData.jl
-│   ├── HadronicData.jl
-│   ├── QuarkCouplings.jl
-│   ├── NuclearResponse.jl
+│   ├── nuclear_data.jl
+│   ├── hadronic_data.jl
+│   ├── quark_couplings.jl
+│   ├── nuclear_response.jl
 │   └── form_factors/
-│       └── weak_form_factor.jl
+│       ├── pure_SM.jl
+│       ├── CEvNS_EFT.jl
+│       ├── WIMP_EFT.jl
+│       └── approx_templates.jl
 │
 ├── src/data/
 │   ├── nuclear_data.toml
 │   ├── hadronic_data.toml
 │   └── quark_couplings.toml
+│
+├── Project.toml
+├── README.md
+└── LICENSE
+```
 
 ---
 
