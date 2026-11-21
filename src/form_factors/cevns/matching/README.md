@@ -1,17 +1,17 @@
 # CEvNS Matching Layer
 
-Quark-to-nucleon coupling matching for CoEvNS calculations in nuclere.jl.
+Quark-to-nucleon coupling matching for CEvNS calculations in nuclere.jl.
 
 ## Overview
 
-This module provides a clean separation between:
-- **Matching**: Converting quark-level couplings to nucleon level (this module)
-- **Form Factors**: Converting nucleon couplings to observables (parent directory)
+This module separates quark-to-nucleon conversion from form factor calculations:
+- **Matching**: Converts quark-level couplings to nucleon level (this module)
+- **Form Factors**: Converts nucleon couplings to observables (parent directory)
 
-This separation enables users to:
-- Customize matching physics without touching form factor code
-- Use different matching prescriptions for the same observables
-- Extend with new matching models without modifying existing code
+This separation enables:
+- Customizable matching physics independent of form factor implementation
+- Use of different matching prescriptions with identical observables
+- User-defined matching models without code modification
 
 ## Quick Start
 
@@ -62,7 +62,7 @@ result = config.response((CAu=1.0, CAd=1.0, CAs=0.0))
 
 ## Module Structure
 
-### `matching.jl` (Coordinator)
+### matching.jl (Coordinator)
 
 Main module that imports and exports matching prescriptions.
 
@@ -73,9 +73,9 @@ module CEvNSMatching
 end
 ```
 
-### `weak_charge_matching.jl`
+### weak_charge_matching.jl
 
-Quark vector couplings → Nucleon weak charges
+Converts quark vector couplings to nucleon-level weak charges.
 
 **Core function**: `weak_charges(; CVu, CVd) → (Qwp, Qwn)`
 
@@ -88,9 +88,9 @@ Quark vector couplings → Nucleon weak charges
 - `configure()` — Integration with form factors
 - `configure_with_errors()` — With uncertainty propagation
 
-### `axial_matching.jl`
+### axial_matching.jl
 
-Quark axial couplings → Nucleon axial couplings
+Converts quark axial couplings to nucleon axial couplings.
 
 **Core function**: `axial_couplings(; CAu, CAd, CAs, Δu_p, Δd_p, Δs_p, Δu_n, Δd_n, Δs_n) → (gAp, gAn)`
 
@@ -246,28 +246,30 @@ Future phase: Optional parameter `use_matching=true/false` in form factor config
 - Configuration APIs for both
 - Support for custom hadronic inputs
 - Type-generic AD-compatible implementations
-- Complete documentation and examples
+- Complete documentation
 
-### TODO (Phase 2 Integration)
+### Next Steps
 - Load quark couplings from registry
-- Load hadronic inputs from registry
-- Integrate with `cevns_form_factors.jl`
-- Add unit tests
-- Add integration tests with form factors
+- Load hadronic inputs from registry  
+- Integration with `cevns_form_factors.jl`
+- Unit and integration testing
 
 ## References
 
-- **Architecture**: See `MATCHING_LAYER_ARCHITECTURE.md` in repository root
-- **Usage Examples**: See `MATCHING_LAYER_USAGE_EXAMPLES.jl` in repository root
-- **Physics**: Check hadronic matrix elements in `src/data/hadronic_data.toml`
+- **Physics Documentation**: See `wiki/physics-guide.md` for nuclear physics background
+- **Architecture and Design**: See `wiki/architecture.md` for overall design principles
+- **Matching Prescription Details**: See docstrings in module source files
+- **Hadronic Matrix Elements**: Data files in `data/hadronic/nucleon/`
 - **Form Factors**: See parent directory `../` for form factor implementations
+- **User Guide**: See `wiki/user-guide.md` for integration examples
 
 ## Questions?
 
-For detailed architecture decisions and design rationale, see:
-- `MATCHING_LAYER_ARCHITECTURE.md` — Full design documentation
-- Module docstrings — High-level overview
-- Function docstrings — Detailed parameter descriptions and physics
+For detailed architecture decisions:
+- Module docstrings contain high-level overview
+- Function docstrings describe parameters and physics
+- See `wiki/architecture.md` for design principles
+- See `wiki/physics-guide.md` for physics background
 
 ## License
 

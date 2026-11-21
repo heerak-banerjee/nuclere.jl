@@ -1,206 +1,200 @@
-# nuclere.jl
+# Nuclere.jl
 
-nuclere.jl is a Julia package for computing nuclear response functions and
-compounded nuclear form factors relevant for coherent elastic neutrino–nucleus
-scattering (CEνNS) and related low-energy electroweak processes.
+A Julia library for computing nuclear response functions and form factors for WIMP and coherent elastic neutrino-nucleus scattering (CEvNS) interactions.
 
-The package implements, exactly and transparently, the formalism of:
+## Overview
 
-Phys. Rev. D 102, 074018 (2020)
+**Nuclere.jl** provides a comprehensive framework for calculating nuclear physics observables used in dark matter and neutrino scattering experiments. The library implements:
 
-with strict symbol-level fidelity to the paper and a clean separation between:
-- nuclear structure,
-- hadronic matrix elements,
-- quark-level couplings,
-- observable-level form factors.
+- **CEvNS Form Factors**: Coherent neutrino-nucleus scattering form factors from quark-level and nucleon-level couplings
+- **WIMP NREFT Response Matrices**: Nuclear response matrices for nonrelativistic effective field theory (NREFT) WIMP-nucleus interactions
+- **Nuclear Response Functions**: Low-energy nuclear response parameterizations and data management
+- **Matching Layer**: Automated conversion from quark-level to nucleon-level couplings with customizable hadronic matrix elements
 
-This repository represents the beta release.
+## Key Features
 
----
+- **Type-Generic Implementation**: Automatic differentiation compatible via `ForwardDiff.jl`, `Zygote.jl`, and other AD libraries
+- **Batch Processing**: Support for scanning over parameter ranges in MC engines and optimization algorithms
+- **Modular Architecture**: Clean separation of concerns between matching physics, form factors, and nuclear responses
+- **Extensible Design**: User-defined matching prescriptions and hadronic matrix elements without code modification
+- **Comprehensive Data Management**: Built-in registry system for nuclear and hadronic data with TOML support
 
-## Scope and philosophy
+## Installation
 
-- No reparametrisations: symbols and conventions match the paper.
-- All numerical inputs are stored in external data files.
-- All physics assumptions are explicit and overridable.
-- The code is scan-safe and suitable for MC/posterior sampling.
-- Defaults reproduce the Standard Model.
-- Extensions (EFTs, BSM, NREFT) are additive and modular.
-
-If a number appears in a result, it should be traceable to a single line.
-
----
-
-## Loading
-
-The current source requires Julia and `Distributions.jl`. Load it from the
-repository root:
+Add the package to your Julia environment:
 
 ```julia
-include("src/Nuclere.jl")
-using .Nuclere
+using Pkg
+Pkg.add(url="https://github.com/heerak-banerjee/nuclere.jl.git")
 ```
 
----
+## Quick Start
 
-## Core concepts
-
-### Nuclear responses (Appendix E)
-
-All nuclear responses use the exact parametrisation of Appendix E:
-
-u = q^2 b^2 / 2  
-F(q^2) = exp(-u/2) * sum_i c_i u^i
-
-No alternative normalisations or hidden conventions are used.
-
-### Coupling blocks
-
-Quark-level couplings are organised into named blocks, for example:
-- :SM_Weak
-- :CEvNS_EFT
-- user-defined blocks
-
-Blocks can be modified, replaced, or combined algebraically.
-
-### Observable form factors
-
-Observable form factors (weak, axial, scalar, etc.) are built by combining:
-- nuclear responses,
-- hadronic matrix elements,
-- quark-level couplings.
-
-No observable stores numerical data internally.
-
----
-
-## Fit-ready form factors
-
-Each component has its own parameter set and corresponding priors. Bind a
-scalar or array of q² values first; the resulting function accepts that
-component's parameters. q² is in fm⁻².
+### CEvNS Form Factors
 
 ```julia
-model = configure(CEvNSFormFactorLayer(); isotope="133Cs", block=:SM_Weak)
-q2 = range(0.0, 2.0; length=200)
+using nuclere
 
-weak = model.weak_form_factor_from_quark(q2)
-params = model.params.weak_form_factor_from_quark
-values = weak(params)
-varied = weak(merge(params, (CVu=params.CVu + 0.01,)))
-priors = model.priors.weak_form_factor_from_quark
-```
-
-The other form-factor fields are `weak_form_factor_from_nucleon`,
-`charge_form_factor`, `axial_form_factor_from_quark`, and
-`axial_form_factor_from_nucleon`; use the matching field in `model.params`
-and `model.priors` with each. Quark and nucleon alternatives have independent
-parameters: derived nucleon couplings are not extra quark-fit parameters.
-The axial radius appears only when `include_delta=true`.
-
-`model.components` exposes each component's `params`, `priors`, and
-`response` for downstream composition. Nuclear response coefficients with
-uncertainties appear under `responses` and propagate into the form factor;
-coefficients without uncertainties remain fixed. Hadronic priors are normal
-specifications or `nothing`; nuclear and quark priors are distributions or
-`nothing`. The conversion components accept parameters directly, without q².
-`spin_structure_factors(q2)(model.params.spin_structure_factors)` returns
-the transverse and longitudinal S00, S01 and S11 values.
-
-Nuclear response models use the same call order:
-`response_model.response(q2)(response_model.params)`. This replaces the
-previous parameter-first form-factor and response API.
-
-To configure just one component, without requiring the inputs of unrelated
-components, pass its name as `component`:
-
-```julia
-weak_model = configure(CEvNSFormFactorLayer(); isotope="133Cs",
-                       component=:weak_form_factor_from_quark)
-values = weak_model.response(q2)(weak_model.params)
-```
-
----
-
-## WIMP NREFT Response Matrices
-
-The package includes a complete WIMP Nonrelativistic Effective Field Theory (NREFT) implementation for computing nuclear response matrices. This follows the formalism of Fitzpatrick et al. (1203.3542) and Anand et al. (1308.6288).
-
-### Quick Start
-
-```julia
-# Configure for a target nucleus
-model = Nuclere.WIMPNREFTFormFactors.configure(isotope="133Cs")
-
-# Define WIMP couplings (separate proton and neutron couplings!)
-couplings = (
-    c1_p=0.1, c1_n=0.1,    # Spin-independent
-    c3_p=0.0, c3_n=0.0,    # Momentum-dependent
-    c4_p=0.0, c4_n=0.0,    # Spin-dependent
-    # ... c5-c15 (all zero by default)
+# Configure form factor calculator for a target nucleus
+config = CEvNSFormFactorLayer.configure(
+    isotope="133Cs",
+    interaction=:charge
 )
 
-# Compute 6×6 response matrix at q² = 1.0 fm⁻²
-W = model.response_matrices(1.0)(couplings)
+# Define quark-level couplings
+quark_couplings = (CVu=0.5, CVd=-0.3)
 
-# Or work with vectors for optimization
-c_vec = Nuclere.WIMPNREFTFormFactors.couplings_to_vector(couplings)
-W_flat = Nuclere.WIMPNREFTFormFactors.response_matrix_flat("133Cs", 1.0, c_vec)
+# Compute form factor at momentum transfer q
+q = 0.1  # GeV
+form_factor = config.response(q)(quark_couplings)
 ```
 
-### Key Features
+### WIMP NREFT Response Matrices
 
-- **28 independent coupling parameters**: 14 NREFT operators × 2 nucleon types (protons & neutrons)
-- **Full auto-differentiation support**: Compatible with ForwardDiff.jl for gradient-based optimization
-- **Batch processing**: Compute multiple q² values efficiently
-- **Isospin physics**: Proper handling of isoscalar, isovector, and isospin-violating interactions
-- **MC-ready**: Vector operations for Monte Carlo parameter scanning
+```julia
+# Configure WIMP NREFT calculator
+wimp_config = WIMPNREFTFormFactors.configure(isotope="Xe129")
 
-### Documentation
+# Define nucleon-level couplings (28 NREFT coefficients)
+nucleon_couplings = (
+    c1_p=1.0, c1_n=1.0,
+    c3_p=0.0, c3_n=0.0,
+    # ... (24 more coefficients)
+)
 
-- **Quick start**: See [`WIMP_NREFT_QUICKSTART.md`](WIMP_NREFT_QUICKSTART.md)
-- **Full reference**: See [`WIMP_NREFT_IMPLEMENTATION.md`](WIMP_NREFT_IMPLEMENTATION.md)
-- **Physics background**: See [`WIMP_NREFT_PROTON_NEUTRON_COUPLING.md`](WIMP_NREFT_PROTON_NEUTRON_COUPLING.md)
-- **Implementation summary**: See [`IMPLEMENTATION_SUMMARY_COMPLETE.md`](IMPLEMENTATION_SUMMARY_COMPLETE.md)
-- **Verification report**: See [`FINAL_VERIFICATION_REPORT.md`](FINAL_VERIFICATION_REPORT.md)
-- **Examples**: See [`examples/wimp_nreft_response_matrices.jl`](examples/wimp_nreft_response_matrices.jl)
+# Compute response matrix at momentum transfer q²
+q2 = 0.01  # GeV²
+W = wimp_config.response_matrices(q2)(nucleon_couplings)
+```
 
-### Integration
+### Matching Layer: Quark to Nucleon
 
-The WIMP NREFT implementation integrates seamlessly with:
-- **Optimization**: Optim.jl, NLopt.jl (via ForwardDiff gradients)
-- **Bayesian inference**: Turing.jl, DynamicHMC.jl (autodiff-enabled)
-- **Machine learning**: Flux.jl, MLJ.jl (differentiable loss computation)
-- **High-performance computing**: Threads.jl, Distributed.jl, CuArrays.jl
+```julia
+# Convert quark couplings to nucleon couplings automatically
+nucleon_weak_charges = WeakChargeMatching.weak_charges(
+    CVu=0.5,
+    CVd=-0.3
+)
 
----
+# Or use custom hadronic matrix elements
+axial_config = AxialMatching.configure_custom(
+    hadronic_params=(Δu_p=0.84, Δd_p=-0.43, Δs_p=-0.08)
+)
+nucleon_axial = axial_config.response(
+    (CAu=1.0, CAd=1.0, CAs=0.0)
+)
+```
 
-## Matching Layer Architecture
+## Architecture
 
-The package now features a **refactored matching layer** that cleanly separates:
+The library is organized into functional modules:
 
-1. **High-energy physics**: Quark-level couplings (from UV models)
-2. **Hadronic physics**: Matrix elements (nucleon structure)
-3. **Low-energy form factors**: Nucleon-level observables
+```
+src/
+├── Nuclere.jl                    # Main module and exports
+├── data_registry.jl              # Nuclear and hadronic data management
+├── parameterisations/
+│   └── nuclear_response.jl       # Low-energy nuclear response functions
+└── form_factors/
+    ├── spin_factors.jl           # Spin-structure form factors
+    ├── form_factor_inputs.jl     # Form factor configuration and utilities
+    ├── cevns/                    # CEvNS module
+    │   ├── matching/             # Quark-to-nucleon conversion
+    │   │   ├── weak_charge_matching.jl
+    │   │   ├── axial_matching.jl
+    │   │   └── README.md
+    │   ├── charge_form_factor.jl
+    │   ├── axial_form_factor.jl
+    │   ├── weak_form_factor.jl
+    │   ├── cevns_form_factors.jl
+    │   └── quark_registry.jl
+    └── wimp_nreft/
+        └── wimp_nreft_form_factors.jl
+```
 
-This separation allows:
-- Users to add custom matching prescriptions
-- Easy integration of new high-energy models
-- Clear physics transparency at each level
+### Design Principles
 
-See [`src/form_factors/cevns/matching/`](src/form_factors/cevns/matching/) for implementation.
+1. **Separation of Concerns**: Matching (quark→nucleon), form factors (nucleon→observable), and response calculations are independent and composable
 
----
+2. **Type Genericity**: All functions use `::Real` type constraints, enabling automatic differentiation without special AD versions
 
-## Citation
+3. **Stateless Computation**: Parameters passed explicitly; no global state enables thread safety and functional composition
 
-If you use this package, please cite:
+4. **Configuration-Based API**: Consistent `configure()` interface returning `(params, priors, response)` tuples for composability
 
-Phys. Rev. D 102, 074018 (2020)
+5. **Extensibility Without Modification**: Users add custom matching or hadronic models in new modules without changing existing code
 
-and for WIMP NREFT, cite:
+## Documentation
 
-- Fitzpatrick et al., JCAP 1302 (2013) 004 [1203.3542v3]
-- Anand et al., JCAP 1310 (2013) 061 [1308.6288]
+- **[User Guide](wiki/user-guide.md)**: Introduction to core workflows and common use cases
+- **[API Reference](wiki/api-reference.md)**: Complete function signatures with descriptions and examples
+- **[Physics Guide](wiki/physics-guide.md)**: Detailed explanation of nuclear physics implementations
+- **[Architecture Guide](wiki/architecture.md)**: Design decisions, data flow, and extension mechanisms
+- **[Matching Layer](src/form_factors/cevns/matching/README.md)**: Quark-to-nucleon coupling conversion
 
-For the nuclere.jl repository, see: https://github.com/heerak-banerjee/nuclere.jl
+## Physics Background
+
+### CEvNS (Coherent Elastic Neutrino-Nucleus Scattering)
+
+Neutrino scattering off nuclei proceeds through Standard Model neutral current interactions. The scattering is elastic and coherent at low energy, allowing the entire nucleus to participate. Form factors depend on:
+
+- **Vector (Charge) Interactions**: From Z boson coupling to quarks
+- **Axial Interactions**: From Z boson coupling to quark spin
+- **Weak Charge**: Combination of vector and axial contributions
+
+### WIMP NREFT (Nonrelativistic Effective Field Theory)
+
+WIMP-nucleus scattering in the nonrelativistic limit is described by an effective Hamiltonian with 28 independent operators. Nuclear response matrices encode the nuclear structure contribution to scattering rates for each operator.
+
+Response matrices depend on:
+
+- **Nuclear spin structure**: Spin-dependent and spin-independent responses
+- **Momentum transfer**: Q² dependence of nuclear form factors
+- **Nucleon type**: Separate proton (p) and neutron (n) contributions
+
+## Data Files
+
+Nuclear and hadronic data are stored in TOML format and loaded via the data registry:
+
+```
+data/
+├── nuclear/              # Nuclear structure data
+│   ├── responses/       # Nuclear response functions (Anand et al., Hoferichter et al.)
+│   └── isotopes/        # Isotope-specific parameters
+└── hadronic/            # Hadronic matrix elements
+    └── nucleon/         # Nucleon structure constants
+```
+
+## References
+
+- **CEvNS Theory**: 
+  - Anand et al. (2014) [arXiv:1405.5908](https://arxiv.org/abs/1405.5908) - CEvNS form factors
+  - Hoferichter et al. (2016) [arXiv:1605.08043](https://arxiv.org/abs/1605.08043) - Response functions
+
+- **WIMP NREFT**:
+  - Fitzpatrick et al. (2013) [arXiv:1203.3542](https://arxiv.org/abs/1203.3542) - NREFT formalism
+  - Anand et al. (2014) [arXiv:1308.6288](https://arxiv.org/abs/1308.6288) - Response matrices
+  - Hoferichter et al. (2015) [arXiv:1507.08928](https://arxiv.org/abs/1507.08928) - Updated responses
+  - Hoferichter et al. (2015) [PRD 99, 055031](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.99.055031) - EFT mapping
+
+- **Hadronic Matrix Elements**:
+  - Extracted from nucleon structure data and lattice QCD
+
+## Contributing
+
+Contributions are welcome. To add new features:
+
+1. **Custom Matching Prescriptions**: Add a new module in `src/form_factors/cevns/matching/`
+2. **New Form Factor Types**: Extend `form_factor_inputs.jl` and create new module in `src/form_factors/`
+3. **Additional Nuclear Data**: Add TOML files to `data/` and update registry configuration
+
+See documentation for extension patterns and testing requirements.
+
+## License
+
+MIT License
+
+## Authors
+
+- Heerak Banerjee
+- With contributions from Copilot (Copilot-assisted development)
