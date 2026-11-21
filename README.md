@@ -122,10 +122,85 @@ values = weak_model.response(q2)(weak_model.params)
 
 ---
 
+## WIMP NREFT Response Matrices
+
+The package includes a complete WIMP Nonrelativistic Effective Field Theory (NREFT) implementation for computing nuclear response matrices. This follows the formalism of Fitzpatrick et al. (1203.3542) and Anand et al. (1308.6288).
+
+### Quick Start
+
+```julia
+# Configure for a target nucleus
+model = Nuclere.WIMPNREFTFormFactors.configure(isotope="133Cs")
+
+# Define WIMP couplings (separate proton and neutron couplings!)
+couplings = (
+    c1_p=0.1, c1_n=0.1,    # Spin-independent
+    c3_p=0.0, c3_n=0.0,    # Momentum-dependent
+    c4_p=0.0, c4_n=0.0,    # Spin-dependent
+    # ... c5-c15 (all zero by default)
+)
+
+# Compute 6×6 response matrix at q² = 1.0 fm⁻²
+W = model.response_matrices(1.0)(couplings)
+
+# Or work with vectors for optimization
+c_vec = Nuclere.WIMPNREFTFormFactors.couplings_to_vector(couplings)
+W_flat = Nuclere.WIMPNREFTFormFactors.response_matrix_flat("133Cs", 1.0, c_vec)
+```
+
+### Key Features
+
+- **28 independent coupling parameters**: 14 NREFT operators × 2 nucleon types (protons & neutrons)
+- **Full auto-differentiation support**: Compatible with ForwardDiff.jl for gradient-based optimization
+- **Batch processing**: Compute multiple q² values efficiently
+- **Isospin physics**: Proper handling of isoscalar, isovector, and isospin-violating interactions
+- **MC-ready**: Vector operations for Monte Carlo parameter scanning
+
+### Documentation
+
+- **Quick start**: See [`WIMP_NREFT_QUICKSTART.md`](WIMP_NREFT_QUICKSTART.md)
+- **Full reference**: See [`WIMP_NREFT_IMPLEMENTATION.md`](WIMP_NREFT_IMPLEMENTATION.md)
+- **Physics background**: See [`WIMP_NREFT_PROTON_NEUTRON_COUPLING.md`](WIMP_NREFT_PROTON_NEUTRON_COUPLING.md)
+- **Implementation summary**: See [`IMPLEMENTATION_SUMMARY_COMPLETE.md`](IMPLEMENTATION_SUMMARY_COMPLETE.md)
+- **Verification report**: See [`FINAL_VERIFICATION_REPORT.md`](FINAL_VERIFICATION_REPORT.md)
+- **Examples**: See [`examples/wimp_nreft_response_matrices.jl`](examples/wimp_nreft_response_matrices.jl)
+
+### Integration
+
+The WIMP NREFT implementation integrates seamlessly with:
+- **Optimization**: Optim.jl, NLopt.jl (via ForwardDiff gradients)
+- **Bayesian inference**: Turing.jl, DynamicHMC.jl (autodiff-enabled)
+- **Machine learning**: Flux.jl, MLJ.jl (differentiable loss computation)
+- **High-performance computing**: Threads.jl, Distributed.jl, CuArrays.jl
+
+---
+
+## Matching Layer Architecture
+
+The package now features a **refactored matching layer** that cleanly separates:
+
+1. **High-energy physics**: Quark-level couplings (from UV models)
+2. **Hadronic physics**: Matrix elements (nucleon structure)
+3. **Low-energy form factors**: Nucleon-level observables
+
+This separation allows:
+- Users to add custom matching prescriptions
+- Easy integration of new high-energy models
+- Clear physics transparency at each level
+
+See [`src/form_factors/cevns/matching/`](src/form_factors/cevns/matching/) for implementation.
+
+---
+
 ## Citation
 
 If you use this package, please cite:
 
 Phys. Rev. D 102, 074018 (2020)
 
-and reference the nuclere.jl repository.
+and for WIMP NREFT, cite:
+
+- Fitzpatrick et al., JCAP 1302 (2013) 004 [1203.3542v3]
+- Anand et al., JCAP 1310 (2013) 061 [1308.6288]
+
+For the nuclere.jl repository, see: https://github.com/heerak-banerjee/nuclere.jl
