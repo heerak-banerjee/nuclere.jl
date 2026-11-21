@@ -1,0 +1,8 @@
+name = "nuclere"
+uuid = "c75cce4c-e8ba-4164-819c-2019d11fa76e"
+version = "0.1.0"
+
+[deps]
+
+[compat]
+julia = "1.12"

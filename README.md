@@ -31,43 +31,15 @@ If a number appears in a result, it should be traceable to a single line.
 
 ---
 
-## Package structure
+## Loading
 
-```text
-nuclere/
-├── src/
-│   ├── nuclear_data.jl
-│   ├── hadronic_data.jl
-│   ├── quark_couplings.jl
-│   ├── nuclear_response.jl
-│   └── form_factors/
-│       ├── pure_SM.jl
-│       ├── CEvNS_EFT.jl
-│       ├── WIMP_EFT.jl
-│       └── approx_templates.jl
-│
-├── src/data/
-│   ├── nuclear_data.toml
-│   ├── hadronic_data.toml
-│   └── quark_couplings.toml
-│
-├── Project.toml
-├── README.md
-└── LICENSE
+The current source requires Julia and `Distributions.jl`. Load it from the
+repository root:
+
+```julia
+include("src/Nuclere.jl")
+using .Nuclere
 ```
-
----
-
-## Installation
-
-Local development:
-
-    ] activate .
-    ] instantiate
-
-Registered package (future):
-
-    ] add nuclere
 
 ---
 
@@ -102,125 +74,51 @@ No observable stores numerical data internally.
 
 ---
 
-## Public API — Nuclear data
+## Fit-ready form factors
 
-    load_nuclear_data(path::String)
+Each component has its own parameter set and corresponding priors. Bind a
+scalar or array of q² values first; the resulting function accepts that
+component's parameters. q² is in fm⁻².
 
-    get_isotope(name::String) -> Dict
-    add_isotope!(name::String, data::Dict)
-    edit_isotope!(name::String, key::Symbol, value)
+```julia
+model = configure(CEvNSFormFactorLayer(); isotope="133Cs", block=:SM_Weak)
+q2 = range(0.0, 2.0; length=200)
 
-    get_response(name::String, response::Symbol)
-    available_responses(name::String) -> Vector{Symbol}
+weak = model.weak_form_factor_from_quark(q2)
+params = model.params.weak_form_factor_from_quark
+values = weak(params)
+varied = weak(merge(params, (CVu=params.CVu + 0.01,)))
+priors = model.priors.weak_form_factor_from_quark
+```
 
----
+The other form-factor fields are `weak_form_factor_from_nucleon`,
+`charge_form_factor`, `axial_form_factor_from_quark`, and
+`axial_form_factor_from_nucleon`; use the matching field in `model.params`
+and `model.priors` with each. Quark and nucleon alternatives have independent
+parameters: derived nucleon couplings are not extra quark-fit parameters.
+The axial radius appears only when `include_delta=true`.
 
-## Public API — Hadronic data
+`model.components` exposes each component's `params`, `priors`, and
+`response` for downstream composition. Nuclear response coefficients with
+uncertainties appear under `responses` and propagate into the form factor;
+coefficients without uncertainties remain fixed. Hadronic priors are normal
+specifications or `nothing`; nuclear and quark priors are distributions or
+`nothing`. The conversion components accept parameters directly, without q².
+`spin_structure_factors(q2)(model.params.spin_structure_factors)` returns
+the transverse and longitudinal S00, S01 and S11 values.
 
-    load_hadronic_data(path::String)
+Nuclear response models use the same call order:
+`response_model.response(q2)(response_model.params)`. This replaces the
+previous parameter-first form-factor and response API.
 
-    get_constant(name::Symbol)
-    get_radius(name::Symbol)
-    get_magnetic_moment(name::Symbol)
+To configure just one component, without requiring the inputs of unrelated
+components, pass its name as `component`:
 
----
-
-## Public API — Quark-level couplings
-
-    load_couplings(path::String)
-
-    get_coupling(block::Symbol, name::Symbol)
-
-    set_couplings!(block::Symbol, values::Dict)
-
-    replace_block!(block::Symbol, values::Dict)
-
-    combine_blocks!(
-        newblock::Symbol,
-        block1::Symbol,
-        block2::Symbol
-    )
-
-Coupling blocks are mutable by design to support MC scans.
-
----
-
-## Public API — Nuclear response functions
-
-    nuclear_response(
-        isotope::String,
-        response::Symbol,
-        q2
-    ) -> Real or AbstractArray
-
-- response must correspond to a response defined for the isotope
-  (e.g. :FMp, :FMn, :FPhip, :FPhin).
-- q2 may be a scalar or array.
-- Units follow the paper (typically fm^-2).
-
----
-
-## Public API — Form factors
-
-### Weak form factor
-
-    weak_form_factor(
-        isotope::String,
-        q2;
-        block::Symbol = :SM_Weak
-    )
-
-Implements Eq. (52) of Phys. Rev. D 102, 074018.
-
-By default, weak charges are derived from quark-level couplings.
-
----
-
-### Weak-charge override (optional)
-
-For explicit control or exploratory studies:
-
-    impose_weak_charges!(
-        block::Symbol;
-        Qwp::Real,
-        Qwn::Real
-    )
-
-    clear_weak_charges!(block::Symbol)
-
-If imposed, these values override all quark-level coupling logic
-for the specified block.
-
----
-
-## Minimal usage example
-
-    using nuclere
-    using nuclere.QuarkCouplings
-    using nuclere.WeakFormFactor
-
-    q2 = range(0.0, 2.0, length=200)
-
-    FW_SM = weak_form_factor("133Cs", q2)
-
-    combine_blocks!(:SM_plus_EFT, :SM_Weak, :CEvNS_EFT)
-    FW_EFT = weak_form_factor("133Cs", q2; block = :SM_plus_EFT)
-
----
-
-## Status
-
-This is a beta release.
-
-The API is stable for:
-- nuclear responses,
-- weak form factor calculations,
-- EFT coupling scans.
-
-Future releases will add:
-- axial, scalar, tensor form factors,
-- spin-dependent responses,
-- regression tests reproducing published figures.
+```julia
+weak_model = configure(CEvNSFormFactorLayer(); isotope="133Cs",
+                       component=:weak_form_factor_from_quark)
+values = weak_model.response(q2)(weak_model.params)
+```
 
 ---
 

@@ -1,42 +1,218 @@
 # ============================================================
 # Hadronic matrix elements and constants
-# Phys. Rev. D 102, 074018 (2020)
+# Source: Phys. Rev. D 102, 074018 (2020)
 # ============================================================
 
-[constants]
-mN = 0.939565          # nucleon mass [GeV]
-fm_to_GeV = 5.067731   # 1 fm^{-1} = 5.067731 GeV
-
-[radii]
-r2Ep = 0.7071          # proton charge radius^2 [fm^2]
-r2En = -0.1161         # neutron charge radius^2 [fm^2]
-r2Es = -0.0048         # strange charge radius^2 [fm^2]
-
-[magnetic_moments]
-kappa_p = 1.79284734462
-kappa_n = -1.91304273
-kappa_s = -0.017
+[meta]
+source = "PhysRevD.102.074018"
+year   = 2020
 
 # ------------------------------------------------------------
-# Axial charges (if/when needed later)
+# Fundamental masses
 # ------------------------------------------------------------
-[axial]
-gAu = 0.842
-gAd = -0.427
-gAs = -0.085
+
+[masses.nucleon.proton]
+terms = [
+  { coeff = 0.9382720813 }
+]
+
+[masses.nucleon.neutron]
+terms = [
+  { coeff = 0.9395654133 }
+]
+
+[masses.quark]
+units = "GeV"
+terms = [
+  { name = "u", coeff = 0.00216, err = 0.00049 },
+  { name = "d", coeff = 0.00467, err = 0.00048 },
+  { name = "s", coeff = 0.093,   err = 0.011 }
+]
 
 # ------------------------------------------------------------
-# Scalar nucleon matrix elements
+# Pion decay constant (GeV)
 # ------------------------------------------------------------
-[scalar]
-fTu = 0.0153
-fTd = 0.0191
-fTs = 0.0447
+
+[constants.pion_decay_constant]
+source = "PhysRevD.102.074018"
+year   = 2020
+units  = "GeV"
+terms = [
+  { coeff = 0.0924 }
+]
 
 # ------------------------------------------------------------
-# Tensor charges
+# Magnetic moments
 # ------------------------------------------------------------
-[tensor]
-gTu = 0.784
-gTd = -0.204
-gTs = -0.002
+
+[magnetic_moments.proton]
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = 1.79284734462, err = 0.00000000082 }
+]
+
+[magnetic_moments.neutron]
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = -1.91304273, err = 0.00000045 }
+]
+
+[magnetic_moments.strange]
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = -0.017, err = 0.004 }
+]
+
+# ------------------------------------------------------------
+# Charge radii (fm^2)
+# ------------------------------------------------------------
+
+[radii.proton]
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = 0.7071, err = 0.0007 }
+]
+
+[radii.neutron]
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = -0.1161, err = 0.0022 }
+]
+
+[radii.strange]
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = -0.0048, err = 0.0006 }
+]
+
+# ------------------------------------------------------------
+# Axial sector
+# ------------------------------------------------------------
+
+[axial.gA]
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = 1.27641, err = 0.00056 }
+]
+
+[axial.quark.u]
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = 0.842, err = 0.012 }
+]
+
+[axial.quark.d]
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = -0.427, err = 0.013 }
+]
+
+[axial.quark.s]
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = -0.085, err = 0.018 }
+]
+
+[axial.radius]
+units = "fm^2"
+source = "PhysRevD.102.074018"
+year   = 2020
+terms = [
+  { coeff = 0.46, err = 0.16 }
+]
+
+# ------------------------------------------------------------
+# Tensor charges  F_{T}^{(n)}(0)
+# Indices: (quark, nucleon ; n)
+# ------------------------------------------------------------
+
+[tensor.proton.u.1]
+terms = [ { coeff = 0.784, err = 0.028 } ]
+
+[tensor.proton.d.1]
+terms = [ { coeff = -0.204, err = 0.011 } ]
+
+[tensor.proton.s.1]
+terms = [ { coeff = -0.0027, err = 0.0016 } ]
+
+[tensor.neutron.s.1]
+terms = [ { coeff = -0.0027, err = 0.0016 } ]
+
+
+[tensor.proton.u.2]
+terms = [ { coeff = -1.5, err = 1.0 } ]
+
+[tensor.proton.d.2]
+terms = [ { coeff = 0.5, err = 0.3 } ]
+
+[tensor.proton.s.2]
+terms = [ { coeff = 0.009, err = 0.005 } ]
+
+[tensor.neutron.s.2]
+terms = [ { coeff = 0.009, err = 0.005 } ]
+
+
+[tensor.proton.u.3]
+terms = [ { coeff = 0.1, err = 0.2 } ]
+
+[tensor.proton.d.3]
+terms = [ { coeff = -0.6, err = 0.3 } ]
+
+[tensor.proton.s.3]
+terms = [ { coeff = -0.004, err = 0.003 } ]
+
+[tensor.neutron.s.3]
+terms = [ { coeff = -0.004, err = 0.003 } ]
+
+
+# ------------------------------------------------------------
+# Scalar matrix elements (10^-3 absorbed explicitly)
+# ------------------------------------------------------------
+
+[scalar.proton.u]
+terms = [ { coeff = 0.0208, err = 0.0015 } ]
+
+[scalar.proton.d]
+terms = [ { coeff = 0.0411, err = 0.0028 } ]
+
+[scalar.neutron.u]
+terms = [ { coeff = 0.0189, err = 0.0014 } ]
+
+[scalar.neutron.d]
+terms = [ { coeff = 0.0451, err = 0.0027 } ]
+
+[scalar.strange]
+terms = [ { coeff = 0.043, err = 0.020 } ]
+
+[scalar.heavy]
+terms = [ { coeff = 0.068, err = 0.001 } ]
+
+# ------------------------------------------------------------
+# Sigma terms (GeV^-1)
+# ------------------------------------------------------------
+
+[sigma.dot]
+terms = [ { coeff = 0.27, err = 0.01 } ]
+
+[sigma.dot_strange]
+terms = [ { coeff = 0.30, err = 0.20 } ]
+
+# ------------------------------------------------------------
+# Pion matrix elements
+# ------------------------------------------------------------
+
+[pion.u]
+terms = [ { coeff = 0.315, err = 0.014 } ]
+
+[pion.d]
+terms = [ { coeff = 0.685, err = 0.014 } ]
