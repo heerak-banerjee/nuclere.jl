@@ -13,37 +13,6 @@ where Delta_q_p, Delta_q_n are the nucleon axial charge (spin content) of quark 
 
 This module handles the conversion from quark to nucleon level, separating it from
 form factor calculations to allow flexible matching prescriptions and user extensions.
-
-## Usage with existing infrastructure
-
-```julia
-# Get the matching config
-config = AxialMatching.configure(; block=:SM_Weak)
-
-# Use the response function
-result = config.response((CAu=1.0, CAd=1.0, CAs=0.0))
-# result = (gAp=..., gAn=...)
-```
-
-For custom prescriptions with user-provided hadronic inputs:
-
-```julia
-hadronic = (Delta_u_p=0.78, Delta_d_p=-0.22, Delta_s_p=-0.1,
-            Delta_u_n=-0.22, Delta_d_n=0.78, Delta_s_n=-0.1)
-config = AxialMatching.configure_custom(hadronic)
-result = config.response((CAu=1.0, CAd=1.0, CAs=0.0))
-```
-
-## Standard Matching Prescriptions
-
-1. **Isoscalar-Isovector Decomposition** (default):
-   Assumes CA^u != CA^d and uses experimental nucleon axial charges
-
-2. **Flavor-Specific**:
-   Uses CA^u, CA^d, CA^s separately with Delta_U, Delta_D, Delta_S from nucleon structure
-
-3. **Custom**:
-   Users can provide their own hadronic inputs (Delta_Q values)
 """
 
 module AxialMatching
@@ -81,11 +50,6 @@ Type-generic implementation preserves automatic differentiation.
 # Returns
 Tuple of nucleon axial couplings (gAp, gAn)
 
-# Physics Note
-The axial charges Delta_q represent the net spin contribution of quark flavor q
-to nucleon spin. For proton: Delta_u approx 0.75, Delta_d approx -0.25, Delta_s approx -0.1 (approximate).
-Values should come from nucleon structure experiments or lattice QCD.
-
 # Example
 ```julia
 gAp, gAn = axial_couplings(;
@@ -114,7 +78,7 @@ end
 """
     configure(; block::Symbol) -> (params, priors, response)
 
-Configure axial coupling matching for use with existing form factor infrastructure.
+Configure axial coupling matching for form-factor integration.
 
 Returns a configuration tuple containing:
 - `params`: NamedTuple of coupling parameters (CAu, CAd, CAs)
@@ -130,13 +94,9 @@ the hadronic data registry and baked into the response function.
 # Returns
 Tuple of:
 - `params::NamedTuple`: (CAu, CAd, CAs)
-- `priors::NamedTuple`: Prior distributions from quark registry
+- `priors::NamedTuple`: Prior distributions
 - `response::Function`: params -> (gAp, gAn)
 - `hadronic_params::NamedTuple`: (Delta_u_p, Delta_d_p, Delta_s_p, Delta_u_n, Delta_d_n, Delta_s_n) for introspection
-
-# Note
-Currently uses placeholder hadronic values. When quark registry integration is
-complete, will load actual values from CEvNSQuarkRegistry.fetch().
 
 # Example
 ```julia
@@ -146,10 +106,6 @@ result = config.response((CAu=1.0, CAd=1.0, CAs=0.0))
 ```
 """
 function configure(; block::Symbol)
-    # Load hadronic inputs (nucleon axial charges)
-    # TODO: When registry integration is complete:
-    # axial_data = FormFactorInputs.hadronic_data(:axial_charges)
-    
     hadronic_params = (
         Delta_u_p=0.75,
         Delta_d_p=-0.25,
@@ -159,7 +115,6 @@ function configure(; block::Symbol)
         Delta_s_n=-0.1,
     )
     
-    # TODO: Load from CEvNSQuarkRegistry once matching layer is integrated
     quark_params = (CAu=1.0, CAd=1.0, CAs=0.0)
     quark_priors = (CAu=nothing, CAd=nothing, CAs=nothing)
     

@@ -3,18 +3,18 @@
 
 Nuclear charge form factor F_ch(q²) for nuclere.jl.
 
-Implements the expression you provided:
+Implements:
 
     Fch(q²) = 1/Z * [ (1 + <r_E^2>_p * t/6) F_M^p(q²)
                       + (<r_E^2>_n * t/6)   F_M^n(q²)
                       - (1 + 2 κ_p) * t/(4 m_N^2) * F_{Φ''}^p(q²)
                       -                t/(4 m_N^2) * F_{Φ''}^n(q²) ]
 
-with t = -q² (paper convention).
+with t = -q².
 
 Conventions / data mapping:
   * `nuclear_data.toml` stores `M` and `PhiPrimePrime` in the isospin ± basis.
-  * We convert to proton/neutron basis using Eq. (44):
+  * We convert to proton/neutron basis:
       F^p = (F^+ + F^-)/2,
       F^n = (F^+ - F^-)/2.
 
@@ -26,10 +26,10 @@ Registry keys used:
       magnetic_moments.proton -> κ_p
       masses.nucleon.{proton,neutron} -> m_N (averaged), converted to fm⁻¹.
 
-BAT.jl forward-model notes:
-  * Use the overload that passes hadronic inputs explicitly if you want them as
-    nuisance parameters with priors derived from the TOML `err` fields.
-  * This module does not rely on global mutable override state.
+Modeling notes:
+  * Use the overload with explicit hadronic inputs when those values are
+    treated as free parameters.
+  * This module does not rely on mutable global overrides.
 
 Units (all dimensionful inputs/outputs):
   * `q2` : fm⁻² (NOT GeV²; convert via `q2_fm = (q_GeV * 5.0677)^2`)

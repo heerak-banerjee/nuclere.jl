@@ -1,0 +1,333 @@
+[meta]
+schema = "nuclere-data-versions-catalog-v1"
+generated_from_repo_scan = true
+notes = "Catalog of data variants and source metadata available in this repository."
+external_scan_date = "2026-11-23"
+
+[nuclear]
+data_file = "src/data/nuclear_data.toml"
+isotope_count = 20
+response_entry_count = 153
+
+[[nuclear.versions]]
+id = "nuclear_prd102_074018_2020"
+authors = ["P. Klos", "J. Menendez", "D. Gazit", "A. Schwenk", "N. Barnea"]
+source = "PhysRevD.102.074018"
+doi = "10.1103/PhysRevD.102.074018"
+year = 2020
+parameterisation = "param0"
+entry_count = 125
+response_families = ["M", "PhiPrimePrime", "SigmaPrime", "SigmaPrimePrime"]
+model = "shell_model"
+method = "tabulated_polynomial_coefficients"
+assumptions = ["isotope-specific tabulations", "fixed source-specific coefficients"]
+
+[[nuclear.versions]]
+id = "nuclear_prd99_055031_2019"
+authors = ["M. Hoferichter", "P. Klos", "J. Menendez", "A. Schwenk"]
+source = "PhysRevD.99.055031"
+doi = "10.1103/PhysRevD.99.055031"
+year = 2019
+parameterisation = "param0"
+entry_count = 28
+response_families = ["M", "PhiPrimePrime", "FEb", "FPi", "FPiTheta"]
+model = "effective_response_parameterisation"
+method = "tabulated_polynomial_coefficients"
+assumptions = ["isotope-specific tabulations", "fixed source-specific coefficients"]
+
+[[nuclear.versions]]
+id = "nuclear_prd88_083516_2013"
+authors = ["P. Klos", "J. Menendez", "D. Gazit", "A. Schwenk"]
+source = "PhysRevD.88.083516"
+doi = "10.1103/PhysRevD.88.083516"
+year = 2013
+parameterisation = "literature_metadata_only"
+entry_count = 0
+response_families = ["spin_dependent_structure_factors"]
+model = "large_scale_shell_model"
+method = "spin_dependent_structure_factor_calculation"
+assumptions = ["chiral EFT one-body and two-body currents", "elastic spin-dependent WIMP scattering"]
+data_location = "publication/supplement"
+ingestion = "metadata_only"
+
+[[nuclear.versions]]
+id = "nuclear_prl128_072502_2022"
+authors = ["P. Klos", "A. Lovato", "J. Menendez", "et al."]
+source = "PhysRevLett.128.072502"
+doi = "10.1103/PhysRevLett.128.072502"
+year = 2022
+parameterisation = "literature_metadata_only"
+entry_count = 0
+response_families = ["spin_dependent_structure_factors"]
+model = "ab_initio_vs_imsrg"
+method = "spin_dependent_structure_factor_calculation"
+assumptions = ["chiral EFT interactions", "axial-vector two-body currents", "basis-space convergence analysis"]
+data_location = "publication/supplement"
+ingestion = "metadata_only"
+
+[[nuclear.versions]]
+id = "nuclear_prc89_065501_2014"
+authors = ["N. Anand", "A. L. Fitzpatrick", "W. C. Haxton"]
+source = "PhysRevC.89.065501"
+doi = "10.1103/PhysRevC.89.065501"
+year = 2014
+parameterisation = "literature_metadata_only"
+entry_count = 0
+response_families = ["nreft_response_basis"]
+model = "nreft_response_operator_basis"
+method = "nuclear_response_factorization"
+assumptions = ["operator basis beyond SI/SD reduction", "response decomposition by multipole/operator channel"]
+data_location = "publication/tables"
+ingestion = "metadata_only"
+
+[hadronic]
+data_file = "src/data/hadronic_data.toml"
+entry_count = 37
+
+[[hadronic.versions]]
+id = "hadronic_prd102_074018_2020"
+authors = ["M. Hoferichter", "P. Klos", "J. Menendez", "A. Schwenk"]
+source = "PhysRevD.102.074018"
+doi = "10.1103/PhysRevD.102.074018"
+year = 2020
+entry_count = 12
+method = "tabulated_central_values_and_uncertainties"
+assumptions = ["coefficients used as direct inputs to matching/form-factor layers"]
+
+[[hadronic.versions]]
+id = "hadronic_unversioned_repository_entries"
+authors = ["unknown"]
+source = "unversioned_in_file"
+doi = "unknown"
+year = 0
+entry_count = 25
+method = "tabulated_central_values_and_uncertainties"
+assumptions = ["entries exist in file without explicit source/year tags"]
+
+[[hadronic.versions]]
+id = "hadronic_prd102_054517_2020"
+authors = ["C. Alexandrou", "S. Bacchio", "M. Constantinou", "et al."]
+source = "PhysRevD.102.054517"
+doi = "10.1103/PhysRevD.102.054517"
+year = 2020
+entry_count = 0
+method = "axial_tensor_scalar_charge_extraction"
+assumptions = ["lattice QCD determination with continuum and excited-state systematics"]
+data_location = "publication/tables"
+ingestion = "metadata_only"
+
+[[hadronic.versions]]
+id = "hadronic_prl131_261902_2023"
+authors = ["RQCD Collaboration"]
+source = "PhysRevLett.131.261902"
+doi = "10.1103/PhysRevLett.131.261902"
+year = 2023
+entry_count = 0
+method = "nucleon_sigma_term_determination"
+assumptions = ["lattice QCD sigma-term extraction with chiral/continuum/volume treatment"]
+data_location = "publication/tables"
+ingestion = "metadata_only"
+
+[chiral_eft4dm]
+data_dir = "ChiralEFT4DM"
+version_id = "ChiralEFT4DM_v1_0"
+authors = ["M. Hoferichter", "P. Klos", "J. Menendez", "A. Schwenk"]
+descriptor_notebook = "ChiralEFT4DM/ChiralEFT4DM_v1_0.ipynb"
+dataset_count = 30
+file_format = "ascii_dat"
+method = "fit_tables"
+source = "PhysRevD.99.055031"
+doi = "10.1103/PhysRevD.99.055031"
+assumptions = ["generated fit tables", "mapping to canonical response labels done by filename tags"]
+
+[chiral_eft4dm.channel_map]
+"m+" = "M.plus"
+"m-" = "M.minus"
+"phi+" = "PhiPrimePrime.plus"
+"phi-" = "PhiPrimePrime.minus"
+"pi" = "FPi"
+"eb" = "FEb"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ar_wimps_eb_fit.dat"
+target_tag = "ar"
+channel_tag = "eb"
+canonical_response = "FEb"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ar_wimps_m+_fit.dat"
+target_tag = "ar"
+channel_tag = "m+"
+canonical_response = "M.plus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ar_wimps_m-_fit.dat"
+target_tag = "ar"
+channel_tag = "m-"
+canonical_response = "M.minus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ar_wimps_phi+_fit.dat"
+target_tag = "ar"
+channel_tag = "phi+"
+canonical_response = "PhiPrimePrime.plus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ar_wimps_phi-_fit.dat"
+target_tag = "ar"
+channel_tag = "phi-"
+canonical_response = "PhiPrimePrime.minus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ar_wimps_pi_fit.dat"
+target_tag = "ar"
+channel_tag = "pi"
+canonical_response = "FPi"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/f_wimps_eb_fit.dat"
+target_tag = "f"
+channel_tag = "eb"
+canonical_response = "FEb"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/f_wimps_m+_fit.dat"
+target_tag = "f"
+channel_tag = "m+"
+canonical_response = "M.plus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/f_wimps_m-_fit.dat"
+target_tag = "f"
+channel_tag = "m-"
+canonical_response = "M.minus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/f_wimps_phi+_fit.dat"
+target_tag = "f"
+channel_tag = "phi+"
+canonical_response = "PhiPrimePrime.plus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/f_wimps_phi-_fit.dat"
+target_tag = "f"
+channel_tag = "phi-"
+canonical_response = "PhiPrimePrime.minus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/f_wimps_pi_fit.dat"
+target_tag = "f"
+channel_tag = "pi"
+canonical_response = "FPi"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ge_wimps_eb_fit.dat"
+target_tag = "ge"
+channel_tag = "eb"
+canonical_response = "FEb"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ge_wimps_m+_fit.dat"
+target_tag = "ge"
+channel_tag = "m+"
+canonical_response = "M.plus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ge_wimps_m-_fit.dat"
+target_tag = "ge"
+channel_tag = "m-"
+canonical_response = "M.minus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ge_wimps_phi+_fit.dat"
+target_tag = "ge"
+channel_tag = "phi+"
+canonical_response = "PhiPrimePrime.plus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ge_wimps_phi-_fit.dat"
+target_tag = "ge"
+channel_tag = "phi-"
+canonical_response = "PhiPrimePrime.minus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/ge_wimps_pi_fit.dat"
+target_tag = "ge"
+channel_tag = "pi"
+canonical_response = "FPi"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/si_wimps_eb_fit.dat"
+target_tag = "si"
+channel_tag = "eb"
+canonical_response = "FEb"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/si_wimps_m+_fit.dat"
+target_tag = "si"
+channel_tag = "m+"
+canonical_response = "M.plus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/si_wimps_m-_fit.dat"
+target_tag = "si"
+channel_tag = "m-"
+canonical_response = "M.minus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/si_wimps_phi+_fit.dat"
+target_tag = "si"
+channel_tag = "phi+"
+canonical_response = "PhiPrimePrime.plus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/si_wimps_phi-_fit.dat"
+target_tag = "si"
+channel_tag = "phi-"
+canonical_response = "PhiPrimePrime.minus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/si_wimps_pi_fit.dat"
+target_tag = "si"
+channel_tag = "pi"
+canonical_response = "FPi"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/xe_wimps_eb_fit.dat"
+target_tag = "xe"
+channel_tag = "eb"
+canonical_response = "FEb"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/xe_wimps_m+_fit.dat"
+target_tag = "xe"
+channel_tag = "m+"
+canonical_response = "M.plus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/xe_wimps_m-_fit.dat"
+target_tag = "xe"
+channel_tag = "m-"
+canonical_response = "M.minus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/xe_wimps_phi+_fit.dat"
+target_tag = "xe"
+channel_tag = "phi+"
+canonical_response = "PhiPrimePrime.plus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/xe_wimps_phi-_fit.dat"
+target_tag = "xe"
+channel_tag = "phi-"
+canonical_response = "PhiPrimePrime.minus"
+
+[[chiral_eft4dm.datasets]]
+file = "ChiralEFT4DM/xe_wimps_pi_fit.dat"
+target_tag = "xe"
+channel_tag = "pi"
+canonical_response = "FPi"
+
+[proposed_future_versions]
+template_required_fields = ["id", "source", "doi", "year", "model", "method", "assumptions", "data_location"]
+ingestion_policy = "add as new version entries without replacing existing versions"

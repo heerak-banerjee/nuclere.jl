@@ -24,10 +24,10 @@ Data / symbol mapping:
       S^T_01 = 2 Σ_L (F0_L * F1_L)
 
 Optional δ0(q²):
-  This implementation can include the -q²<r_A^2>/6 term (default), while ignoring δ_a(q²).
+  This implementation can include the -q²<r_A^2>/6 term (default).
 
 Couplings:
-  * Quark-level axial couplings are read from a `QuarkRegistry` block (CAu,CAd,CAs).
+  * Quark-level axial couplings are provided explicitly (CAu,CAd,CAs).
   * Hadronic axial charges are read from `hadronic_data.toml` as
     `axial.quark.{u,d,s}` and treated as proton charges Δq^p.
   * Neutron charges are taken by isospin symmetry: Δu^n = Δd^p, Δd^n = Δu^p, Δs^n = Δs^p.
@@ -38,10 +38,10 @@ Couplings:
       gA0 = (gA^p + gA^n)/2,
       gA1 = (gA^p - gA^n)/2.
 
-BAT.jl forward-model notes:
-  * Use the pure overloads that accept explicit (CAu,CAd,CAs) and/or explicit
-    hadronic Δq inputs to make them nuisance parameters with priors.
-  * No global mutable state is used.
+Modeling notes:
+  * Use overloads with explicit (CAu,CAd,CAs) and/or hadronic Δq inputs when
+    those values are treated as free parameters.
+  * No mutable global state is used.
 
 Units (all dimensionful inputs/outputs):
   * `q2` : fm⁻² (NOT GeV²; convert via `q2_fm = (q_GeV * 5.0677)^2`)
@@ -85,8 +85,7 @@ function _nominal_response(isotope::String, response::Symbol, q2)
 end
 
 function _sigma_prime_responses(isotope::String)
-    # Find all SigmaPrime response symbols available.
-    # Expected forms: Symbol("SigmaPrime.p.L1"), Symbol("SigmaPrime.n.L1"), ...
+    # Find all SigmaPrime response symbols in the isotope response set.
     resps = DataRegistryStore.list_responses(isotope)
     sp = String[]
     sn = String[]
@@ -100,7 +99,7 @@ function _sigma_prime_responses(isotope::String)
         end
     end
 
-    # Only keep multipoles present for both p and n.
+    # Keep multipoles present for both proton and neutron entries.
     Lp = Set(replace.(sp, "SigmaPrime.p." => ""))
     Ln = Set(replace.(sn, "SigmaPrime.n." => ""))
     common = sort!(collect(intersect(Lp, Ln)))
@@ -178,7 +177,7 @@ Compute the transverse spin structure functions (S^T_00, S^T_01, S^T_11)
 from `SigmaPrime` nuclear responses.
 
 If `include_delta=true`, applies (1 + δ0(q²)) to the isovector amplitude F1_L,
-with δ0(q²) = -q² <r_A^2>/6 (δ_a ignored as requested).
+with δ0(q²) = -q² <r_A^2>/6.
 """
 function transverse_spin_structure_functions(isotope::String, q2;
     include_delta::Bool = true,

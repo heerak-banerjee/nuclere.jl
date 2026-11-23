@@ -1,8 +1,8 @@
 """
     NuclearResponses
 
-Appendix-E-style nuclear response parameterisation: F(u) = exp(-u/2) * Σ c_i u^i,
-with u = q²b²/2.
+Nuclear response parameterisation:
+F(u) = exp(-u/2) * Σ c_i u^i, with u = q²b²/2.
 
 Units (all dimensionful quantities):
   * `q2` : fm⁻² (NOT GeV²; convert via `q2_fm = (q_GeV * 5.0677)^2`)

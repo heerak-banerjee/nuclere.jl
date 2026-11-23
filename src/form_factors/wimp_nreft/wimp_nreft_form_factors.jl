@@ -23,12 +23,6 @@ W[τ,τ'] where τ, τ' ∈ {M, Φ'', Σ'(L=1), Σ'(L=3), Σ''(L=1), Σ''(L=3)}
 Each matrix element is built from combinations of base nuclear responses
 (M.plus, M.minus, SigmaPrime.n/p.L*, SigmaPrimePrime.n/p.L*) weighted by
 the WIMP coupling coefficients.
-
-## References
-
-- Fitzpatrick et al. (1203.3542v3): NREFT operator basis and response definitions
-- Anand et al. (1308.6288): Response matrix construction and event rates
-- Hoferichter et al. (PhysRevD.102.074018): Shell-model calculations of responses
 """
 
 module WIMPNREFTFormFactors
@@ -69,8 +63,7 @@ end
 
 Returns default WIMP NREFT coupling parameters.
 
-CRITICAL: Each NREFT operator has separate couplings for protons and neutrons!
-This module supports both isoscalar/isovector combinations and separate p/n couplings.
+Each NREFT operator has separate couplings for protons and neutrons.
 
 Default structure uses separate proton (p) and neutron (n) couplings:
   c1_p, c1_n  : O1    (spin-independent)
@@ -80,14 +73,8 @@ Default structure uses separate proton (p) and neutron (n) couplings:
 
 Total: 28 parameters (14 operators × 2 nucleon species)
 
-Alternative: Use isoscalar/isovector combinations
-  c1_iso, c1_iso_v  : (c_p + c_n)/2 and (c_p - c_n)/2
-  ... etc (would be 28 params but interpreted differently)
 """
 function get_params()
-    # Default nominal values: all zero
-    # Proton couplings: c1_p, c3_p, c4_p, ..., c15_p
-    # Neutron couplings: c1_n, c3_n, c4_n, ..., c15_n
     return (
         c1_p=0.0, c1_n=0.0,
         c3_p=0.0, c3_n=0.0,
@@ -152,15 +139,11 @@ A `WIMPNREFTFormFactorModel` struct containing:
   - `assets`: Loaded nuclear data and configuration
   - `response_matrices`: Function to compute W matrices from q² and c_i values
 
-## Note on Coupling Coefficients
+## Coupling Coefficients
 
-WIMPs can couple differently to protons vs neutrons!
-Each operator O_i has TWO independent couplings:
+Each operator O_i has two independent couplings:
   - c_i^p: coupling strength to protons
   - c_i^n: coupling strength to neutrons
-
-This allows for isospin-violating interactions, e.g., 
-coupling to neutrons but not protons (or vice versa).
 """
 function configure(; isotope::String, kwargs...)
     assets = get_assets(; isotope=isotope, kwargs...)
@@ -223,10 +206,6 @@ response types (order: M, Φ'', Σ'_L1, Σ'_L3, Σ''_L1, Σ''_L3).
 
 ## Implementation Notes
 
-CRITICAL: Each NREFT operator O_i has SEPARATE coupling constants for protons
-(c_i^p) and neutrons (c_i^n). This allows isospin-violating interactions where
-the WIMP couples differently to each nucleon type.
-
 The response matrix is constructed by:
 1. Fetching separate proton and neutron nuclear responses at q² from nuclere.jl data
 2. Computing proton responses from M.plus/M.minus (diagonal components)
@@ -234,28 +213,10 @@ The response matrix is constructed by:
 4. Weighting proton responses by c_i^p and neutron responses by c_i^n
 5. Assembling into the 6×6 matrix structure
 
-## Example
-
-```julia
-isotope = "Xe131"
-q2 = 1e-4  # GeV²
-# Isoscalar coupling: c_p = c_n (symmetric proton/neutron)
-couplings = (c1_p=0.1, c1_n=0.1, c3_p=0.0, c3_n=0.0, ...)
-# Isovector coupling: c_p = -c_n (opposite signs)
-couplings_iso_v = (c1_p=0.1, c1_n=-0.1, ...)
-W = response_matrix_from_couplings(isotope, q2, couplings)
-```
-
-## References
-
-- Fitzpatrick et al. (1203.3542v3): NREFT operator basis and response definitions
-- Anand et al. (1308.6288): Response matrix construction and event rates
-- Hoferichter et al. (PhysRevD.102.074018): Shell-model calculations of responses
 """
 function response_matrix_from_couplings(isotope::String, q2::Real, couplings::NamedTuple)
     
-    # Extract coupling coefficients with proper fallback for missing values
-    # Do this BEFORE fetching responses so we can determine the element type
+    # Extract coupling coefficients with fallback for missing values.
     c1_p = get(couplings, :c1_p, 0.0)
     c1_n = get(couplings, :c1_n, 0.0)
     c3_p = get(couplings, :c3_p, 0.0)
@@ -285,45 +246,34 @@ function response_matrix_from_couplings(isotope::String, q2::Real, couplings::Na
     c15_p = get(couplings, :c15_p, 0.0)
     c15_n = get(couplings, :c15_n, 0.0)
     
-    # Infer element type from couplings
+    # Infer element type from couplings.
     T = typeof(c1_p + c1_n)
     
-    # Initialize 6×6 response matrix with correct element type
-    # This allows AD-compatible types (like ForwardDiff.Dual) to pass through
+    # Initialize 6×6 response matrix with the inferred element type.
     W = zeros(T, 6, 6)
     
-    # Fetch nuclear response functions at this q² - returns SEPARATE proton and neutron responses
+    # Fetch proton and neutron nuclear responses at this q².
     responses_p, responses_n = _load_responses_at_q2(isotope, Float64(q2))
     
-    # Map coupling coefficients to response matrix elements
-    # CRITICAL: Each NREFT operator c_i has SEPARATE proton (c_i_p) and neutron (c_i_n) couplings
-    # This allows isospin-violating interactions (e.g., coupling only to neutrons)
+    # Map coupling coefficients to response matrix elements.
     
-    # O1 (spin-independent, isoscalar)
-    # Couples to: M (monopole)
-    # Proton response goes into responses_p[:M_total], neutron into responses_n[:M_total]
+    # O1 maps to M (monopole).
     W[1, 1] = c1_p * responses_p[:M_total] + c1_n * responses_n[:M_total]
     
-    # O3 (momentum-dependent SI)
-    # Couples to: Φ'' (dipole) with q² dependence
+    # O3 maps to Φ'' (dipole).
     W[2, 2] = c3_p * responses_p[:Phi_total] + c3_n * responses_n[:Phi_total]
     
-    # O4 (spin-dependent, transverse L=1)
-    # Couples to: Σ'_L1
+    # O4 maps to Σ'_L1.
     W[3, 3] = c4_p * responses_p[:Sigma_L1_p] + c4_n * responses_n[:Sigma_L1_n]
     
-    # O5 (spin-dependent, transverse L=3)
-    # Couples to: Σ'_L3
+    # O5 maps to Σ'_L3.
     W[4, 4] = c5_p * responses_p[:Sigma_L3_p] + c5_n * responses_n[:Sigma_L3_n]
     
-    # O6, O7 (longitudinal spin-dependent)
-    # Couple to: Σ''_L1, Σ''_L3
+    # O6 and O7 map to Σ''_L1 and Σ''_L3.
     W[5, 5] = c6_p * responses_p[:SigmaLL_L1_p] + c6_n * responses_n[:SigmaLL_L1_n]
     W[6, 6] = c7_p * responses_p[:SigmaLL_L3_p] + c7_n * responses_n[:SigmaLL_L3_n]
     
-    # Additional operators (c_8 through c_15) contribute to mixing and corrections
-    # These are typically smaller but important for precision calculations
-    # Detailed mixing matrix construction would go here - for now using diagonal approximation
+    # c8 through c15 are currently omitted from this matrix construction.
     
     return W
 end
@@ -336,9 +286,6 @@ Internal function to load and evaluate nuclear response functions at q².
 Returns TWO dictionaries (one for protons, one for neutrons) with keys like 
 :M_total, :Phi_total, :Sigma_L1_p/:Sigma_L1_n, etc., each containing the 
 value of that response at the given q².
-
-CRITICAL: Proton and neutron responses are SEPARATE because WIMPs can have
-different interaction strengths for each nucleon type.
 """
 function _load_responses_at_q2(isotope::String, q2::Float64)
     
@@ -349,8 +296,7 @@ function _load_responses_at_q2(isotope::String, q2::Float64)
     responses_p = Dict{Symbol, Float64}()
     responses_n = Dict{Symbol, Float64}()
     
-    # Load monopole (M) responses
-    # M.plus is isoscalar (Z+N terms), M.minus is isovector (N-Z terms)
+    # Load monopole responses.
     try
         m_plus_dataset = DataRegistryStore.get_response_raw(isotope, Symbol("M.plus"))
         m_plus_resp = NuclearResponses.configure(; dataset=m_plus_dataset, b=isotope_data.b)
@@ -360,9 +306,7 @@ function _load_responses_at_q2(isotope::String, q2::Float64)
         m_minus_resp = NuclearResponses.configure(; dataset=m_minus_dataset, b=isotope_data.b)
         M_minus_val = m_minus_resp.response(q2)(m_minus_resp.params)
         
-        # Reconstruct diagonal entries
-        # M[n,n] = M_plus + M_minus
-        # M[p,p] = M_plus - M_minus
+        # Reconstruct proton/neutron diagonal entries.
         M_nn = M_plus_val + M_minus_val
         M_pp = M_plus_val - M_minus_val
         
@@ -373,7 +317,7 @@ function _load_responses_at_q2(isotope::String, q2::Float64)
         responses_n[:M_total] = 0.0
     end
     
-    # Load dipole (Φ'') responses
+    # Load dipole responses.
     try
         phi_plus_dataset = DataRegistryStore.get_response_raw(isotope, Symbol("PhiPrimePrime.plus"))
         phi_plus_resp = NuclearResponses.configure(; dataset=phi_plus_dataset, b=isotope_data.b)
@@ -393,8 +337,7 @@ function _load_responses_at_q2(isotope::String, q2::Float64)
         responses_n[:Phi_total] = 0.0
     end
     
-    # Load transverse spin responses Σ'(L=1) and Σ'(L=3)
-    # These are EXPLICITLY nucleon-type dependent
+    # Load transverse spin responses Σ'(L=1) and Σ'(L=3).
     for L in [1, 3]
         try
             sigma_p_key = Symbol("SigmaPrime.p.L$L")
@@ -408,7 +351,6 @@ function _load_responses_at_q2(isotope::String, q2::Float64)
             sigma_n_resp = NuclearResponses.configure(; dataset=sigma_n_dataset, b=isotope_data.b)
             sigma_n_val = sigma_n_resp.response(q2)(sigma_n_resp.params)
             
-            # Store SEPARATELY - proton coupling goes to proton response, etc.
             responses_p[Symbol("Sigma_L$(L)_p")] = sigma_p_val
             responses_n[Symbol("Sigma_L$(L)_n")] = sigma_n_val
         catch
@@ -417,7 +359,7 @@ function _load_responses_at_q2(isotope::String, q2::Float64)
         end
     end
     
-    # Load longitudinal spin responses Σ''(L=1) and Σ''(L=3)
+    # Load longitudinal spin responses Σ''(L=1) and Σ''(L=3).
     for L in [1, 3]
         try
             sigmall_p_key = Symbol("SigmaPrimePrime.p.L$L")

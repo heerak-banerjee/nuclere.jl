@@ -49,6 +49,22 @@ q = 0.1  # GeV
 form_factor = config.response(q)(quark_couplings)
 ```
 
+## Examples
+
+All examples are under [examples/](./examples/):
+
+- [CEvNS_FormFactors_133Cs.ipynb](./examples/CEvNS_FormFactors_133Cs.ipynb): interactive notebook walkthrough
+- [coupling_level_interfaces.jl](./examples/coupling_level_interfaces.jl): response functions/matrices with quark-level vs nucleon-level couplings
+- [data_registry_introspection.jl](./examples/data_registry_introspection.jl): pure data-reading operations (isotopes, responses, source/version entries)
+- [data_versions_catalog_overview.jl](./examples/data_versions_catalog_overview.jl): overview of all tracked dataset versions and fit-table inventories
+- [wimp_nreft_response_matrices.jl](./examples/wimp_nreft_response_matrices.jl): WIMP NREFT matrix construction from nucleon-level couplings
+- [wimp_nreft_autodiff_examples.jl](./examples/wimp_nreft_autodiff_examples.jl): AD and batch-processing workflows
+
+Notebook vs scripts:
+- Use notebooks for interactive exploration and plotting.
+- Use scripts for reproducible runs, CI checks, and version-controlled examples.
+- Keeping both is useful: notebook for onboarding, scripts for stable pipelines.
+
 ### WIMP NREFT Response Matrices
 
 ```julia
@@ -164,6 +180,12 @@ data/
 └── hadronic/            # Hadronic matrix elements
     └── nucleon/         # Nucleon structure constants
 ```
+
+Repository-level dataset version metadata is tracked in
+[data_versions_catalog.toml](./src/data/data_versions_catalog.toml),
+including source/version coverage for nuclear and hadronic entries plus
+fit-table inventories from [ChiralEFT4DM/](/Users/heerakbanerjee/Documents/nuclere.jl/ChiralEFT4DM)
+and metadata-only literature versions with author/year/DOI provenance.
 
 ## References
 

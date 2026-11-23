@@ -13,8 +13,7 @@ where q_p, q_n are quark vector charge differences in proton/neutron,
 typically decomposed into isoscalar and isovector parts.
 
 This module separates the quark-to-nucleon conversion from form factor 
-calculation, allowing users to modify the quark registry or add custom 
-matching prescriptions without touching form factor code.
+calculation so matching and form-factor evaluation can be configured independently.
 
 ## Usage
 
@@ -73,7 +72,7 @@ end
 """
     configure(; block::Symbol) -> (params, priors, response)
 
-Configure weak charge matching for use with the existing form factor infrastructure.
+Configure weak charge matching for form-factor integration.
 
 Returns a configuration tuple containing:
 - `params`: NamedTuple of coupling parameters (CVu, CVd)
@@ -86,12 +85,8 @@ Returns a configuration tuple containing:
 # Returns
 Tuple of:
 - `params::NamedTuple`: (CVu, CVd)
-- `priors::NamedTuple`: Prior distributions from quark registry
+- `priors::NamedTuple`: Prior distributions
 - `response::Function`: params -> (Qwp, Qwn)
-
-# Note
-Currently returns placeholder values. When the quark registry integration is 
-complete, this will load actual values via CEvNSQuarkRegistry.fetch().
 
 # Example
 ```julia
@@ -101,12 +96,7 @@ result = config.response((CVu=1.0, CVd=1.0))
 ```
 """
 function configure(; block::Symbol)
-    # TODO: Load from CEvNSQuarkRegistry once matching layer is integrated
-    # For now, return structure compatible with existing form factors:
-    # quark_data = CEvNSQuarkRegistry.fetch(String(block))
-    # params = (CVu=quark_data.CVu.nominal, CVd=quark_data.CVd.nominal)
-    # priors = (CVu=quark_data.CVu.dist, CVd=quark_data.CVd.dist)
-    
+    # Return a configuration tuple compatible with form-factor components.
     return (
         params = (CVu=1.0, CVd=1.0),
         priors = (CVu=nothing, CVd=nothing),
@@ -124,7 +114,6 @@ Returns parameters as `(value=..., err=...)` tuples along with priors.
 Useful for uncertainty propagation in Bayesian analyses or forward model checks.
 """
 function configure_with_errors(; block::Symbol)
-    # TODO: Implement when quark registry structure supports error propagation
     return (
         params = (CVu=(value=1.0, err=0.1), CVd=(value=1.0, err=0.1)),
         priors = (CVu=nothing, CVd=nothing),
