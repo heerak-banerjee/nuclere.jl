@@ -2,3 +2,5 @@
 /refs/
 .extra/
 .venv/
+docs/build/
+docs/src/generated/
