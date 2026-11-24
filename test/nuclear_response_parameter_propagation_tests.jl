@@ -28,7 +28,14 @@
         spin = model.params.spin_structure_factors
         changed_spin = merge(spin, (responses=(transverse=changed_axial.responses,),))
         @test model.spin_structure_factors(q2)(changed_spin).transverse.S00 != model.spin_structure_factors(q2)(spin).transverse.S00
-        @test_throws FieldError model.weak_form_factor_from_quark(q2)(merge(wp, (responses=(;),)))
+        missing_response_error = try
+            model.weak_form_factor_from_quark(q2)(merge(wp, (responses=(;),)))
+            nothing
+        catch err
+            err
+        end
+        @test missing_response_error !== nothing
+        @test occursin("no field", sprint(showerror, missing_response_error))
         @test_throws ErrorException model.weak_form_factor_from_quark(q2)(merge(wp,
             (responses=NamedTuple{(name,)}(((terms=Float64[],),)),)))
 
