@@ -2,7 +2,7 @@
 
 julia_version = "1.12.1"
 manifest_format = "2.0"
-project_hash = "e7be4e93e87e1e25964cb6d3b40f3ad01582d91a"
+project_hash = "7ba711cdfc49f31356615c65c14257596325d7f0"
 
 [[deps.Accessors]]
 deps = ["CompositionsBase", "ConstructionBase", "Dates", "InverseFunctions", "MacroTools"]
@@ -191,6 +191,10 @@ version = "1.0.6"
     ChangesOfVariables = "9e997f8a-9a97-42d5-a9f1-ce6bfc15e2c0"
     InverseFunctions = "3587e190-3f89-42d0-90ee-14403ec27112"
 
+[[deps.Logging]]
+uuid = "56ddb016-857b-54e1-b83d-db4d58db5568"
+version = "1.11.0"
+
 [[deps.MacroTools]]
 git-tree-sha1 = "1e0228a030642014fe5cfe68c2c0a818f9e3f522"
 uuid = "1914dd2f-81c6-5fcd-8719-6d5c9610ff09"
@@ -203,10 +207,10 @@ uuid = "e1d29d7a-bbdc-5cf2-9ac0-f12de2c33e28"
 version = "1.2.1"
 
 [[deps.Nuclere]]
-deps = ["Distributions", "LinearAlgebra", "TOML"]
+deps = ["Dates", "Distributions", "LinearAlgebra", "Logging", "TOML"]
 path = "."
 uuid = "c148d3bd-34df-4d3c-8aae-130bd9895193"
-version = "1.0.0"
+version = "0.1.0"
 
 [[deps.OpenBLAS_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
