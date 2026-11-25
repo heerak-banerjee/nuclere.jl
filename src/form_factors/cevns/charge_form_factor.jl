@@ -32,7 +32,7 @@ Modeling notes:
   * This module does not rely on mutable global overrides.
 
 Units (all dimensionful inputs/outputs):
-  * `q2` : fm⁻² (NOT GeV²; convert via `q2_fm = (q_GeV * 5.0677)^2`)
+  * `q2_fm2` : fm⁻² (NOT GeV²; convert via `q2_fm = (q_GeV * 5.0677)^2`)
   * `mN` : fm⁻¹
   * `r2Ep`, `r2En` : fm²
   * `κp` : dimensionless
@@ -55,11 +55,11 @@ const _GEV_TO_FM_INV = 5.067730716156395  # 1 GeV = 5.0677... fm^{-1}
 
 _resp(sym::AbstractString) = Symbol(sym)
 
-function _nominal_response(isotope::String, response::Symbol, q2)
+function _nominal_response(isotope::String, response::Symbol, q2_fm2)
     dataset = DataRegistryStore.get_response_raw(isotope, response)
     b = DataRegistryStore.get_isotope_raw(isotope).b
     model = NuclearResponses.configure(; dataset=dataset, b=b)
-    return model.response(q2)(model.params)
+    return model.response(q2_fm2)(model.params)
 end
 
 """Convert isospin ± responses to proton/neutron basis."""
@@ -124,12 +124,12 @@ end
 """Internal pure core for Fch(q²) with explicit hadronic inputs."""
 function _charge_form_factor_core(
     isotope::String,
-    q2;
+    q2_fm2;
     mN = _mN_fm_inv(),
     r2Ep = charge_inputs().r2Ep,
     r2En = charge_inputs().r2En,
     κp = charge_inputs().κp,
-    response = symbol -> _nominal_response(isotope, symbol, q2),
+    response = symbol -> _nominal_response(isotope, symbol, q2_fm2),
     iso = DataRegistryStore.get_isotope_raw(isotope)
 )
     Z = iso.Z
@@ -145,7 +145,7 @@ function _charge_form_factor_core(
     FPhi_minus = response(_resp("PhiPrimePrime.minus"))
     FPhip, FPhin = _pn_from_pm(FPhi_plus, FPhi_minus)
 
-    t = -q2
+    t = -q2_fm2
 
     # Expression as provided by user
     num =
@@ -165,14 +165,14 @@ function configure(isotope::String)
     return (
         params=merge(hadronic.params, nuclear.params),
         priors=merge(hadronic.priors, nuclear.priors),
-        response=q2 -> params -> _charge_form_factor_core(
-            isotope, q2; mN=params.mN, r2Ep=params.r2Ep, r2En=params.r2En,
-            κp=params.κp, response=nuclear.response(q2)(params), iso=iso),
+        response=q2_fm2 -> params -> _charge_form_factor_core(
+            isotope, q2_fm2; mN=params.mN, r2Ep=params.r2Ep, r2En=params.r2En,
+            κp=params.κp, response=nuclear.response(q2_fm2)(params), iso=iso),
     )
 end
 
 """
-    charge_form_factor(isotope, q2; mN, r2Ep, r2En, κp)
+    charge_form_factor(isotope, q2_fm2; mN, r2Ep, r2En, κp)
 
 Compute the nuclear charge form factor Fch(q²). Hadronic inputs default to the
 loaded `hadronic_data.toml` values, and can be overridden explicitly (e.g. as
@@ -180,19 +180,19 @@ BAT.jl nuisance parameters).
 
 Arguments:
   * `isotope::String`
-  * `q2` :: Real or AbstractArray (fm⁻²)
+  * `q2_fm2` :: Real or AbstractArray (fm⁻²)
 
-Returns the same shape as `q2`.
+Returns the same shape as `q2_fm2`.
 """
 function charge_form_factor(
     isotope::String,
-    q2;
+    q2_fm2;
     mN::Real = _mN_fm_inv(),
     r2Ep::Real = charge_inputs().r2Ep,
     r2En::Real = charge_inputs().r2En,
     κp::Real = charge_inputs().κp,
 )
-    return _charge_form_factor_core(isotope, q2; mN=mN, r2Ep=r2Ep, r2En=r2En, κp=κp)
+    return _charge_form_factor_core(isotope, q2_fm2; mN=mN, r2Ep=r2Ep, r2En=r2En, κp=κp)
 end
 
 end # module ChargeFormFactor

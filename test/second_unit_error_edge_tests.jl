@@ -115,5 +115,71 @@
 
     @testset "spin channel validation" begin
         @test_throws ErrorException NR.configure_spin(isotope="133Cs", channel=:bad_channel)
+
+        Nuclere.load(Nuclere.NuclearData(), joinpath(@__DIR__, "../src/data/nuclear_data.toml"))
+        temp_iso = "EdgeSpinIso_$(Base.getpid())"
+        temp_iso in Nuclere.list(Nuclere.NuclearData()) && Nuclere.remove(Nuclere.NuclearData(), temp_iso)
+        Nuclere.add(Nuclere.NuclearData(), temp_iso; A=21, Z=10, J=1//2, M=20.0, b=1.9)
+        Nuclere.add(
+            Nuclere.NuclearData(),
+            temp_iso,
+            Symbol("SigmaPrime.p.L1");
+            source="x",
+            year=2020,
+            parameterisation="param0",
+            terms=[(pow=0, coeff=1.0)],
+        )
+        @test_throws ErrorException NR.configure_spin(isotope=temp_iso, channel=:transverse)
+        Nuclere.remove(Nuclere.NuclearData(), temp_iso)
+    end
+
+    @testset "y-based parameterisation compatibility" begin
+        Nuclere.load(Nuclere.NuclearData(), joinpath(@__DIR__, "../src/data/nuclear_data.toml"))
+        temp_iso = "EdgeParamIso_$(Base.getpid())"
+        temp_iso in Nuclere.list(Nuclere.NuclearData()) && Nuclere.remove(Nuclere.NuclearData(), temp_iso)
+        Nuclere.add(Nuclere.NuclearData(), temp_iso; A=21, Z=10, J=1//2, M=20.0, b=2.0)
+
+        # f(q2) = exp(-u/2) * (3 + 5u), u=q2*b^2/2
+        Nuclere.add(
+            Nuclere.NuclearData(),
+            temp_iso,
+            Symbol("M.plus");
+            source="x",
+            year=2020,
+            parameterisation="param0",
+            terms=[(pow=0, coeff=3.0), (pow=1, coeff=5.0)],
+        )
+        # Same function in y form: y=u/2 => coeffs [3,10]
+        Nuclere.add(
+            Nuclere.NuclearData(),
+            temp_iso,
+            Symbol("M.minus");
+            source="x",
+            year=2020,
+            parameterisation="param_y",
+            terms=[(pow=0, coeff=3.0), (pow=1, coeff=10.0)],
+        )
+        # f(q2) = exp(-u) * (7 + 2y), y=u/2
+        Nuclere.add(
+            Nuclere.NuclearData(),
+            temp_iso,
+            Symbol("PhiPrimePrime.plus");
+            source="x",
+            year=2020,
+            parameterisation="param_2y",
+            terms=[(pow=0, coeff=7.0), (pow=1, coeff=2.0)],
+        )
+
+        q2 = 0.37
+        m_plus = Nuclere.configure(Nuclere.NuclearResponseLayer(); isotope=temp_iso, response=Symbol("M.plus"))
+        m_minus = Nuclere.configure(Nuclere.NuclearResponseLayer(); isotope=temp_iso, response=Symbol("M.minus"))
+        phi_plus = Nuclere.configure(Nuclere.NuclearResponseLayer(); isotope=temp_iso, response=Symbol("PhiPrimePrime.plus"))
+
+        @test isapprox(m_plus.response(q2)(m_plus.params), m_minus.response(q2)(m_minus.params); rtol=1e-12, atol=1e-12)
+        u = q2 * (2.0^2) / 2
+        y = u / 2
+        @test isapprox(phi_plus.response(q2)(phi_plus.params), exp(-u) * (7 + 2y); rtol=1e-12, atol=1e-12)
+
+        Nuclere.remove(Nuclere.NuclearData(), temp_iso)
     end
 end

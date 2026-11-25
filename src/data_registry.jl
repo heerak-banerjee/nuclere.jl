@@ -14,6 +14,7 @@ export load,
        get_isotope_raw,
        get_response_raw,
        list_responses,
+       list_hadronic_entries,
        get_term_raw
 
 const _NUCLEAR = Dict{String,Dict{Symbol,Any}}()
@@ -346,6 +347,28 @@ end
 function list(kind::Symbol, isotope::String)
     kind == :nuclear || error("Nested list only applies to :nuclear data")
     return list_responses(isotope)
+end
+
+function _collect_hadronic_entries!(entries::Vector{Symbol}, prefix::Vector{Symbol}, node)
+    if node isa Dict{Symbol,Any} && haskey(node, :terms)
+        push!(entries, Symbol(join(string.(prefix), ".")))
+        return nothing
+    end
+    node isa Dict{Symbol,Any} || return nothing
+    for key in sort!(collect(keys(node)); by=string)
+        child = node[key]
+        child isa Dict{Symbol,Any} || continue
+        _collect_hadronic_entries!(entries, [prefix; key], child)
+    end
+    return nothing
+end
+
+function list_hadronic_entries()
+    entries = Symbol[]
+    for key in sort!(collect(keys(_HADRONIC)); by=string)
+        _collect_hadronic_entries!(entries, [key], _HADRONIC[key])
+    end
+    return entries
 end
 
 function fetch(kind::Symbol, isotope::String)

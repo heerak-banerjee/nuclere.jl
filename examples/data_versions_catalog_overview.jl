@@ -35,20 +35,23 @@ for v in hadronic["versions"]
     println("  - ", v["id"], " | ", v["source"], ", entries=", v["entry_count"], ", ingestion=", ingestion)
 end
 
-chiral = catalog["chiral_eft4dm"]
-println("\nChiral EFT fit tables")
-println("  version: ", chiral["version_id"])
-println("  directory: ", chiral["data_dir"])
-println("  datasets: ", chiral["dataset_count"])
+prd99 = only(filter(v -> v["source"] == "PhysRevD.99.055031", nuclear["versions"]))
+println("\nPRD99.055031 ingestion")
+println("  source: ", prd99["source"])
+println("  doi: ", prd99["doi"])
+println("  response entries in registry: ", prd99["entry_count"])
+println("  helper notebook: ", get(prd99, "auxiliary_material", "none"))
+println("  helper role: ", get(prd99, "auxiliary_material_role", "none"))
 
-counts = Dict{String,Int}()
-for d in chiral["datasets"]
-    tag = d["channel_tag"]
-    counts[tag] = get(counts, tag, 0) + 1
+source_counts = Dict{String,Int}()
+for (k, block) in TOML.parsefile(joinpath(@__DIR__, "..", "src", "data", "nuclear_data.toml"))
+    occursin(".", k) || continue
+    src = get(block, "source", "unknown")
+    source_counts[src] = get(source_counts, src, 0) + 1
 end
-println("  channel counts:")
-for tag in sort(collect(keys(counts)))
-    println("    ", tag, " => ", counts[tag])
+println("  source entry counts from nuclear_data.toml:")
+for src in sort(collect(keys(source_counts)))
+    println("    ", src, " => ", source_counts[src])
 end
 
 println("\nDone.")

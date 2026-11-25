@@ -35,42 +35,46 @@ Pkg.add(url="https://github.com/heerak-banerjee/nuclere.jl.git")
 ```julia
 using nuclere
 
-# Configure form factor calculator for a target nucleus
-config = CEvNSFormFactorLayer.configure(
+# Compute CEvNS form factors with q² input in GeV²
+q2_gev2 = [1e-4, 5e-4, 1e-3]
+result = cevns_form_factors(
     isotope="133Cs",
-    interaction=:charge
+    q2_gev2=q2_gev2,
+    quark_couplings=(CVu=0.5, CVd=-0.3),
 )
-
-# Define quark-level couplings
-quark_couplings = (CVu=0.5, CVd=-0.3)
-
-# Compute form factor at momentum transfer q
-q = 0.1  # GeV
-form_factor = config.response(q)(quark_couplings)
 ```
 
 ## Examples
 
 All examples are under [examples/](./examples/):
 
-- [CEvNS_FormFactors_133Cs.ipynb](./examples/CEvNS_FormFactors_133Cs.ipynb): interactive notebook walkthrough
-- [coupling_level_interfaces.jl](./examples/coupling_level_interfaces.jl): response functions/matrices with quark-level vs nucleon-level couplings
-- [data_registry_introspection.jl](./examples/data_registry_introspection.jl): pure data-reading operations (isotopes, responses, source/version entries)
-- [data_versions_catalog_overview.jl](./examples/data_versions_catalog_overview.jl): overview of all tracked dataset versions and fit-table inventories
-- [wimp_nreft_response_matrices.jl](./examples/wimp_nreft_response_matrices.jl): WIMP NREFT matrix construction from nucleon-level couplings
-- [wimp_nreft_autodiff_examples.jl](./examples/wimp_nreft_autodiff_examples.jl): AD and batch-processing workflows
+- [CEvNS_FormFactors_133Cs.ipynb](./examples/CEvNS_FormFactors_133Cs.ipynb): CEvNS weak/charge/axial workflow with plots
+- [WIMP_NREFT_Xe.ipynb](./examples/WIMP_NREFT_Xe.ipynb): 129Xe NREFT response channels vs q² (GeV² axis)
+- [WIMP_NREFT_Autodiff.ipynb](./examples/WIMP_NREFT_Autodiff.ipynb): gradient and optimization visualization
+- [Data_Registry_and_Versions.ipynb](./examples/Data_Registry_and_Versions.ipynb): simple registry and catalog discovery APIs
+- [coupling_level_interfaces.jl](./examples/coupling_level_interfaces.jl): method-level script reference
+- [data_registry_introspection.jl](./examples/data_registry_introspection.jl): detailed script-level data introspection
+- [data_versions_catalog_overview.jl](./examples/data_versions_catalog_overview.jl): detailed script-level catalog inspection
+- [wimp_nreft_response_matrices.jl](./examples/wimp_nreft_response_matrices.jl): script response-matrix construction
+- [wimp_nreft_autodiff_examples.jl](./examples/wimp_nreft_autodiff_examples.jl): script AD/batch workflows
 
 Notebook vs scripts:
 - Use notebooks for interactive exploration and plotting.
 - Use scripts for reproducible runs, CI checks, and version-controlled examples.
 - Keeping both is useful: notebook for onboarding, scripts for stable pipelines.
 
+Notebook precompile warnings:
+- If you see `cache misses: wrong dep version loaded` in IJulia, restart the notebook kernel and run:
+  ```julia
+  using Pkg
+  Pkg.instantiate()
+  Pkg.resolve()
+  ```
+- This is an environment/precompile cache mismatch and does not indicate a Nuclere model error.
+
 ### WIMP NREFT Response Matrices
 
 ```julia
-# Configure WIMP NREFT calculator
-wimp_config = WIMPNREFTFormFactors.configure(isotope="Xe129")
-
 # Define nucleon-level couplings (28 NREFT coefficients)
 nucleon_couplings = (
     c1_p=1.0, c1_n=1.0,
@@ -78,10 +82,53 @@ nucleon_couplings = (
     # ... (24 more coefficients)
 )
 
-# Compute response matrix at momentum transfer q²
-q2 = 0.01  # GeV²
-W = wimp_config.response_matrices(q2)(nucleon_couplings)
+# Compute response matrices with q² provided in GeV²
+q2_gev2 = collect(range(1e-4, 3.6e-3; length=50))
+scan = wimp_nreft_scan(
+    isotope="129Xe",
+    q2_gev2=q2_gev2,
+    couplings=nucleon_couplings,
+)
+W_first = scan.matrices[:, :, 1]
+
+# Base nuclear W tensors are available independently of WIMP couplings.
+W_nuclear = wimp_w_tensors(isotope="129Xe", q2_gev2=1e-3).tensors
+
+# Couplings can also be passed as a 28-element vector for MC/optimizer pipelines.
+couplings_vec = zeros(28); couplings_vec[1] = 1.0; couplings_vec[2] = 1.0
+single = wimp_nreft_responses(isotope="129Xe", q2_gev2=1e-3, couplings=couplings_vec)
+R = single.r_tensors
 ```
+
+Missing required nuclear response channels now raise an error when the corresponding couplings are nonzero. Nonzero `c8`-`c15` couplings also raise an error because current matrix construction supports `c1`-`c7` only.
+
+Kinematic inputs are fail-fast validated in the WIMP pipeline: non-finite or negative `q2_gev2` values and unphysical transverse-velocity evaluations throw explicit errors and are recorded in runtime logs.
+
+### WIMP high-energy matching (arXiv:1505.03117)
+
+```julia
+uv_params = (
+    h1=0.4, h2=0.0, h3=0.1, h4=0.0,
+    lambda1=1.1, lambda2=0.0, lambda3=0.2, lambda4=0.0,
+    mphi=3.0, mG=7.0, mchi=50.0,
+)
+
+couplings = wimp_nreft_match_couplings(
+    wimp_spin=1//2,
+    mediator_charge=:uncharged,
+    hadronic_mode=:universal,
+    params=uv_params,
+)
+
+matched = wimp_nreft_responses(
+    isotope="129Xe",
+    q2_gev2=1e-3,
+    couplings=couplings,
+)
+```
+
+The matching API supports both universal and quark-resolved hadronic paths and preserves
+the 1505.03117 coupling-name conventions (`h_i`, `g_i`, `lambda_i`, `b_i`, `y_i`, `l_i`, `d_i`).
 
 ### Matching Layer: Quark to Nucleon
 
@@ -191,8 +238,10 @@ data/
 Repository-level dataset version metadata is tracked in
 [data_versions_catalog.toml](./src/data/data_versions_catalog.toml),
 including source/version coverage for nuclear and hadronic entries plus
-fit-table inventories from [ChiralEFT4DM/](/Users/heerakbanerjee/Documents/nuclere.jl/ChiralEFT4DM)
-and metadata-only literature versions with author/year/DOI provenance.
+direct attribution of PRD99.055031-ingested table entries and metadata-only
+literature versions with author/year/DOI provenance. The
+[ChiralEFT4DM/](/Users/heerakbanerjee/Documents/nuclere.jl/ChiralEFT4DM)
+notebook is treated as auxiliary material, not a distinct data source.
 
 ## References
 

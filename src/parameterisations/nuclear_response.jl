@@ -5,7 +5,7 @@ Nuclear response parameterisation:
 F(u) = exp(-u/2) * Σ c_i u^i, with u = q²b²/2.
 
 Units (all dimensionful quantities):
-  * `q2` : fm⁻² (NOT GeV²; convert via `q2_fm = (q_GeV * 5.0677)^2`)
+  * `q2_fm2` : fm⁻² (NOT GeV²; convert via `q2_fm = (q_GeV * 5.0677)^2`)
   * `b`  : fm (harmonic oscillator length, from `nuclear_data.toml`)
 """
 module NuclearResponses
@@ -50,22 +50,48 @@ function _term_coefficients(dataset, params::NamedTuple = NamedTuple())
     return coeffs
 end
 
-function _evaluate_param0(dataset, b, q2, params::NamedTuple = NamedTuple())
+function _evaluate_param0(dataset, b, q2_fm2, params::NamedTuple = NamedTuple())
     coeffs = _term_coefficients(dataset, params)
-    u = q2 .* b^2 ./ 2
+    u = q2_fm2 .* b^2 ./ 2
     poly = zero(u)
 
     @inbounds for (term, coeff) in zip(dataset.terms, coeffs)
-        poly = poly .+ coeff .* u .^ term.pow  # non-mutating: works for scalar or array q2, and AD-safe
+        poly = poly .+ coeff .* u .^ term.pow  # non-mutating: works for scalar or array q2_fm2, and AD-safe
     end
 
     return exp.(-u ./ 2) .* poly
 end
 
+function _evaluate_param_y(dataset, b, q2_fm2, params::NamedTuple = NamedTuple())
+    coeffs = _term_coefficients(dataset, params)
+    y = q2_fm2 .* b^2 ./ 4
+    poly = zero(y)
+
+    @inbounds for (term, coeff) in zip(dataset.terms, coeffs)
+        poly = poly .+ coeff .* y .^ term.pow
+    end
+
+    return exp.(-y) .* poly
+end
+
+function _evaluate_param_2y(dataset, b, q2_fm2, params::NamedTuple = NamedTuple())
+    coeffs = _term_coefficients(dataset, params)
+    y = q2_fm2 .* b^2 ./ 4
+    poly = zero(y)
+
+    @inbounds for (term, coeff) in zip(dataset.terms, coeffs)
+        poly = poly .+ coeff .* y .^ term.pow
+    end
+
+    return exp.(-2 .* y) .* poly
+end
+
 function _response_function(dataset, b)
     parameterisation = Base.get(dataset, :parameterisation, _DEFAULT_PARAMETERISATION)
-    parameterisation == "param0" || error("Unsupported nuclear response parameterisation '$parameterisation'.")
-    return q2 -> (params -> _evaluate_param0(dataset, b, q2, params))
+    parameterisation == "param0" && return q2_fm2 -> (params -> _evaluate_param0(dataset, b, q2_fm2, params))
+    parameterisation == "param_y" && return q2_fm2 -> (params -> _evaluate_param_y(dataset, b, q2_fm2, params))
+    parameterisation == "param_2y" && return q2_fm2 -> (params -> _evaluate_param_2y(dataset, b, q2_fm2, params))
+    error("Unsupported nuclear response parameterisation '$parameterisation'. Supported values: param0, param_y, param_2y.")
 end
 
 function _build_params(dataset)
@@ -98,9 +124,9 @@ function configure_responses(isotope::String, symbols)
     variable = Tuple(name for name in names if !isempty(getfield(models, name).params))
     params = NamedTuple{variable}(Tuple(getfield(models, name).params for name in variable))
     priors = NamedTuple{variable}(Tuple(getfield(models, name).priors for name in variable))
-    response = q2 -> params -> symbol -> begin
+    response = q2_fm2 -> params -> symbol -> begin
         model = getfield(models, symbol)
-        model.response(q2)(isempty(model.params) ? model.params : getfield(params, symbol))
+        model.response(q2_fm2)(isempty(model.params) ? model.params : getfield(params, symbol))
     end
     return (params=params, priors=priors, response=response)
 end
@@ -128,7 +154,13 @@ function _spin_pairs(isotope::String, channel::Symbol)
         end
     end
 
-    common = sort!(collect(intersect(proton, neutron)))
+    common_set = intersect(proton, neutron)
+    missing_proton = sort!(collect(setdiff(neutron, common_set)))
+    missing_neutron = sort!(collect(setdiff(proton, common_set)))
+    isempty(missing_proton) || error("Missing proton spin responses for channel '$channel' at multipoles L=$(join(missing_proton, ", ")) for isotope '$isotope'.")
+    isempty(missing_neutron) || error("Missing neutron spin responses for channel '$channel' at multipoles L=$(join(missing_neutron, ", ")) for isotope '$isotope'.")
+
+    common = sort!(collect(common_set))
     return [(p = Symbol(prefix * ".p.L" * string(L)), n = Symbol(prefix * ".n.L" * string(L))) for L in common]
 end
 
@@ -173,18 +205,18 @@ function _response_params_for(params::NamedTuple, symbol::Symbol, model::Nuclear
     return getfield(params.responses, symbol)
 end
 
-function _spin_components(channel::Symbol, pairs, models, params::NamedTuple, q2)
+function _spin_components(channel::Symbol, pairs, models, params::NamedTuple, q2_fm2)
     isempty(pairs) && error("No paired nuclear spin responses found for channel '$channel'.")
-    correction = 1 .- q2 .* params.rA2 ./ 6
-    S00 = zero(q2)
-    S01 = zero(q2)
-    S11 = zero(q2)
+    correction = 1 .- q2_fm2 .* params.rA2 ./ 6
+    S00 = zero(q2_fm2)
+    S01 = zero(q2_fm2)
+    S11 = zero(q2_fm2)
 
     for pair in pairs
         proton_model = models[pair.p]
         neutron_model = models[pair.n]
-        proton = proton_model.response(q2)(_response_params_for(params, pair.p, proton_model))
-        neutron = neutron_model.response(q2)(_response_params_for(params, pair.n, neutron_model))
+        proton = proton_model.response(q2_fm2)(_response_params_for(params, pair.p, proton_model))
+        neutron = neutron_model.response(q2_fm2)(_response_params_for(params, pair.n, neutron_model))
 
         plus = proton .+ neutron
         minus = correction .* (proton .- neutron)
@@ -209,7 +241,7 @@ function configure_spin(; isotope::String, channel::Symbol)
     return NuclearResponseModel(
         params = params,
         priors = priors,
-        response = q2 -> params -> _spin_components(channel, pairs, models, params, q2),
+        response = q2_fm2 -> params -> _spin_components(channel, pairs, models, params, q2_fm2),
     )
 end
 

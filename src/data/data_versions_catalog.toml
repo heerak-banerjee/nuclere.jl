@@ -7,7 +7,7 @@ external_scan_date = "2026-11-23"
 [nuclear]
 data_file = "src/data/nuclear_data.toml"
 isotope_count = 20
-response_entry_count = 153
+response_entry_count = 181
 
 [[nuclear.versions]]
 id = "nuclear_prd102_074018_2020"
@@ -34,6 +34,23 @@ response_families = ["M", "PhiPrimePrime", "FEb", "FPi", "FPiTheta"]
 model = "effective_response_parameterisation"
 method = "tabulated_polynomial_coefficients"
 assumptions = ["isotope-specific tabulations", "fixed source-specific coefficients"]
+data_location = "publication tables mirrored in src/data/nuclear_data.toml"
+auxiliary_material = "ChiralEFT4DM/ChiralEFT4DM_v1_0.ipynb"
+auxiliary_material_role = "helper_notebook_only_not_a_distinct_data_source"
+
+[[nuclear.versions]]
+id = "nuclear_prd94_063505_2016"
+authors = ["M. Hoferichter", "P. Klos", "J. Menendez", "A. Schwenk"]
+source = "PhysRevD.94.063505"
+doi = "10.1103/PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+entry_count = 28
+response_families = ["M", "PhiPrimePrime"]
+model = "shell_model"
+method = "tabulated_polynomial_coefficients"
+assumptions = ["dimensionless u=q^2*b^2/2 fit basis", "fixed c0=A for M.plus and c0=Z-N for M.minus", "m=5 for M and m=4 for PhiPrimePrime"]
+data_location = "Table IV mirrored in src/data/nuclear_data.toml"
 
 [[nuclear.versions]]
 id = "nuclear_prd88_083516_2013"
@@ -76,8 +93,23 @@ entry_count = 0
 response_families = ["nreft_response_basis"]
 model = "nreft_response_operator_basis"
 method = "nuclear_response_factorization"
-assumptions = ["operator basis beyond SI/SD reduction", "response decomposition by multipole/operator channel"]
-data_location = "publication/tables"
+assumptions = ["operator basis beyond SI/SD reduction", "response decomposition by multipole/operator channel", "supplemental Mathematica package uses y=(qb/2)^2 and Exp[-2y] structure factors"]
+data_location = "supplemental/dmformfactor-prc.m"
+ingestion = "metadata_only"
+
+[[nuclear.versions]]
+id = "nuclear_jcap_2013_02_004"
+authors = ["A. L. Fitzpatrick", "W. C. Haxton", "E. Katz", "N. Lubbers", "Y. Xu"]
+source = "JCAP.2013.02.004"
+doi = "10.1088/1475-7516/2013/02/004"
+year = 2013
+parameterisation = "literature_metadata_only"
+entry_count = 0
+response_families = ["nreft_operator_basis", "nuclear_response_taxonomy"]
+model = "galilean_invariant_nreft"
+method = "operator_basis_and_response_factorization"
+assumptions = ["non-relativistic operator basis up to O(q^2)", "nuclear responses tabulated in related follow-up/supplemental materials", "single-particle form factors of form exp(-y) p(y), y=(qb/2)^2"]
+data_location = "publication/main_text"
 ingestion = "metadata_only"
 
 [hadronic]
@@ -127,206 +159,6 @@ method = "nucleon_sigma_term_determination"
 assumptions = ["lattice QCD sigma-term extraction with chiral/continuum/volume treatment"]
 data_location = "publication/tables"
 ingestion = "metadata_only"
-
-[chiral_eft4dm]
-data_dir = "ChiralEFT4DM"
-version_id = "ChiralEFT4DM_v1_0"
-authors = ["M. Hoferichter", "P. Klos", "J. Menendez", "A. Schwenk"]
-descriptor_notebook = "ChiralEFT4DM/ChiralEFT4DM_v1_0.ipynb"
-dataset_count = 30
-file_format = "ascii_dat"
-method = "fit_tables"
-source = "PhysRevD.99.055031"
-doi = "10.1103/PhysRevD.99.055031"
-assumptions = ["generated fit tables", "mapping to canonical response labels done by filename tags"]
-
-[chiral_eft4dm.channel_map]
-"m+" = "M.plus"
-"m-" = "M.minus"
-"phi+" = "PhiPrimePrime.plus"
-"phi-" = "PhiPrimePrime.minus"
-"pi" = "FPi"
-"eb" = "FEb"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ar_wimps_eb_fit.dat"
-target_tag = "ar"
-channel_tag = "eb"
-canonical_response = "FEb"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ar_wimps_m+_fit.dat"
-target_tag = "ar"
-channel_tag = "m+"
-canonical_response = "M.plus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ar_wimps_m-_fit.dat"
-target_tag = "ar"
-channel_tag = "m-"
-canonical_response = "M.minus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ar_wimps_phi+_fit.dat"
-target_tag = "ar"
-channel_tag = "phi+"
-canonical_response = "PhiPrimePrime.plus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ar_wimps_phi-_fit.dat"
-target_tag = "ar"
-channel_tag = "phi-"
-canonical_response = "PhiPrimePrime.minus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ar_wimps_pi_fit.dat"
-target_tag = "ar"
-channel_tag = "pi"
-canonical_response = "FPi"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/f_wimps_eb_fit.dat"
-target_tag = "f"
-channel_tag = "eb"
-canonical_response = "FEb"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/f_wimps_m+_fit.dat"
-target_tag = "f"
-channel_tag = "m+"
-canonical_response = "M.plus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/f_wimps_m-_fit.dat"
-target_tag = "f"
-channel_tag = "m-"
-canonical_response = "M.minus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/f_wimps_phi+_fit.dat"
-target_tag = "f"
-channel_tag = "phi+"
-canonical_response = "PhiPrimePrime.plus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/f_wimps_phi-_fit.dat"
-target_tag = "f"
-channel_tag = "phi-"
-canonical_response = "PhiPrimePrime.minus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/f_wimps_pi_fit.dat"
-target_tag = "f"
-channel_tag = "pi"
-canonical_response = "FPi"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ge_wimps_eb_fit.dat"
-target_tag = "ge"
-channel_tag = "eb"
-canonical_response = "FEb"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ge_wimps_m+_fit.dat"
-target_tag = "ge"
-channel_tag = "m+"
-canonical_response = "M.plus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ge_wimps_m-_fit.dat"
-target_tag = "ge"
-channel_tag = "m-"
-canonical_response = "M.minus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ge_wimps_phi+_fit.dat"
-target_tag = "ge"
-channel_tag = "phi+"
-canonical_response = "PhiPrimePrime.plus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ge_wimps_phi-_fit.dat"
-target_tag = "ge"
-channel_tag = "phi-"
-canonical_response = "PhiPrimePrime.minus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/ge_wimps_pi_fit.dat"
-target_tag = "ge"
-channel_tag = "pi"
-canonical_response = "FPi"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/si_wimps_eb_fit.dat"
-target_tag = "si"
-channel_tag = "eb"
-canonical_response = "FEb"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/si_wimps_m+_fit.dat"
-target_tag = "si"
-channel_tag = "m+"
-canonical_response = "M.plus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/si_wimps_m-_fit.dat"
-target_tag = "si"
-channel_tag = "m-"
-canonical_response = "M.minus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/si_wimps_phi+_fit.dat"
-target_tag = "si"
-channel_tag = "phi+"
-canonical_response = "PhiPrimePrime.plus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/si_wimps_phi-_fit.dat"
-target_tag = "si"
-channel_tag = "phi-"
-canonical_response = "PhiPrimePrime.minus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/si_wimps_pi_fit.dat"
-target_tag = "si"
-channel_tag = "pi"
-canonical_response = "FPi"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/xe_wimps_eb_fit.dat"
-target_tag = "xe"
-channel_tag = "eb"
-canonical_response = "FEb"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/xe_wimps_m+_fit.dat"
-target_tag = "xe"
-channel_tag = "m+"
-canonical_response = "M.plus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/xe_wimps_m-_fit.dat"
-target_tag = "xe"
-channel_tag = "m-"
-canonical_response = "M.minus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/xe_wimps_phi+_fit.dat"
-target_tag = "xe"
-channel_tag = "phi+"
-canonical_response = "PhiPrimePrime.plus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/xe_wimps_phi-_fit.dat"
-target_tag = "xe"
-channel_tag = "phi-"
-canonical_response = "PhiPrimePrime.minus"
-
-[[chiral_eft4dm.datasets]]
-file = "ChiralEFT4DM/xe_wimps_pi_fit.dat"
-target_tag = "xe"
-channel_tag = "pi"
-canonical_response = "FPi"
 
 [proposed_future_versions]
 template_required_fields = ["id", "source", "doi", "year", "model", "method", "assumptions", "data_location"]

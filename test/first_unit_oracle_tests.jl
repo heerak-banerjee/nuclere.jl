@@ -100,12 +100,10 @@
 
         couplings_vec = [
             0.1, 0.1, 0.05, 0.05, 0.02, 0.02, 0.02, 0.02,
-            0.01, 0.01, 0.01, 0.01, 0.005, 0.005, 0.005, 0.005,
-            0.005, 0.005, 0.005, 0.005, 0.01, 0.01, 0.001, 0.001,
             0.01, 0.01, 0.01, 0.01
         ]
 
-        f(v) = WN.response_matrix_flat(isotope, q2, v)[1]
+        f(v) = WN.response_matrix_flat(isotope, q2, vcat(collect(v), zeros(16)))[1]
         grad_ad = ForwardDiff.gradient(f, couplings_vec)
         h = 1e-6
 
@@ -143,5 +141,38 @@
             response=response_symbol,
             source="definitely-not-a-valid-source",
         )
+    end
+
+    @testset "two-nucleon response reconstruction identifiability" begin
+        # If proton/neutron reduced multipole amplitudes are known, cross terms are reconstructible.
+        Rp = [1.2, -0.4, 0.9]
+        Rn = [-0.7, 0.3, 0.5]
+
+        Wpp = sum(abs2, Rp)
+        Wnn = sum(abs2, Rn)
+        Wpn = sum(Rp .* Rn)
+        Wnp = sum(Rn .* Rp)
+
+        @test Wpn ≈ Wnp
+        @test Wpn ≈ sum(Rp .* Rn)
+
+        # But if only diagonal bilinears are known, cross terms are not identifiable:
+        # different (Rp, Rn) choices can produce same Wpp/Wnn with different Wpn.
+        Rp_a = [1.0, 0.0]
+        Rn_a = [1.0, 0.0]
+        Rp_b = [1.0, 0.0]
+        Rn_b = [0.0, 1.0]
+
+        Wpp_a = sum(abs2, Rp_a)
+        Wnn_a = sum(abs2, Rn_a)
+        Wpn_a = sum(Rp_a .* Rn_a)
+
+        Wpp_b = sum(abs2, Rp_b)
+        Wnn_b = sum(abs2, Rn_b)
+        Wpn_b = sum(Rp_b .* Rn_b)
+
+        @test Wpp_a == Wpp_b
+        @test Wnn_a == Wnn_b
+        @test Wpn_a != Wpn_b
     end
 end

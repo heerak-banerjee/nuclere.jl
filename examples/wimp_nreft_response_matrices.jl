@@ -15,6 +15,7 @@ This example demonstrates how to:
 
 include("../src/Nuclere.jl")
 using Printf, LinearAlgebra
+const GEV2_TO_FM2_INV = 5.067730716156395^2
 
 # Step 1: Load nuclear data
 println(repeat("=", 70))
@@ -68,11 +69,12 @@ for key in [:c1_p, :c3_p, :c4_p, :c5_p]
 end
 
 # Compute and display response matrix
-q2_test = 1.0  # momentum transfer squared [fm⁻²]
+q2_test = 0.04  # momentum transfer squared [GeV²]
+q2_test_fm2 = q2_test * GEV2_TO_FM2_INV
 compute_W = model.response_matrices
-W_iso = compute_W(q2_test)(isoscalar_couplings)
+W_iso = compute_W(q2_test_fm2)(isoscalar_couplings)
 
-println("\nResponse Matrix at q² = $q2_test fm⁻² (isoscalar)")
+println("\nResponse Matrix at q² = $q2_test GeV² (isoscalar)")
 println("Matrix rows/cols correspond to:")
 println("  1 = M      (monopole/spin-independent)")
 println("  2 = Φ''    (dipole/momentum-dependent)")
@@ -112,7 +114,7 @@ isovector_couplings = (
     c15_p=0.0, c15_n=0.0,
 )
 
-W_iso_v = compute_W(q2_test)(isovector_couplings)
+W_iso_v = compute_W(q2_test_fm2)(isovector_couplings)
 
 println("\nMonopole response (W[1,1]):")
 println("  Isoscalar (c_p=c_n): ", W_iso[1,1])
@@ -142,7 +144,7 @@ neutron_only_couplings = (
     c15_p=0.0, c15_n=0.0,
 )
 
-W_n_only = compute_W(q2_test)(neutron_only_couplings)
+W_n_only = compute_W(q2_test_fm2)(neutron_only_couplings)
 
 println("\nMonopole response (W[1,1]):")
 println("  Isoscalar (c_p=c_n): ", W_iso[1,1])
@@ -154,12 +156,12 @@ println("\n" * repeat("=", 70))
 println("Momentum Dependence: Diagonal Elements vs q²")
 println(repeat("=", 70))
 
-q2_values = [0.1, 0.5, 1.0, 2.0, 5.0, 10.0]
-println("\n  q² (fm⁻²)   W[1,1] (M)    W[2,2] (Φ'')   W[3,3] (Σ'_L1)")
+q2_values = [0.004, 0.02, 0.04, 0.08, 0.2, 0.4]
+println("\n  q² (GeV²)   W[1,1] (M)    W[2,2] (Φ'')   W[3,3] (Σ'_L1)")
 println("  " * repeat("─", 50))
 
 for q2 in q2_values
-    W_q2 = compute_W(q2)(isoscalar_couplings)
+    W_q2 = compute_W(q2 * GEV2_TO_FM2_INV)(isoscalar_couplings)
     @printf("     %6.2f      % 9.4f      % 9.4f      % 9.4f\n", 
             q2, W_q2[1,1], W_q2[2,2], W_q2[3,3])
 end
@@ -170,17 +172,17 @@ println("Cross-Nucleus Comparison (Different Z, N)")
 println(repeat("=", 70))
 
 test_isotopes = ["19F", "133Cs"]
-q2_compare = 1.0
+q2_compare = 0.04
 
-println("\nIsoscalar response matrix norm at q² = $q2_compare fm⁻²:")
+println("\nIsoscalar response matrix norm at q² = $q2_compare GeV²:")
 println("  Isotope    Z   N   |W| (isoscalar)   |W| (isovector)")
 println("  " * repeat("─", 50))
 
 for iso in test_isotopes
     iso_data = Nuclere.DataRegistryStore.get_isotope_raw(iso)
     model_iso = Nuclere.WIMPNREFTFormFactors.configure(isotope=iso)
-    W_iso_tmp = model_iso.response_matrices(q2_compare)(isoscalar_couplings)
-    W_isov_tmp = model_iso.response_matrices(q2_compare)(isovector_couplings)
+    W_iso_tmp = model_iso.response_matrices(q2_compare * GEV2_TO_FM2_INV)(isoscalar_couplings)
+    W_isov_tmp = model_iso.response_matrices(q2_compare * GEV2_TO_FM2_INV)(isovector_couplings)
     Z = iso_data.Z
     N = iso_data.A - Z
     @printf("  %8s  %2d  %2d    % 8.3f      % 8.3f\n", 

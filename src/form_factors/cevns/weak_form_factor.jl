@@ -11,7 +11,7 @@ Both delegate to a shared, pure core that fetches hadronic inputs and nuclear
 responses per call (no cached "assets" state).
 
 Units (all dimensionful inputs/outputs):
-  * `q2` : fm⁻² (NOT GeV²; convert via `q2_fm = (q_GeV * 5.0677)^2`)
+  * `q2_fm2` : fm⁻² (NOT GeV²; convert via `q2_fm = (q_GeV * 5.0677)^2`)
   * `mN` : fm⁻¹
   * `r2Ep`, `r2En`, `r2Es` : fm²
   * `κp`, `κn`, `κs`, `CVu`, `CVd`, `Qwp`, `Qwn` : dimensionless
@@ -35,11 +35,11 @@ end
 _resp(sym::AbstractString) = Symbol(sym)
 _pn_from_pm(Fplus, Fminus) = (0.5 .* (Fplus .+ Fminus), 0.5 .* (Fplus .- Fminus))
 
-function _nominal_response(isotope::String, response::Symbol, q2)
+function _nominal_response(isotope::String, response::Symbol, q2_fm2)
     dataset = DataRegistryStore.get_response_raw(isotope, response)
     b = DataRegistryStore.get_isotope_raw(isotope).b
     model = NuclearResponses.configure(; dataset=dataset, b=b)
-    return model.response(q2)(model.params)
+    return model.response(q2_fm2)(model.params)
 end
 
 function _mN_fm_inv()
@@ -88,7 +88,7 @@ weak_charges(args...; kwargs...) = weak_nucleon_charges(args...; kwargs...)
 
 function _weak_form_factor_core(
     isotope::String,
-    q2,
+    q2_fm2,
     Qwp::Real,
     Qwn::Real;
     mN::Real,
@@ -98,7 +98,7 @@ function _weak_form_factor_core(
     κp::Real,
     κn::Real,
     κs::Real,
-    response = symbol -> _nominal_response(isotope, symbol, q2),
+    response = symbol -> _nominal_response(isotope, symbol, q2_fm2),
     iso = DataRegistryStore.get_isotope_raw(isotope),
 )
     Z = iso.Z
@@ -114,7 +114,7 @@ function _weak_form_factor_core(
         response(_resp("PhiPrimePrime.minus")),
     )
 
-    t = -q2
+    t = -q2_fm2
 
     term_p =
         (Qwp .* (1 .+ r2Ep .* t ./ 6 .+ t ./ (8mN^2)) .+
@@ -138,22 +138,22 @@ function configure(isotope::String)
     return (
         params=merge(hadronic.params, nuclear.params),
         priors=merge(hadronic.priors, nuclear.priors),
-        response=q2 -> (params, Qwp, Qwn) -> _weak_form_factor_core(
-            isotope, q2, Qwp, Qwn;
+        response=q2_fm2 -> (params, Qwp, Qwn) -> _weak_form_factor_core(
+            isotope, q2_fm2, Qwp, Qwn;
             mN=params.mN, r2Ep=params.r2Ep, r2En=params.r2En, r2Es=params.r2Es,
             κp=params.κp, κn=params.κn, κs=params.κs,
-            response=nuclear.response(q2)(params), iso=iso),
+            response=nuclear.response(q2_fm2)(params), iso=iso),
     )
 end
 
 """
-    weak_form_factor_quark(isotope, q2; CVu, CVd, mN, r2Ep, r2En, r2Es, κp, κn, κs)
+    weak_form_factor_quark(isotope, q2_fm2; CVu, CVd, mN, r2Ep, r2En, r2Es, κp, κn, κs)
 
 Compute F_W(q²) from quark-level vector couplings (CVu,CVd).
 """
 function weak_form_factor_quark(
     isotope::String,
-    q2;
+    q2_fm2;
     CVu::Real,
     CVd::Real,
     mN::Real = hadronic_inputs().mN,
@@ -165,17 +165,17 @@ function weak_form_factor_quark(
     κs::Real = hadronic_inputs().κs,
 )
     Qwp, Qwn = weak_nucleon_charges(; CVu=CVu, CVd=CVd)
-    return _weak_form_factor_core(isotope, q2, Qwp, Qwn; mN=mN, r2Ep=r2Ep, r2En=r2En, r2Es=r2Es, κp=κp, κn=κn, κs=κs)
+    return _weak_form_factor_core(isotope, q2_fm2, Qwp, Qwn; mN=mN, r2Ep=r2Ep, r2En=r2En, r2Es=r2Es, κp=κp, κn=κn, κs=κs)
 end
 
 """
-    weak_form_factor_nucleon(isotope, q2; Qwp, Qwn, mN, r2Ep, r2En, r2Es, κp, κn, κs)
+    weak_form_factor_nucleon(isotope, q2_fm2; Qwp, Qwn, mN, r2Ep, r2En, r2Es, κp, κn, κs)
 
 Compute F_W(q²) directly from nucleon-level weak charges (Qwp,Qwn).
 """
 function weak_form_factor_nucleon(
     isotope::String,
-    q2;
+    q2_fm2;
     Qwp::Real,
     Qwn::Real,
     mN::Real = hadronic_inputs().mN,
@@ -186,7 +186,7 @@ function weak_form_factor_nucleon(
     κn::Real = hadronic_inputs().κn,
     κs::Real = hadronic_inputs().κs,
 )
-    return _weak_form_factor_core(isotope, q2, Qwp, Qwn; mN=mN, r2Ep=r2Ep, r2En=r2En, r2Es=r2Es, κp=κp, κn=κn, κs=κs)
+    return _weak_form_factor_core(isotope, q2_fm2, Qwp, Qwn; mN=mN, r2Ep=r2Ep, r2En=r2En, r2Es=r2Es, κp=κp, κn=κn, κs=κs)
 end
 
 end # module WeakFormFactor

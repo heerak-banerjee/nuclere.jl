@@ -16,19 +16,20 @@ println("Coupling-level interfaces example")
 println(repeat("=", 72))
 
 isotope = "133Cs"
-q2 = 1.0  # fm^-2
+q2_gev2 = 1.0
+q2_fm2 = q2_gev2 * (5.067730716156395^2)
 
 cevns = Nuclere.configure(CEvNSFormFactorLayer(); isotope=isotope)
 
-println("\nCEvNS methods configured for isotope = $isotope at q2 = $q2 fm^-2")
+println("\nCEvNS methods configured for isotope = $isotope at q² = $q2_gev2 GeV²")
 
 # Weak form factor: quark-level input -> matching -> nucleon-level weak charges
 weak_quark_params = merge(cevns.params.weak_form_factor_from_quark, (CVu=0.5, CVd=-0.3))
-FW_from_quark = cevns.weak_form_factor_from_quark(q2)(weak_quark_params)
+FW_from_quark = cevns.weak_form_factor_from_quark(q2_fm2)(weak_quark_params)
 
 # Weak form factor: direct nucleon-level input
 weak_nucleon_params = merge(cevns.params.weak_form_factor_from_nucleon, (Qwp=0.7, Qwn=-0.1))
-FW_from_nucleon = cevns.weak_form_factor_from_nucleon(q2)(weak_nucleon_params)
+FW_from_nucleon = cevns.weak_form_factor_from_nucleon(q2_fm2)(weak_nucleon_params)
 
 println("\nWeak form factor:")
 println("  quark-level couplings   -> F_W = $FW_from_quark")
@@ -36,11 +37,11 @@ println("  nucleon-level couplings -> F_W = $FW_from_nucleon")
 
 # Axial form factor: quark-level input -> matching -> nucleon-level axial couplings
 axial_quark_params = merge(cevns.params.axial_form_factor_from_quark, (CAu=1.0, CAd=1.0, CAs=0.0))
-FA_from_quark = cevns.axial_form_factor_from_quark(q2)(axial_quark_params)
+FA_from_quark = cevns.axial_form_factor_from_quark(q2_fm2)(axial_quark_params)
 
 # Axial form factor: direct nucleon-level input
 axial_nucleon_params = merge(cevns.params.axial_form_factor_from_nucleon, (gAp=0.4, gAn=-0.2))
-FA_from_nucleon = cevns.axial_form_factor_from_nucleon(q2)(axial_nucleon_params)
+FA_from_nucleon = cevns.axial_form_factor_from_nucleon(q2_fm2)(axial_nucleon_params)
 
 println("\nAxial form factor:")
 println("  quark-level couplings   -> F_A = $FA_from_quark")
@@ -73,7 +74,7 @@ wimp_couplings = (
     c15_p=0.0, c15_n=0.0,
 )
 
-W = wimp.response_matrices(q2)(wimp_couplings)
+W = wimp.response_matrices(q2_fm2)(wimp_couplings)
 
 println("\nWIMP NREFT response matrix (nucleon-level couplings):")
 println("  matrix size = $(size(W))")

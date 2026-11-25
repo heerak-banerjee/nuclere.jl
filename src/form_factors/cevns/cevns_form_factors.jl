@@ -104,9 +104,9 @@ function _weak_quark_via_matching(weak, charges)
     return (
         params=merge(weak.params, charges.params),
         priors=merge(weak.priors, charges.priors),
-        response=q2 -> params -> begin
+        response=q2_fm2 -> params -> begin
             nucleon_charges = charges.response(params)
-            weak.response(q2)(params, nucleon_charges.Qwp, nucleon_charges.Qwn)
+            weak.response(q2_fm2)(params, nucleon_charges.Qwp, nucleon_charges.Qwn)
         end,
     )
 end
@@ -121,7 +121,7 @@ function _weak_nucleon_direct(weak, nucleon_couplings)
     return (
         params=merge(weak.params, nucleon_couplings),
         priors=merge(weak.priors, (Qwp=nothing, Qwn=nothing)),
-        response=q2 -> params -> weak.response(q2)(params, params.Qwp, params.Qwn),
+        response=q2_fm2 -> params -> weak.response(q2_fm2)(params, params.Qwp, params.Qwn),
     )
 end
 
@@ -135,9 +135,9 @@ function _axial_quark_via_matching(axial, couplings)
     return (
         params=merge(axial.params, couplings.params),
         priors=merge(axial.priors, couplings.priors),
-        response=q2 -> params -> begin
+        response=q2_fm2 -> params -> begin
             nucleon_couplings = couplings.response(params)
-            axial.response(q2)(params, nucleon_couplings.gAp, nucleon_couplings.gAn)
+            axial.response(q2_fm2)(params, nucleon_couplings.gAp, nucleon_couplings.gAn)
         end,
     )
 end
@@ -152,14 +152,14 @@ function _axial_nucleon_direct(axial, nucleon_couplings)
     return (
         params=merge(axial.params, nucleon_couplings),
         priors=merge(axial.priors, (gAp=nothing, gAn=nothing)),
-        response=q2 -> params -> axial.response(q2)(params, params.gAp, params.gAn),
+        response=q2_fm2 -> params -> axial.response(q2_fm2)(params, params.gAp, params.gAn),
     )
 end
 
 function _spin(isotope)
     if DataRegistryStore.get_isotope_raw(isotope).J == 0
         return (params=NamedTuple(), priors=NamedTuple(),
-                response=q2 -> params -> error("Spin structure factors are not defined for isotope '$isotope' because it has J = 0."))
+                response=q2_fm2 -> params -> error("Spin structure factors are not defined for isotope '$isotope' because it has J = 0."))
     end
     transverse = NuclearResponses.configure_spin(; isotope=isotope, channel=:transverse)
     longitudinal = NuclearResponses.configure_spin(; isotope=isotope, channel=:longitudinal)
@@ -177,9 +177,9 @@ function _spin(isotope)
     return (
         params=params,
         priors=priors,
-        response=q2 -> params -> (
-            transverse=transverse.response(q2)(channel_params(params, :transverse)),
-            longitudinal=longitudinal.response(q2)(channel_params(params, :longitudinal))),
+        response=q2_fm2 -> params -> (
+            transverse=transverse.response(q2_fm2)(channel_params(params, :transverse)),
+            longitudinal=longitudinal.response(q2_fm2)(channel_params(params, :longitudinal))),
     )
 end
 

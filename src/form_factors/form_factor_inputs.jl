@@ -17,10 +17,10 @@ function responses(isotope::String, symbols)
     component = NuclearResponses.configure_responses(isotope, symbols)
     if isempty(component.params)
         return (params=NamedTuple(), priors=NamedTuple(),
-                response=q2 -> _ -> component.response(q2)(component.params))
+                response=q2_fm2 -> _ -> component.response(q2_fm2)(component.params))
     end
     return (params=(responses=component.params,), priors=(responses=component.priors,),
-            response=q2 -> params -> component.response(q2)(params.responses))
+            response=q2_fm2 -> params -> component.response(q2_fm2)(params.responses))
 end
 
 end

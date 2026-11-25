@@ -17,6 +17,7 @@ using Printf, LinearAlgebra
 include("../src/Nuclere.jl")
 using .Nuclere
 using .Nuclere.WIMPNREFTFormFactors
+const GEV2_TO_FM2_INV = 5.067730716156395^2
 
 # Optional: These are used for the full AD examples
 try
@@ -63,10 +64,10 @@ couplings = (
     c15_p=0.0, c15_n=0.0,
 )
 
-q2_values = [0.1, 0.5, 1.0, 2.0, 5.0]
+q2_values = [0.004, 0.02, 0.04, 0.08, 0.2]
 println("Computing response matrices for q² = $q2_values...")
 
-W_stack = response_matrix_from_couplings_vector(isotope, q2_values, couplings)
+W_stack = response_matrix_from_couplings_vector(isotope, q2_values .* GEV2_TO_FM2_INV, couplings)
 
 println("\nResponse matrix diagonals at different q²:")
 println("   q²       W[1,1] (M)    W[2,2] (Φ'')   W[3,3] (Σ'_L1)")
@@ -117,7 +118,7 @@ println(repeat("=", 70))
 println("\n3A: Response matrix as flattened vector")
 println(repeat("-", 50))
 
-W_flat = response_matrix_flat(isotope, 1.0, c_vec)
+W_flat = response_matrix_flat(isotope, 0.04 * GEV2_TO_FM2_INV, c_vec)
 println("Flattened response matrix:")
 println("  Shape: $(size(W_flat))")
 println("  Element 1 (W[1,1]): $(W_flat[1])")
@@ -126,7 +127,7 @@ println("  Element 7 (W[2,1]): $(W_flat[7])")
 
 # Reshape back to matrix
 W_recovered = reshape(W_flat, 6, 6)
-W_direct = response_matrix_from_couplings(isotope, 1.0, c_reconstructed)
+W_direct = response_matrix_from_couplings(isotope, 0.04 * GEV2_TO_FM2_INV, c_reconstructed)
 recovery_error = maximum(abs.(W_recovered .- W_direct))
 println("  Recovery error: $recovery_error (should be ~0.0)")
 
@@ -171,7 +172,7 @@ println(repeat("-", 50))
 
 # Define objective function: sum of response matrix elements (example)
 function objective(c_vec::AbstractVector)
-    W_flat = response_matrix_flat(isotope, 1.0, c_vec)
+    W_flat = response_matrix_flat(isotope, 0.04 * GEV2_TO_FM2_INV, c_vec)
     return sum(abs.(W_flat))  # Total response strength
 end
 
@@ -222,7 +223,7 @@ println("   Coupling        ∂W[1,1]/∂c_i")
 println("  " * repeat("─", 40))
 
 function monopole_response(c_vec::AbstractVector)
-    W_flat = response_matrix_flat(isotope, 1.0, c_vec)
+    W_flat = response_matrix_flat(isotope, 0.04 * GEV2_TO_FM2_INV, c_vec)
     W = reshape(W_flat, 6, 6)
     return W[1, 1]
 end

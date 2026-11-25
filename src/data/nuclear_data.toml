@@ -1882,3 +1882,353 @@ terms = [
   { pow = 4, coeff = -0.469603 },
   { pow = 5, coeff = 0.0256385 }
 ]
+
+["128Xe.M.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 128.0 },
+  { pow = 1, coeff = -126.455 },
+  { pow = 2, coeff = 35.82 },
+  { pow = 3, coeff = -3.66991 },
+  { pow = 4, coeff = 0.125062 },
+  { pow = 5, coeff = -5.63731e-4 }
+]
+
+["128Xe.M.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -20.0 },
+  { pow = 1, coeff = 29.0588 },
+  { pow = 2, coeff = -11.7104 },
+  { pow = 3, coeff = 1.68447 },
+  { pow = 4, coeff = -0.0820044 },
+  { pow = 5, coeff = 6.65781e-4 }
+]
+
+["128Xe.PhiPrimePrime.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -25.211 },
+  { pow = 1, coeff = 17.592 },
+  { pow = 2, coeff = -3.46466 },
+  { pow = 3, coeff = 0.224722 },
+  { pow = 4, coeff = -0.00353316 }
+]
+
+["128Xe.PhiPrimePrime.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 3.89629 },
+  { pow = 1, coeff = -4.73163 },
+  { pow = 2, coeff = 1.48489 },
+  { pow = 3, coeff = -0.140203 },
+  { pow = 4, coeff = 0.00344765 }
+]
+
+["129Xe.M.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 129.0 },
+  { pow = 1, coeff = -128.09 },
+  { pow = 2, coeff = 36.4367 },
+  { pow = 3, coeff = -3.75317 },
+  { pow = 4, coeff = 0.129553 },
+  { pow = 5, coeff = -6.55816e-4 }
+]
+
+["129Xe.M.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -21.0 },
+  { pow = 1, coeff = 30.6854 },
+  { pow = 2, coeff = -12.3687 },
+  { pow = 3, coeff = 1.77928 },
+  { pow = 4, coeff = -0.0868754 },
+  { pow = 5, coeff = 7.39474e-4 }
+]
+
+["129Xe.PhiPrimePrime.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -26.1264 },
+  { pow = 1, coeff = 18.4401 },
+  { pow = 2, coeff = -3.64669 },
+  { pow = 3, coeff = 0.239379 },
+  { pow = 4, coeff = -0.00399779 }
+]
+
+["129Xe.PhiPrimePrime.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 5.47022 },
+  { pow = 1, coeff = -5.96963 },
+  { pow = 2, coeff = 1.7533 },
+  { pow = 3, coeff = -0.160094 },
+  { pow = 4, coeff = 0.00387983 }
+]
+
+["130Xe.M.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 130.0 },
+  { pow = 1, coeff = -129.753 },
+  { pow = 2, coeff = 37.2381 },
+  { pow = 3, coeff = -3.89291 },
+  { pow = 4, coeff = 0.139778 },
+  { pow = 5, coeff = -9.30032e-4 }
+]
+
+["130Xe.M.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -22.0 },
+  { pow = 1, coeff = 32.2019 },
+  { pow = 2, coeff = -13.1152 },
+  { pow = 3, coeff = 1.90775 },
+  { pow = 4, coeff = -0.0948184 },
+  { pow = 5, coeff = 8.47975e-4 }
+]
+
+["130Xe.PhiPrimePrime.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -27.7106 },
+  { pow = 1, coeff = 19.7108 },
+  { pow = 2, coeff = -3.85805 },
+  { pow = 3, coeff = 0.252667 },
+  { pow = 4, coeff = -0.00444209 }
+]
+
+["130Xe.PhiPrimePrime.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 6.28519 },
+  { pow = 1, coeff = -6.63842 },
+  { pow = 2, coeff = 1.85406 },
+  { pow = 3, coeff = -0.166079 },
+  { pow = 4, coeff = 0.00413453 }
+]
+
+["131Xe.M.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 131.0 },
+  { pow = 1, coeff = -131.26 },
+  { pow = 2, coeff = 37.8232 },
+  { pow = 3, coeff = -3.97171 },
+  { pow = 4, coeff = 0.142995 },
+  { pow = 5, coeff = -9.12955e-4 }
+]
+
+["131Xe.M.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -23.0 },
+  { pow = 1, coeff = 33.7021 },
+  { pow = 2, coeff = -13.7433 },
+  { pow = 3, coeff = 2.00031 },
+  { pow = 4, coeff = -0.0991364 },
+  { pow = 5, coeff = 8.60686e-4 }
+]
+
+["131Xe.PhiPrimePrime.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -28.0443 },
+  { pow = 1, coeff = 20.0888 },
+  { pow = 2, coeff = -3.94934 },
+  { pow = 3, coeff = 0.260624 },
+  { pow = 4, coeff = -0.00468846 }
+]
+
+["131Xe.PhiPrimePrime.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 6.90542 },
+  { pow = 1, coeff = -7.17962 },
+  { pow = 2, coeff = 1.97217 },
+  { pow = 3, coeff = -0.175248 },
+  { pow = 4, coeff = 0.00437613 }
+]
+
+["132Xe.M.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 132.0 },
+  { pow = 1, coeff = -132.835 },
+  { pow = 2, coeff = 38.4665 },
+  { pow = 3, coeff = -4.06999 },
+  { pow = 4, coeff = 0.149636 },
+  { pow = 5, coeff = -0.00111463 }
+]
+
+["132Xe.M.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -24.0 },
+  { pow = 1, coeff = 35.253 },
+  { pow = 2, coeff = -14.4437 },
+  { pow = 3, coeff = 2.11305 },
+  { pow = 4, coeff = -0.105689 },
+  { pow = 5, coeff = 9.61344e-4 }
+]
+
+["132Xe.PhiPrimePrime.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -28.7972 },
+  { pow = 1, coeff = 20.7751 },
+  { pow = 2, coeff = -4.0995 },
+  { pow = 3, coeff = 0.272865 },
+  { pow = 4, coeff = -0.00507527 }
+]
+
+["132Xe.PhiPrimePrime.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 7.93145 },
+  { pow = 1, coeff = -8.01086 },
+  { pow = 2, coeff = 2.12817 },
+  { pow = 3, coeff = -0.186148 },
+  { pow = 4, coeff = 0.00469887 }
+]
+
+["134Xe.M.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 134.0 },
+  { pow = 1, coeff = -135.861 },
+  { pow = 2, coeff = 39.6872 },
+  { pow = 3, coeff = -4.24713 },
+  { pow = 4, coeff = 0.159053 },
+  { pow = 5, coeff = -0.00125724 }
+]
+
+["134Xe.M.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -26.0 },
+  { pow = 1, coeff = 38.2701 },
+  { pow = 2, coeff = -15.773 },
+  { pow = 3, coeff = 2.32061 },
+  { pow = 4, coeff = -0.116557 },
+  { pow = 5, coeff = 0.00106693 }
+]
+
+["134Xe.PhiPrimePrime.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -29.5095 },
+  { pow = 1, coeff = 21.5578 },
+  { pow = 2, coeff = -4.27308 },
+  { pow = 3, coeff = 0.287393 },
+  { pow = 4, coeff = -0.00555437 }
+]
+
+["134Xe.PhiPrimePrime.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 9.3351 },
+  { pow = 1, coeff = -9.20279 },
+  { pow = 2, coeff = 2.35489 },
+  { pow = 3, coeff = -0.202364 },
+  { pow = 4, coeff = 0.00519463 }
+]
+
+["136Xe.M.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 136.0 },
+  { pow = 1, coeff = -138.787 },
+  { pow = 2, coeff = 40.9048 },
+  { pow = 3, coeff = -4.41984 },
+  { pow = 4, coeff = 0.165388 },
+  { pow = 5, coeff = -0.00109211 }
+]
+
+["136Xe.M.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -28.0 },
+  { pow = 1, coeff = 41.2081 },
+  { pow = 2, coeff = -17.0848 },
+  { pow = 3, coeff = 2.52635 },
+  { pow = 4, coeff = -0.12686 },
+  { pow = 5, coeff = 0.00110965 }
+]
+
+["136Xe.PhiPrimePrime.plus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = -29.8571 },
+  { pow = 1, coeff = 22.0402 },
+  { pow = 2, coeff = -4.37033 },
+  { pow = 3, coeff = 0.296134 },
+  { pow = 4, coeff = -0.0059684 }
+]
+
+["136Xe.PhiPrimePrime.minus"]
+source = "PhysRevD.94.063505"
+year = 2016
+parameterisation = "param0"
+terms = [
+  { pow = 0, coeff = 10.1433 },
+  { pow = 1, coeff = -9.96123 },
+  { pow = 2, coeff = 2.48784 },
+  { pow = 3, coeff = -0.212062 },
+  { pow = 4, coeff = 0.00559688 }
+]
