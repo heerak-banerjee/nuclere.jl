@@ -1,6 +1,24 @@
 module Nuclere
 using TOML
 
+# ============================================================================
+# Phase 1: New Abstract Type Hierarchy
+# ============================================================================
+
+include("types.jl")  # Data, MatchMaker, FormFactor abstract types
+
+# ============================================================================
+# Phase 1-2: New Core Modules
+# ============================================================================
+
+include("DataRegistry.jl")
+include("Bibliography.jl")
+include("Assembly.jl")
+
+# ============================================================================
+# Legacy Abstract Types (to be deprecated)
+# ============================================================================
+
 abstract type DataRegistry end
 abstract type NuclearResponse end
 abstract type CEvNS end
@@ -29,7 +47,31 @@ include("form_factors/wimp_nreft/matching/wimp_matching.jl")
 include("form_factors/wimp_nreft/wimp_w_tensors.jl")
 include("form_factors/wimp_nreft/wimp_nreft_form_factors.jl")
 
-export DataRegistry,
+export # ============================================================================
+       # Phase 1: New Abstract Types
+       # ============================================================================
+       Data,
+       Nuclear,
+       Hadronic,
+       MatchMaker,
+       NuclearResponseParameterization,
+       WeakChargeMatching,
+       AxialMatching,
+       QuarkToNucleonMatching,
+       FormFactor,
+       CEvNSWeakFormFactor,
+       CEvNSAxialFormFactor,
+       WIMPNREFTResponseMatrix,
+       
+       # Phase 1-2: New Core Modules
+       DataRegistry,
+       Bibliography,
+       Assembly,
+       
+       # ============================================================================
+       # Legacy Exports (Deprecated, for backward compatibility)
+       # ============================================================================
+       DataRegistry,
        NuclearResponse,
        CEvNS,
        WIMP_NREFT,
