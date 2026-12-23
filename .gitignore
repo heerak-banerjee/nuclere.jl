@@ -2,6 +2,8 @@
 /refs/
 .extra/
 .venv/
+# Keep the generic manifest local; shared locks must target a Julia minor version.
+/Manifest.toml
 docs/build/
 docs/Manifest.toml
 docs/src/generated/
