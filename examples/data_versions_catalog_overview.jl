@@ -5,10 +5,9 @@ Example: inspect the version catalog for available nuclear, hadronic, and
 fit-table datasets tracked in the repository.
 """
 
-using TOML
+using Nuclere.DataRegistry
 
-catalog_path = joinpath(@__DIR__, "..", "src", "data", "data_versions_catalog.toml")
-catalog = TOML.parsefile(catalog_path)
+catalog = get_data_versions()
 
 println(repeat("=", 72))
 println("Nuclere data versions catalog overview")
@@ -35,19 +34,18 @@ for v in hadronic["versions"]
     println("  - ", v["id"], " | ", v["source"], ", entries=", v["entry_count"], ", ingestion=", ingestion)
 end
 
-prd99 = only(filter(v -> v["source"] == "PhysRevD.99.055031", nuclear["versions"]))
+prd99 = only(filter(v -> v["doi"] == "10.1103/PhysRevD.99.055031", nuclear["versions"]))
 println("\nPRD99.055031 ingestion")
 println("  source: ", prd99["source"])
 println("  doi: ", prd99["doi"])
+println(catalog["bibliography"][prd99["doi"]])
 println("  response entries in registry: ", prd99["entry_count"])
 println("  helper notebook: ", get(prd99, "auxiliary_material", "none"))
 println("  helper role: ", get(prd99, "auxiliary_material_role", "none"))
 
 source_counts = Dict{String,Int}()
-for (k, block) in TOML.parsefile(joinpath(@__DIR__, "..", "src", "data", "nuclear_data.toml"))
-    occursin(".", k) || continue
-    src = get(block, "source", "unknown")
-    source_counts[src] = get(source_counts, src, 0) + 1
+for isotope in list_isotopes(), entry in list_responses(isotope)
+    source_counts[entry.bib] = get(source_counts, entry.bib, 0) + 1
 end
 println("  source entry counts from nuclear_data.toml:")
 for src in sort(collect(keys(source_counts)))

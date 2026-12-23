@@ -14,6 +14,9 @@ Design:
 
 module Bibliography
 
+using ..DataRegistry: get_data_versions
+using ..Assembly: merge_bibliographies
+
 export Bib,
        dedup_bibs,
        sort_bibs,
@@ -142,7 +145,7 @@ Returns:
 
 Supported formats:
 - `:plain` — Plain text, one per line
-- `:bibtex` — BibTeX-style (simple; assumes standard format of sources)
+- `:bibtex` — Resolve DOI strings against the active catalog, failing on unknown entries.
 - `:markdown` — Markdown list format
 
 Example:
@@ -153,6 +156,7 @@ println(format_bibliography(bibs, :markdown))
 ```
 """
 function format_bibliography(bibs::Vector{String}, format::Symbol)::String
+    bibs = sort_bibs(dedup_bibs(merge_bibliographies(bibs)))
     isempty(bibs) && return ""
     
     if format == :plain
@@ -162,9 +166,8 @@ function format_bibliography(bibs::Vector{String}, format::Symbol)::String
         return join(["- $bib" for bib in bibs], "\n")
     
     elseif format == :bibtex
-        # Simple BibTeX format; assumes sources are already formatted
-        return join(["@article{$(sanitize_bibtex_key(bib)),\\n  note = \\\"$bib\\\"\\n}" 
-                     for bib in bibs], "\n\n")
+        entries = Dict(lowercase(k) => v for (k,v) in get_data_versions()["bibliography"])
+        return join((entries[lowercase(strip(doi))] for doi in bibs), "\n\n")
     
     else
         error("Unsupported bibliography format: :$format. Supported: :plain, :markdown, :bibtex")
@@ -188,22 +191,6 @@ function parse_bibliography(bib_string::String)::Vector{String}
     # Split on common separators and filter empty
     entries = split(bib_string, r"[\n,;]+")
     return filter(!isempty, strip.(entries))
-end
-
-# ============================================================================
-# Internal Helpers
-# ============================================================================
-
-"""
-    sanitize_bibtex_key(source::String)::String
-
-Create a valid BibTeX key from a source identifier.
-
-Removes special characters and converts to lowercase.
-"""
-function sanitize_bibtex_key(source::String)::String
-    # Replace special characters with underscores, lowercase
-    return replace(lowercase(source), r"[^a-z0-9]" => "_")
 end
 
 end  # module Bibliography

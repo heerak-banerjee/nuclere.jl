@@ -1,298 +1,234 @@
+"""Elastic WIMP operator-pair kernels in the dimensionless q/mN basis."""
 module WIMPNREFTFormFactors
 
-using Base: @kwdef
-using LinearAlgebra
+using LinearAlgebra: dot
+using ..Nuclere: WIMPNREFTResponseMatrix, MatchMaker
+using ..Assembly: POIMethod, build_priors, merge_bibliographies
+using ..Matchmakers: _nucleon_inputs, _reset_params, _match, _names
+import ..WIMPNuclearTensors as Nuclear
+using ..WIMPNuclearTensors: _check_q2, _domain, _sample
+using ..WIMPNREFTMatching: WIMPMatching
 
-import ..Nuclere
-using ..DataRegistryStore
-using ..RuntimeLogs
-using ..WIMPNuclearTensors
+export configure, configure_amplitude, available_operators, coupling_order,
+       couplings_to_vector, vector_to_couplings, v_transverse_squared
 
-export WIMPNREFTFormFactorModel,
-       configure,
-       get_params,
-       get_priors,
-       get_assets,
-       get_response_matrices,
-       response_matrix_from_couplings,
-       response_matrix_from_couplings_vector,
-       response_matrix_flat,
-       response_matrix_elements,
-       couplings_to_vector,
-       vector_to_couplings,
-       matrix_norm,
-       r_tensors_from_couplings,
-       v_transverse_squared
+const OPERATORS = (1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
 
-@kwdef struct WIMPNREFTFormFactorModel <: Nuclere.WIMP_NREFT
-    params::NamedTuple
-    priors::NamedTuple
-    assets::NamedTuple
-    response_matrices::Function
+_basis(spin) = spin == 1 ? (OPERATORS...,17,18) : OPERATORS
+_available(selection, basis) = filter(i -> !any(k -> Nuclear._needs(i,k), keys(selection.missing)), basis)
+
+"""Operator numbers supported by the target's tabulated elastic responses."""
+function available_operators(isotope::String; prescription=:auto, wimp_spin=1//2)
+    selection = Nuclear._selection(isotope,Nuclear._target(isotope).J,prescription; warn=false)
+    return _available(selection,_basis(wimp_spin))
 end
 
-const _NUCLEAR_DATA_PATH = joinpath(@__DIR__, "..", "..", "data", "nuclear_data.toml")
-const _SUPPORTED_COUPLING_ORDER = (
-    :c1_p, :c1_n, :c3_p, :c3_n, :c4_p, :c4_n, :c5_p, :c5_n,
-    :c6_p, :c6_n, :c7_p, :c7_n, :c8_p, :c8_n, :c9_p, :c9_n,
-    :c10_p, :c10_n, :c11_p, :c11_n, :c12_p, :c12_n, :c13_p, :c13_n,
-    :c14_p, :c14_n, :c15_p, :c15_n
-)
-const _ACTIVE_RESPONSE_COUPLINGS = (:c1_p, :c1_n, :c3_p, :c3_n, :c4_p, :c4_n, :c5_p, :c5_n, :c6_p, :c6_n, :c7_p, :c7_n)
-const _UNSUPPORTED_RESPONSE_COUPLINGS = setdiff(_SUPPORTED_COUPLING_ORDER, _ACTIVE_RESPONSE_COUPLINGS)
-const _OPERATOR_KEYS = (:c1, :c3, :c4, :c5, :c6, :c7)
-const _CHANNEL_KEYS = (:M, :PhiPrimePrime, :SigmaPrimeL1, :SigmaPrimeL3, :SigmaPrimePrimeL1, :SigmaPrimePrimeL3)
+coupling_order(operators=OPERATORS) = Tuple(Symbol("c", i, "_", n) for i in operators for n in (:p, :n))
 
-function _fail_with_runtime_log(message::String; context::NamedTuple=NamedTuple())
-    RuntimeLogs.log_runtime!(:error, message; context=context)
-    throw(DomainError(context, message))
-end
-
-function _validate_q2_fm2(q2_fm2::Real; context::NamedTuple=NamedTuple())
-    isfinite(q2_fm2) || _fail_with_runtime_log(
-        "Unphysical momentum transfer q2_fm2: value must be finite.";
-        context=merge(context, (q2_fm2=q2_fm2,))
-    )
-    q2_fm2 >= 0 || _fail_with_runtime_log(
-        "Unphysical momentum transfer q2_fm2: value must be non-negative.";
-        context=merge(context, (q2_fm2=q2_fm2,))
-    )
-    return nothing
-end
-
-function _validate_coupling_values(couplings::NamedTuple)
-    for key in _SUPPORTED_COUPLING_ORDER
-        value = getfield(couplings, key)
-        isfinite(value) || _fail_with_runtime_log(
-            "Invalid WIMP coupling value: coefficient must be finite.";
-            context=(coefficient=key, value=value)
-        )
+function couplings_to_vector(c::NamedTuple, operators=OPERATORS)
+    order = coupling_order(operators)
+    for (k,v) in pairs(c)
+        isfinite(v) || _domain(v, "Invalid WIMP coupling value for $k")
+        k in order || iszero(v) || throw(ArgumentError("Coefficient $k is outside the selected operator basis"))
     end
-    return nothing
+    return [get(c, k, 0.0) for k in order]
 end
 
-function _validate_matrix_finite(W::AbstractMatrix, isotope::String, q2_fm2::Real)
-    all(isfinite, W) || _fail_with_runtime_log(
-        "Non-finite value encountered in WIMP response matrix.";
-        context=(isotope=isotope, q2_fm2=q2_fm2)
-    )
-    return nothing
+function vector_to_couplings(c::AbstractVector, operators=OPERATORS)
+    order = coupling_order(operators)
+    length(c) == length(order) || throw(DimensionMismatch("Expected $(length(order)) coefficients"))
+    all(isfinite, c) || _domain(c, "Invalid WIMP coupling value")
+    return NamedTuple{order}(Tuple(c))
 end
 
-function _ensure_nuclear_loaded(isotope::String)
-    try
-        DataRegistryStore.get_isotope_raw(isotope)
-    catch
-        DataRegistryStore.load(:nuclear, _NUCLEAR_DATA_PATH)
-        DataRegistryStore.get_isotope_raw(isotope)
-    end
-    return nothing
+function _positive(x, label)
+    isfinite(x) && x > 0 || _domain(x, "$label must be finite and positive")
 end
 
-function get_assets(; isotope::String, nuclear_data_path::String=_NUCLEAR_DATA_PATH)
-    DataRegistryStore.load(:nuclear, nuclear_data_path)
-    return (; isotope, nuclear_data_path)
-end
-
-function get_params()
-    return (
-        c1_p=0.0, c1_n=0.0,
-        c3_p=0.0, c3_n=0.0,
-        c4_p=0.0, c4_n=0.0,
-        c5_p=0.0, c5_n=0.0,
-        c6_p=0.0, c6_n=0.0,
-        c7_p=0.0, c7_n=0.0,
-        c8_p=0.0, c8_n=0.0,
-        c9_p=0.0, c9_n=0.0,
-        c10_p=0.0, c10_n=0.0,
-        c11_p=0.0, c11_n=0.0,
-        c12_p=0.0, c12_n=0.0,
-        c13_p=0.0, c13_n=0.0,
-        c14_p=0.0, c14_n=0.0,
-        c15_p=0.0, c15_n=0.0,
-    )
-end
-
-function get_priors()
-    return (
-        c1_p=nothing, c1_n=nothing,
-        c3_p=nothing, c3_n=nothing,
-        c4_p=nothing, c4_n=nothing,
-        c5_p=nothing, c5_n=nothing,
-        c6_p=nothing, c6_n=nothing,
-        c7_p=nothing, c7_n=nothing,
-        c8_p=nothing, c8_n=nothing,
-        c9_p=nothing, c9_n=nothing,
-        c10_p=nothing, c10_n=nothing,
-        c11_p=nothing, c11_n=nothing,
-        c12_p=nothing, c12_n=nothing,
-        c13_p=nothing, c13_n=nothing,
-        c14_p=nothing, c14_n=nothing,
-        c15_p=nothing, c15_n=nothing,
-    )
-end
-
-function configure(; isotope::String, kwargs...)
-    assets = get_assets(; isotope=isotope, kwargs...)
-    return WIMPNREFTFormFactorModel(
-        params=get_params(),
-        priors=get_priors(),
-        assets=assets,
-        response_matrices=get_response_matrices(assets),
-    )
-end
-
-function get_response_matrices(assets::NamedTuple)
-    isotope = assets.isotope
-    return function (q2_fm2::Real)
-        return function (couplings)
-            return response_matrix_from_couplings(isotope, q2_fm2, couplings)
-        end
-    end
-end
-
-function _normalize_couplings(couplings)::NamedTuple
-    if couplings isa NamedTuple
-        return merge(get_params(), couplings)
-    elseif couplings isa AbstractVector
-        length(couplings) == length(_SUPPORTED_COUPLING_ORDER) ||
-            error("Expected coupling vector of length $(length(_SUPPORTED_COUPLING_ORDER)); got $(length(couplings)).")
-        return vector_to_couplings(couplings)
-    else
-        error("Unsupported couplings input of type $(typeof(couplings)); expected NamedTuple or AbstractVector.")
-    end
-end
-
-function _validate_supported_couplings(couplings::NamedTuple)
-    unsupported_nonzero = Symbol[]
-    for key in _UNSUPPORTED_RESPONSE_COUPLINGS
-        get(couplings, key, 0) == 0 || push!(unsupported_nonzero, key)
-    end
-    isempty(unsupported_nonzero) || error(
-        "Unsupported nonzero WIMP couplings for response matrix construction: $(join(string.(unsupported_nonzero), ", ")). Only c1-c7 are currently supported."
-    )
-    return nothing
-end
-
-"""
-    v_transverse_squared(v_rel::Real, q2_gev2::Real, reduced_mass_gev::Real) -> Real
-
-Return `v_perp^2 = v_rel^2 - q^2/(4 μ^2)` with strict physical-domain checks.
-Throws when inputs are non-finite, masses are non-positive, or the resulting transverse velocity squared is negative.
-"""
+"""Elastic transverse speed squared, for v/c, q² in GeV² and target reduced mass in GeV."""
 function v_transverse_squared(v_rel::Real, q2_gev2::Real, reduced_mass_gev::Real)
-    isfinite(v_rel) || _fail_with_runtime_log("Invalid relative velocity: v_rel must be finite."; context=(v_rel=v_rel,))
-    v_rel >= 0 || _fail_with_runtime_log("Invalid relative velocity: v_rel must be non-negative."; context=(v_rel=v_rel,))
-    isfinite(q2_gev2) || _fail_with_runtime_log("Invalid q2_gev2: value must be finite."; context=(q2_gev2=q2_gev2,))
-    q2_gev2 >= 0 || _fail_with_runtime_log("Invalid q2_gev2: value must be non-negative."; context=(q2_gev2=q2_gev2,))
-    isfinite(reduced_mass_gev) || _fail_with_runtime_log(
-        "Invalid reduced mass: value must be finite.";
-        context=(reduced_mass_gev=reduced_mass_gev,)
-    )
-    reduced_mass_gev > 0 || _fail_with_runtime_log(
-        "Invalid reduced mass: value must be positive.";
-        context=(reduced_mass_gev=reduced_mass_gev,)
-    )
-
-    v_perp_sq = v_rel^2 - q2_gev2 / (4 * reduced_mass_gev^2)
-    v_perp_sq >= 0 || _fail_with_runtime_log(
-        "Unphysical kinematics: v_transverse^2 is negative.";
-        context=(v_rel=v_rel, q2_gev2=q2_gev2, reduced_mass_gev=reduced_mass_gev, v_transverse_squared=v_perp_sq)
-    )
-    return v_perp_sq
+    isfinite(v_rel) && 0 <= v_rel < 1 || _domain(v_rel, "Expected finite 0 ≤ v_rel < 1")
+    isfinite(q2_gev2) && q2_gev2 >= 0 || _domain(q2_gev2, "Expected finite q² ≥ 0 in GeV²")
+    _positive(reduced_mass_gev, "Reduced mass")
+    limit = (2 * reduced_mass_gev * v_rel)^2
+    q2_gev2 <= limit || _domain(q2_gev2, "Unphysical kinematics: v_transverse^2 is negative")
+    return (limit - q2_gev2) / (4 * reduced_mass_gev^2)
 end
 
-function r_tensors_from_couplings(couplings)
-    c = _normalize_couplings(couplings)
-    _validate_coupling_values(c)
-    _validate_supported_couplings(c)
-    entries = Pair{Symbol,NamedTuple}[]
-    for op in _OPERATOR_KEYS
-        cp = getfield(c, Symbol("$(op)_p"))
-        cn = getfield(c, Symbol("$(op)_n"))
-        push!(entries, op => (pp=cp * cp, pn=cp * cn, np=cn * cp, nn=cn * cn))
+function _matrix(W, ops, J, j, x, v2)
+    # Selection-rule zeros are distinct from missing allowed response data.
+    T() = J == 0 ? zero(first(W)) : W.SigmaPrime
+    L() = J == 0 ? zero(first(W)) : W.SigmaPrimePrime
+    s = j * (j + 1) / 12
+    n = 2 * length(ops)
+    F = zeros(promote_type(typeof(x), typeof(v2), typeof(s), map(eltype, values(W))...), n, n)
+    function block(i, k, evaluate)
+        a, b = findfirst(==(i), ops), findfirst(==(k), ops)
+        (isnothing(a) || isnothing(b)) && return
+        rows, cols = (2a-1):2a, (2b-1):2b
+        value = evaluate()
+        F[rows, cols] = value
+        i == k || (F[cols, rows] = transpose(value))
     end
-    RuntimeLogs.log_activity!("Built R tensors from couplings"; context=(operators=_OPERATOR_KEYS,))
-    return NamedTuple(entries)
-end
-
-function _convolve_r_w(r::NamedTuple, w::NamedTuple)
-    return r.pp * w.pp + r.pn * w.pn + r.np * w.np + r.nn * w.nn
-end
-
-function _promote_channel_type(R::NamedTuple, W::NamedTuple)
-    return typeof(R.pp + R.pn + R.np + R.nn + W.pp + W.pn + W.np + W.nn)
-end
-
-function response_matrix_from_couplings(isotope::String, q2_fm2::Real, couplings)
-    _ensure_nuclear_loaded(isotope)
-    _validate_q2_fm2(q2_fm2; context=(isotope=isotope,))
-    c = _normalize_couplings(couplings)
-    _validate_coupling_values(c)
-    _validate_supported_couplings(c)
-
-    W_tensors = WIMPNuclearTensors.w_tensors_at_q2(isotope, q2_fm2)
-    R_tensors = r_tensors_from_couplings(c)
-
-    T = _promote_channel_type(getfield(R_tensors, :c1), getfield(W_tensors, :M))
-    F = zeros(T, 6, 6)
-
-    F[1, 1] = _convolve_r_w(getfield(R_tensors, :c1), getfield(W_tensors, :M))
-    F[2, 2] = _convolve_r_w(getfield(R_tensors, :c3), getfield(W_tensors, :PhiPrimePrime))
-    F[3, 3] = _convolve_r_w(getfield(R_tensors, :c4), getfield(W_tensors, :SigmaPrimeL1))
-    F[4, 4] = _convolve_r_w(getfield(R_tensors, :c5), getfield(W_tensors, :SigmaPrimeL3))
-    F[5, 5] = _convolve_r_w(getfield(R_tensors, :c6), getfield(W_tensors, :SigmaPrimePrimeL1))
-    F[6, 6] = _convolve_r_w(getfield(R_tensors, :c7), getfield(W_tensors, :SigmaPrimePrimeL3))
-
-    _validate_matrix_finite(F, isotope, q2_fm2)
-    RuntimeLogs.log_runtime!(:info, "Computed WIMP response matrix"; context=(isotope=isotope, q2_fm2=q2_fm2))
+    block(1, 1, () -> W.M)
+    block(3, 3, () -> x^2/4 * W.PhiPrimePrime + x*v2/8 * T())
+    block(3, 1, () -> x/2 * W.PhiPrimePrimeM)
+    block(4, 4, () -> s * (T() + L()))
+    block(4, 6, () -> s*x * L())
+    block(6, 6, () -> s*x^2 * L())
+    block(7, 7, () -> v2/8 * T())
+    block(9, 9, () -> s*x * T())
+    block(10, 10, () -> x/4 * L())
+    block(11, 11, () -> 4s*x * W.M)
+    if 5 in ops || 8 in ops || 17 in ops
+        D = J == 0 ? zero(W.M) : W.Delta
+        DT = J == 0 ? zero(W.M) : W.DeltaSigmaPrime
+        orbital = 4s * (v2 * W.M + x * D)
+        block(5, 5, () -> x * orbital)
+        block(8, 8, () -> orbital)
+        block(5, 4, () -> 2s*x * DT)
+        block(8, 9, () -> -2s*x * DT)
+        block(17, 17, () -> x/6 * (v2 * W.M + x * D))
+    end
+    B() = s * (x * W.PhiPrimePrime + v2/2 * T())
+    if 12 in ops || 13 in ops
+        H = J < 1 ? zero(first(W)) : W.PhiTildePrime
+        block(12, 12, () -> B() + s * (x * H + v2 * L()))
+        block(13, 13, () -> s*x * (x * H + v2 * L()))
+        block(12, 11, () -> 2s*x * W.PhiPrimePrimeM)
+        block(12, 15, () -> -x * B())
+    end
+    block(14, 14, () -> s*x*v2/2 * T())
+    block(15, 15, () -> x^2 * B())
+    block(15, 11, () -> -2s*x^2 * W.PhiPrimePrimeM)
+    block(18, 18, () -> x/24 * (T() + 2L()))
+    block(10, 18, () -> x/12 * L())
+    F .*= 4π / (2J + 1)
+    all(isfinite, F) || _domain(x, "Non-finite WIMP operator matrix")
     return F
 end
 
-function response_matrix_from_couplings_vector(isotope::String, q2_fm2_vec::AbstractVector, couplings)
-    nq = length(q2_fm2_vec)
-    nq > 0 || error("q2_fm2_vec must contain at least one value.")
-    for q2_fm2 in q2_fm2_vec
-        _validate_q2_fm2(q2_fm2; context=(isotope=isotope,))
+"""
+    configure(isotope; m_chi, v_rel, wimp_spin=1//2, operators=nothing, prescription=:auto, matchmaker=nothing)
+
+Build a coupling-independent matrix in `coupling_order(operators)` order.
+Masses are in GeV, speed in units of c, and `method(q2)(poi)` takes fm⁻².
+With no explicit selection use `available_operators(isotope)`.
+Grid dimensions follow the two matrix axes. Invalid kinematic points warn
+and return `missing` (a missing matrix slice for grids).
+"""
+configure(isotope::String; kwargs...) = first(_configure(isotope; kwargs...))
+
+function _configure(isotope::String; m_chi::Real, v_rel::Real, wimp_spin=nothing,
+                    operators=nothing, prescription=:auto, matchmaker::Union{Nothing,WIMPMatching}=nothing)
+    if !isnothing(matchmaker)
+        isnothing(wimp_spin) || wimp_spin == matchmaker.wimp_spin ||
+            throw(ArgumentError("WIMP spin conflicts with matching terms $(matchmaker.terms)"))
+        wimp_spin = matchmaker.wimp_spin
+        operators = isnothing(operators) ? matchmaker.operators : Tuple(operators)
+        issubset(matchmaker.operators,operators) ||
+            throw(ArgumentError("Matching terms $(matchmaker.terms) require operators $(matchmaker.operators)"))
+        isempty(operators) && throw(ArgumentError("Selected matching terms have zero nonrelativistic reduction"))
     end
-    W_first = response_matrix_from_couplings(isotope, q2_fm2_vec[1], couplings)
-    T = eltype(W_first)
-    W_stack = zeros(T, 6, 6, nq)
-    W_stack[:, :, 1] = W_first
-    for i in 2:nq
-        W_stack[:, :, i] = response_matrix_from_couplings(isotope, q2_fm2_vec[i], couplings)
+    wimp_spin = something(wimp_spin,1//2)
+    _positive(m_chi, "WIMP mass")
+    isfinite(wimp_spin) && wimp_spin >= 0 && isinteger(2wimp_spin) ||
+        _domain(wimp_spin, "WIMP spin must be a nonnegative integer or half-integer")
+    target = Nuclear._target(isotope)
+    selection = Nuclear._selection(isotope,target.J,prescription)
+    basis = _basis(wimp_spin)
+    ops = isnothing(operators) ? _available(selection,basis) : Tuple(operators)
+    isnothing(operators) && isempty(ops) && Nuclear._require(isotope,selection,basis)
+    !isempty(ops) && allunique(ops) && all(i -> i isa Integer && i in basis, ops) ||
+        throw(ArgumentError("Choose distinct operators from $basis for WIMP spin $wimp_spin"))
+    Nuclear._require(isotope,selection,ops)
+    w = Nuclear._configure(isotope, target.J, selection)
+    had = _nucleon_inputs((amu="constants.atomic_mass_unit", me="masses.electron"))
+    # Atomic masses include electrons; neglect atomic binding energies.
+    mT = target.M * had.params.amu - target.Z * had.params.me
+    _positive(mT, "Target mass")
+    v_transverse_squared(v_rel, 0.0, mT)
+    params = merge(w.params, (mN=had.params.mN, mT=mT, m_chi=m_chi, v_rel=v_rel))
+    errors = merge(w.method.errors, Base.structdiff(had.errors, NamedTuple{(:amu,:me)}))
+    priors = build_priors(params, errors)
+    function evaluate(q2, inputs)
+        p = merge(params, inputs)
+        nuclear = NamedTuple{filter(k -> haskey(w.params,k), keys(inputs))}(inputs)
+        function at(t)
+            _check_q2(t)
+            _positive(p.m_chi, "WIMP mass")
+            _positive(p.mT, "Target mass")
+            _positive(p.mN, "Nucleon mass")
+            μ = inv(inv(p.m_chi) + inv(p.mT))
+            qsq = t * had.hbarc^2
+            v2 = v_transverse_squared(p.v_rel, qsq, μ)
+            W = w.method.evaluate(t, nuclear)
+            ismissing(W) && return missing
+            return _matrix(W, ops, target.J, wimp_spin, qsq/p.mN^2, v2)
+        end
+        q2 isa Real && return _sample(at, isotope, q2)
+        isempty(q2) && throw(ArgumentError("Momentum grid must be nonempty"))
+        return stack(q2) do t
+            result = _sample(at, isotope, t)
+            ismissing(result) ? fill(missing, 2length(ops), 2length(ops)) : result
+        end
     end
-    return W_stack
+    data = vcat(w.data, had.data)
+    method = POIMethod(evaluate, errors, NamedTuple{keys(priors)}(params); curried=true, allowed=keys(params))
+    bibs = merge_bibliographies([d.bib for d in data])
+    return WIMPNREFTResponseMatrix(data, params, priors, bibs, method, collect(Symbol, keys(priors))), ops
 end
 
-function response_matrix_flat(isotope::String, q2_fm2::Real, couplings_vec::AbstractVector)
-    return vec(response_matrix_from_couplings(isotope, q2_fm2, couplings_vec))
-end
+configure(; isotope::String, kwargs...) = configure(isotope; kwargs...)
 
-function response_matrix_elements(isotope::String, q2_fm2::Real, couplings_vec::AbstractVector)
-    W_matrix = reshape(response_matrix_flat(isotope, q2_fm2, couplings_vec), 6, 6)
-    return diag(W_matrix)
-end
-
-function couplings_to_vector(couplings::NamedTuple)
-    return [get(couplings, key, 0.0) for key in _SUPPORTED_COUPLING_ORDER]
-end
-
-function vector_to_couplings(c_vec::AbstractVector)::NamedTuple
-    length(c_vec) == length(_SUPPORTED_COUPLING_ORDER) ||
-        error("Expected coupling vector of length $(length(_SUPPORTED_COUPLING_ORDER)); got $(length(c_vec)).")
-    return NamedTuple{_SUPPORTED_COUPLING_ORDER}(Tuple(c_vec))
-end
-
-function matrix_norm(W::AbstractMatrix; p=2)
-    if p == 1
-        return sum(abs.(W))
-    elseif p == 2
-        return sqrt(sum(abs2, W))
-    elseif p == Inf
-        return maximum(abs.(W))
+"""Configure c†Fc with optional matching. Unphysical samples warn and return `missing`."""
+function configure_amplitude(isotope::String; matchmaker::Union{Nothing,MatchMaker}=nothing, kwargs...)
+    model = matchmaker isa WIMPMatching ? matchmaker : nothing
+    ff, operators = _configure(isotope; matchmaker=model, kwargs...)
+    order = coupling_order(operators)
+    params = merge(ff.params, NamedTuple{order}(map(_ -> 0.0, order)))
+    errors = merge(ff.method.errors, NamedTuple{order}(map(_ -> nothing, order)))
+    bibs = copy(ff.bibs)
+    data = copy(ff.data)
+    if !isnothing(matchmaker)
+        issubset(_names(matchmaker.target), order) || throw(ArgumentError("Unknown matching targets"))
+        params, errors = _reset_params(matchmaker, params, errors)
+        push!(bibs, matchmaker.bib)
+        if !isnothing(model)
+            errors = merge(Base.structdiff(errors,NamedTuple{model.source}),model.errors)
+            for d in model.data
+                any(existing -> existing.tag == d.tag, data) && continue
+                push!(data,d)
+                push!(bibs,d.bib)
+            end
+        end
     end
-    throw(ArgumentError("Unsupported norm type p=$p"))
+    priors = build_priors(params, errors)
+    function evaluate(q2, inputs)
+        p = merge(params, inputs)
+        function at(t)
+            F = ff.method.evaluate(t, inputs)
+            ismissing(F) && return missing
+            charges = if isnothing(matchmaker)
+                p
+            else
+                targets = _match(matchmaker, p)(t)
+                issetequal(keys(targets), _names(matchmaker.target)) ||
+                    throw(ArgumentError("Matching output does not match the declared operator targets"))
+                merge(p, targets)
+            end
+            c = couplings_to_vector(NamedTuple{order}(charges), operators)
+            # A zero-valued dual coefficient can still carry a nonzero derivative.
+            result = real(dot(c, F * c))
+            isfinite(result) || _domain(t, "Non-finite WIMP contraction")
+            result >= 0 || _domain(result, "Negative spin-averaged squared amplitude")
+            return result
+        end
+        return broadcast(t -> _sample(at, isotope, t), q2)
+    end
+    method = POIMethod(evaluate, errors, NamedTuple{keys(priors)}(params); curried=true, allowed=keys(params))
+    return WIMPNREFTResponseMatrix(data, params, priors, merge_bibliographies(bibs),
+                                   method, collect(Symbol, keys(priors)))
 end
 
 end # module WIMPNREFTFormFactors

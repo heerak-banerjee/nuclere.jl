@@ -20,15 +20,16 @@ Design Principles:
 
 module Assembly
 
-using Distributions: Normal, Distribution, Uniform, LogNormal
+using ..Nuclere: FormFactor
+using Distributions: Normal, Distribution, Uniform, LogNormal, Dirac
 
 export build_formfactor,
        merge_params_safe,
        merge_errors,
+       build_priors,
        merge_bibliographies,
        set_poi,
-       set_priors,
-       get_poi_view
+       set_priors
 
 # ============================================================================
 # Parameter Merging
@@ -55,7 +56,7 @@ Throws:
 function merge_params_safe(data_list::Vector, additional_params::Dict=Dict())::Dict
     merged = Dict{String, Any}()
     source_tracker = Dict{String, String}()
-    
+
     # Process each data source
     for (idx, source) in enumerate(data_list)
         # Extract params from Data object or use dict directly
@@ -66,7 +67,7 @@ function merge_params_safe(data_list::Vector, additional_params::Dict=Dict())::D
         else
             error("Source $idx must be a Data instance or Dict with params")
         end
-        
+
         # Check for conflicts
         for (key, value) in pairs(params)
             key_str = string(key)
@@ -86,109 +87,173 @@ function merge_params_safe(data_list::Vector, additional_params::Dict=Dict())::D
             end
         end
     end
-    
+
     # Additional params can override (must be explicit, no conflict checking)
     for (key, value) in pairs(additional_params)
         merged[string(key)] = value
     end
-    
+
     # Return with sorted keys for reproducibility
     return Dict(sort(collect(merged)))
 end
 
 # ============================================================================
-# Prior Building
+# Error Merging
 # ============================================================================
 
 """
-    merge_errors(error_list::Vector, data_names::Vector=String[])::Dict{String, Distribution}
+    merge_errors(error_list::Vector, data_names::Vector=String[])::Dict{String, Any}
 
-Build prior distributions from data errors.
+Merge raw error/uncertainty values from multiple data sources.
 
-Converts error values to Normal distributions (errors → ±1σ).
-Handles conflicts (same param in multiple sources) by using first occurrence.
+Errors are raw measurement uncertainties (per-parameter). These are NOT priors;
+they are factual data properties that must be preserved for auditability.
 
 Arguments:
-- `error_list::Vector` — Error dicts from Data.errors
+- `error_list::Vector` — Error dicts/NamedTuples from Data.errors
 - `data_names::Vector` — Optional names for tracking (for debugging)
 
 Returns:
-- Dict{String, Distribution} mapping param names to Normal or other distributions
+- Dict{String, Any} mapping param names to their raw error values
+  - Skips missing entries (nothing values)
+  - First occurrence wins if same error appears in multiple sources
 
 Notes:
-- Errors should be in linear units (not log scale)
-- Creates Normal(value, error) where value=0 is assumed for priors
-- Returns empty dist for missing errors
+- Errors can be: Real (single error), Tuple (bounds), Pair (bounds), or nothing
+- Returns raw values, not Distributions
+- For priors, call build_priors() after merging errors
 """
-function merge_errors(error_list::Vector, data_names::Vector=String[])::Dict{String, Distribution}
-    priors = Dict{String, Distribution}()
+function merge_errors(error_list::Vector, data_names::Vector=String[])::Dict{String, Any}
+    merged_errors = Dict{String, Any}()
     seen_keys = Set{String}()
-    
+
     for (idx, errors) in enumerate(error_list)
         isnothing(errors) && continue
-        
+        isempty(errors) && continue
+
         for (key, value) in pairs(errors)
             key_str = string(key)
-            
+
             if key_str in seen_keys
                 # Skip: first source wins
                 continue
             end
-            
-            # Build Normal distribution: mean=0, std=error_value
-            if isa(value, Real) && value > 0
-                priors[key_str] = Normal(0.0, value)
-                seen_keys = push!(seen_keys, key_str)
-            elseif isa(value, Tuple) && length(value) == 2
-                # Handle (lower, upper) bounds as Normal with implied σ
-                lower, upper = value
-                mean = (lower + upper) / 2
-                std = (upper - lower) / 4  # ±2σ spans the range
-                priors[key_str] = Normal(mean, std)
-                seen_keys = push!(seen_keys, key_str)
-            elseif isa(value, Pair)
-                # Handle Pair form (lower => upper)
-                lower, upper = value
-                mean = (lower + upper) / 2
-                std = (upper - lower) / 4
-                priors[key_str] = Normal(mean, std)
+
+            # Store raw error value (any type)
+            if !isnothing(value)
+                merged_errors[key_str] = value
                 seen_keys = push!(seen_keys, key_str)
             end
         end
     end
-    
+
+    return merged_errors
+end
+
+"""
+    build_priors(error_dict::Dict)::Dict{String, Distribution}
+
+Convert raw error values into prior distributions.
+
+Takes error specifications and builds Normal distributions for use in inference.
+
+Arguments:
+- `error_dict::Dict` — Merged error dictionary from merge_errors()
+
+Returns:
+- Dict{String, Distribution} mapping param names to Normal distributions
+
+Notes:
+- Real values treated as standard deviations (mean=0, std=error_value)
+- Tuples/Pairs treated as bounds: mean=(lower+upper)/2, std=(upper-lower)/4
+- Nothing values skipped (no prior)
+- For custom priors, use set_priors() after building
+"""
+function build_priors(error_dict::Dict)::Dict{String, Distribution}
+    priors = Dict{String, Distribution}()
+
+    for (key, value) in pairs(error_dict)
+        # Build Normal distribution from error value
+        if isa(value, Real) && value > 0
+            priors[key] = Normal(0.0, value)
+        elseif isa(value, Tuple) && length(value) == 2
+            # Handle (lower, upper) bounds as Normal with implied σ
+            lower, upper = value
+            mean = (lower + upper) / 2
+            std = (upper - lower) / 4  # ±2σ spans the range
+            priors[key] = Normal(mean, std)
+        elseif isa(value, Pair)
+            # Handle Pair form (lower => upper)
+            lower, upper = value
+            mean = (lower + upper) / 2
+            std = (upper - lower) / 4
+            priors[key] = Normal(mean, std)
+        # else: skip non-numeric error values
+        end
+    end
+
     return priors
 end
 
 """
-    merge_bibliographies(bib_list::Vector)::Vector
+    merge_bibliographies(bib_list::Vector)::Vector{String}
 
-Merge bibliography lists with deduplication.
+Merge bibliography entries with deduplication and sorting.
 
-Uses the Bibliography module to combine and deduplicate citations.
+Accepts:
+- Vector{String} — flat list of bibliography entries
+- Vector{Vector{String}} — multiple lists to be flattened
+- Mixed entries: empty, nothing, strings all handled
 
 Arguments:
-- `bib_list::Vector` — List of bibliography lists (or empty/nothing entries)
+- `bib_list::Vector` — List of bibliography entries (strings or lists of strings)
 
 Returns:
 - Deduplicated, sorted bibliography vector
 """
-function merge_bibliographies(bib_list::Vector)
-    # Bibliography module is in parent (Nuclere)
-    # Filter out empty entries
-    non_empty = [b for b in bib_list if !isempty(b)]
-    
-    if isempty(non_empty)
-        return []
+function merge_bibliographies(bib_list::Vector)::Vector{String}
+    # Flatten: handle both Vector{String} and Vector{Vector{String}}
+    flattened = String[]
+    for entry in bib_list
+        if isa(entry, Vector)
+            # Nested vector - flatten it
+            append!(flattened, [e for e in entry if !isnothing(e) && !isempty(string(e))])
+        else
+            # Single entry
+            if !isnothing(entry) && !isempty(string(entry))
+                push!(flattened, string(entry))
+            end
+        end
     end
-    
-    # Concatenate all bibliographies (order-preserving)
-    result = []
-    for bib in non_empty
-        append!(result, bib)
+
+    if isempty(flattened)
+        return String[]
     end
-    
-    return result
+
+    return sort!(unique!(String[line for block in flattened for line in split(block, '\n'; keepempty=false)]))
+end
+
+"""
+Build priors for the declared inputs. An explicit `nothing` selects a uniform
+prior; zero selects a point mass at the nominal. Parameters absent from
+`errors` remain fixed.
+"""
+function build_priors(params::NamedTuple, errors::NamedTuple)
+    return NamedTuple{keys(errors)}(map(keys(errors)) do key
+        nominal, err = params[key], errors[key]
+        if isnothing(err)
+            Uniform(-1.0, 1.0)
+        elseif err isa Real && iszero(err)
+            Dirac(nominal)
+        elseif err isa Real && err > 0
+            Normal(nominal, err)
+        elseif err isa Pair || (err isa Tuple && length(err) == 2)
+            lo, hi = err
+            Normal((lo + hi) / 2, (hi - lo) / 4)
+        else
+            throw(ArgumentError("Invalid uncertainty for $key: $err"))
+        end
+    end)
 end
 
 # ============================================================================
@@ -224,24 +289,91 @@ function set_poi(params::Dict, priors::Dict, poi_names::Vector)
     if !isempty(missing_poi)
         throw(KeyError("POI names not found in parameters: $missing_poi"))
     end
-    
+
     # Create filtered views (not deletions)
     poi_params = Dict{String, Any}()
     poi_priors = Dict{String, Distribution}()
-    
+
     for name in poi_names
         poi_params[name] = params[name]
         if haskey(priors, name)
             poi_priors[name] = priors[name]
         end
     end
-    
+
     return (
         poi_params=poi_params,
         poi_priors=poi_priors,
         all_params=params,  # Always keep reference to full params
         poi_names=poi_names
     )
+end
+
+# Retain the unfiltered evaluator and original errors across POI changes.
+struct POIMethod{F,E<:NamedTuple,N<:NamedTuple} <: Function
+    evaluate::F
+    errors::E
+    nominal::N
+    curried::Bool
+    allowed::Union{Nothing,Tuple{Vararg{Symbol}}}
+end
+
+POIMethod(evaluate, errors, nominal; curried=false, allowed=nothing) =
+    POIMethod(evaluate, errors, nominal, curried, allowed)
+
+function _active_inputs(method::POIMethod, poi::NamedTuple)
+    if !isnothing(method.allowed)
+        for k in keys(poi)
+            k in method.allowed || throw(ArgumentError("Unknown configured parameter: $k"))
+        end
+    end
+    active = keys(method.nominal)
+    return NamedTuple{active}(map(k -> get(poi, k, method.nominal[k]), active))
+end
+
+(method::POIMethod)(poi::NamedTuple) = method.evaluate(_active_inputs(method, poi))
+
+function (method::POIMethod)(q2::Union{Real,AbstractArray}, poi::NamedTuple)
+    return method.evaluate(q2, _active_inputs(method, poi))
+end
+
+function (method::POIMethod)(q2::Union{Real,AbstractArray})
+    method.curried && return (poi::NamedTuple) -> method(q2, poi)
+    return method(q2, (;))
+end
+
+"""
+    set_poi(ff::FormFactor, names; priors=nothing)
+
+Rebuild the evaluator for the selected parameters. Without explicit priors,
+use the original errors, or Uniform(-1, 1) when no error is available.
+Unselected inputs stay at their configured nominals.
+"""
+function set_poi(ff::FormFactor, names::Vector{Symbol}; priors::Union{Nothing,NamedTuple}=nothing)
+    selected = Tuple(names)
+    allunique(selected) || throw(ArgumentError("Duplicate POI names"))
+    for key in selected
+        haskey(ff.params, key) || throw(KeyError(key))
+    end
+    evaluate = ff.method isa POIMethod ? ff.method.evaluate : ff.method
+    errors = ff.method isa POIMethod ? ff.method.errors : (;)
+    if isnothing(priors)
+        selected_errors = NamedTuple{selected}(map(k -> get(errors, k, nothing), selected))
+        priors = build_priors(ff.params, selected_errors)
+    else
+        for (key, prior) in pairs(priors)
+            haskey(ff.params, key) || throw(KeyError(key))
+            prior isa Distribution || throw(ArgumentError("Invalid prior for $key"))
+        end
+        for key in selected
+            haskey(priors, key) || throw(KeyError(key))
+        end
+    end
+    active = NamedTuple{selected}(priors)
+    curried = ff.method isa POIMethod && ff.method.curried
+    allowed = ff.method isa POIMethod ? ff.method.allowed : nothing
+    method = POIMethod(evaluate, errors, NamedTuple{selected}(ff.params); curried, allowed)
+    return typeof(ff)(ff.data, ff.params, active, ff.bibs, method, copy(names))
 end
 
 # ============================================================================
@@ -274,7 +406,7 @@ function set_priors(priors::Dict, overrides::Dict)::Dict
     if !isempty(invalid)
         throw(KeyError("Cannot override non-existent priors: $invalid"))
     end
-    
+
     # Create new dict with overrides
     result = copy(priors)
     for (key, value) in pairs(overrides)
@@ -293,7 +425,7 @@ function set_priors(priors::Dict, overrides::Dict)::Dict
             throw(TypeError(:set_priors, "override value", Distribution, value))
         end
     end
-    
+
     return result
 end
 
@@ -357,46 +489,48 @@ function build_formfactor(;
 )
     # Validate data
     isempty(data) && throw(ArgumentError("data cannot be empty"))
-    
+
     # Step 1: Merge parameters from all data sources
     merged_params = merge_params_safe(data, params)
-    
-    # Step 2: Build priors from data errors (if not provided)
+
+    # Step 2: Merge raw errors from all data sources
     if isempty(priors)
         error_list = []
         for d in data
-            if hasfield(typeof(d), :errors) 
+            if hasfield(typeof(d), :errors)
                 push!(error_list, d.errors)
-            else 
-                push!(error_list, Dict())
-            end 
+            else
+                push!(error_list, NamedTuple())
+            end
         end
-        priors = merge_errors(error_list)
+        merged_errors = merge_errors(error_list)
+        # Convert merged errors to priors
+        priors = build_priors(merged_errors)
     end
-    
+
     # Step 3: Apply prior overrides
     if !isempty(priors_overrides)
         priors = set_priors(priors, priors_overrides)
     end
-    
+
     # Step 4: Select POI (if provided)
     poi_view = if !isempty(poi_names)
         set_poi(merged_params, priors, poi_names)
     else
         (poi_params=Dict(), poi_priors=Dict(), all_params=merged_params, poi_names=[])
     end
-    
+
     # Step 5: Merge bibliographies
     bib_list = []
     for d in data
-        if hasfield(typeof(d), :bib) 
+        if hasfield(typeof(d), :bib)
             push!(bib_list, d.bib)
-        else 
+        else
             push!(bib_list, [])
-        end 
+        end
     end
     merged_bib = merge_bibliographies(bib_list)
-    
+
     # Return structured result (can be wrapped in FormFactor type by user)
     return (
         data=data,

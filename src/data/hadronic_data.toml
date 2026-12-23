@@ -1,218 +1,98 @@
-# ============================================================
-# Hadronic matrix elements and constants
-# Source: Phys. Rev. D 102, 074018 (2020)
-# ============================================================
+# Each leaf is an independent input. "1" denotes a dimensionless quantity.
+# doi identifies the adopted value; references lists additional input papers.
 
-[meta]
-source = "PhysRevD.102.074018"
-year   = 2020
+[constants]
+hbarc = { coeff = 0.1973269804593025, units = "GeV fm", doi = "10.1103/RevModPhys.97.025002" }
+atomic_mass_unit = { coeff = 0.93149410372, units = "GeV", doi = "10.1103/RevModPhys.97.025002" }
+pion_decay_constant = { coeff = 0.09228, err = 0.00009, units = "GeV", doi = "10.1103/PhysRevD.98.030001" }
 
-# ------------------------------------------------------------
-# Fundamental masses
-# ------------------------------------------------------------
+[masses]
+electron = { coeff = 0.00051099895069, units = "GeV", doi = "10.1103/RevModPhys.97.025002" }
 
-[masses.nucleon.proton]
-terms = [
-  { coeff = 0.9382720813 }
-]
+[masses.nucleon]
+proton = { coeff = 0.9382720813, units = "GeV", doi = "10.1103/RevModPhys.88.035009" }
+neutron = { coeff = 0.9395654133, units = "GeV", doi = "10.1103/RevModPhys.88.035009" }
 
-[masses.nucleon.neutron]
-terms = [
-  { coeff = 0.9395654133 }
-]
+[masses.pion]
+charged = { coeff = 0.13957039, err = 0.00000018, units = "GeV", doi = "10.1103/PhysRevD.110.030001" }
+neutral = { coeff = 0.1349768, err = 0.0000005, units = "GeV", doi = "10.1103/PhysRevD.110.030001" }
 
 [masses.quark]
-units = "GeV"
-terms = [
-  { name = "u", coeff = 0.00216, err = 0.00049 },
-  { name = "d", coeff = 0.00467, err = 0.00048 },
-  { name = "s", coeff = 0.093,   err = 0.011 }
-]
+u = { coeff = 0.00216, err = 0.00049, units = "GeV", doi = "10.1093/ptep/ptaa104" }
+d = { coeff = 0.00467, err = 0.00048, units = "GeV", doi = "10.1093/ptep/ptaa104" }
+s = { coeff = 0.093, err = 0.011, units = "GeV", doi = "10.1093/ptep/ptaa104" }
+c = { coeff = 1.2730, err = 0.0046, units = "GeV", doi = "10.1103/PhysRevD.110.030001" }
+b = { coeff = 4.183, err = 0.007, units = "GeV", doi = "10.1103/PhysRevD.110.030001" }
+t = { coeff = 172.57, err = 0.29, units = "GeV", doi = "10.1103/PhysRevD.110.030001" }
 
-# ------------------------------------------------------------
-# Pion decay constant (GeV)
-# ------------------------------------------------------------
+[pseudoscalar.proton]
+u = { coeff = 110.55, err = 21.87, units = "1", doi = "10.1103/PhysRevD.90.015012" }
+d = { coeff = -107.17, err = 21.14, units = "1", doi = "10.1103/PhysRevD.90.015012" }
+s = { coeff = -3.37, err = 1.01, units = "1", doi = "10.1103/PhysRevD.90.015012" }
+G = { coeff = 0.3952, err = 0.1244, units = "GeV", doi = "10.1103/PhysRevD.90.015012" }
 
-[constants.pion_decay_constant]
-source = "PhysRevD.102.074018"
-year   = 2020
-units  = "GeV"
-terms = [
-  { coeff = 0.0924 }
-]
+[pseudoscalar.neutron]
+u = { coeff = -108.03, err = 21.33, units = "1", doi = "10.1103/PhysRevD.90.015012" }
+d = { coeff = 108.60, err = 21.29, units = "1", doi = "10.1103/PhysRevD.90.015012" }
+s = { coeff = -0.57, err = 0.78, units = "1", doi = "10.1103/PhysRevD.90.015012" }
+G = { coeff = 0.0357, err = 0.0954, units = "GeV", doi = "10.1103/PhysRevD.90.015012" }
 
-# ------------------------------------------------------------
-# Magnetic moments
-# ------------------------------------------------------------
+[magnetic_moments]
+proton = { coeff = 1.79284734462, err = 0.00000000082, units = "1", doi = "10.1126/science.aan0207", references = ["10.1103/PhysRevD.98.030001"] }
+neutron = { coeff = -1.91304273, err = 0.00000045, units = "1", doi = "10.1103/RevModPhys.88.035009", references = ["10.1103/PhysRevD.98.030001"] }
+strange = { coeff = -0.017, err = 0.004, units = "1", doi = "10.1103/PhysRevD.102.074018", references = ["10.1103/PhysRevLett.123.212001", "10.1103/PhysRevD.101.031501"] }
 
-[magnetic_moments.proton]
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = 1.79284734462, err = 0.00000000082 }
-]
+[radii]
+proton = { coeff = 0.7071, err = 0.0007, units = "fm^2", doi = "10.1126/science.1230016" }
+neutron = { coeff = -0.1161, err = 0.0022, units = "fm^2", doi = "10.1103/PhysRevD.98.030001", references = ["10.1103/PhysRevC.51.3363", "10.1103/PhysRevC.56.2229"] }
+strange = { coeff = -0.0048, err = 0.0006, units = "fm^2", doi = "10.1103/PhysRevD.102.074018", references = ["10.1103/PhysRevLett.123.212001", "10.1103/PhysRevD.101.031501"] }
 
-[magnetic_moments.neutron]
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = -1.91304273, err = 0.00000045 }
-]
+[axial]
+gA = { coeff = 1.27641, err = 0.00056, units = "1", doi = "10.1103/PhysRevLett.122.242501" }
+radius = { coeff = 0.46, err = 0.16, units = "fm^2", doi = "10.1088/1361-6633/aac190" }
 
-[magnetic_moments.strange]
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = -0.017, err = 0.004 }
-]
+[axial.sm]
+u = { coeff = 1.0, units = "1", doi = "10.1103/PhysRevD.102.074018" }
+d = { coeff = -1.0, units = "1", doi = "10.1103/PhysRevD.102.074018" }
+s = { coeff = -1.0, units = "1", doi = "10.1103/PhysRevD.102.074018" }
 
-# ------------------------------------------------------------
-# Charge radii (fm^2)
-# ------------------------------------------------------------
+[axial.quark]
+u = { coeff = 0.842, err = 0.012, units = "1", doi = "10.1103/PhysRevD.102.074018", references = ["10.1103/PhysRevD.98.030001", "10.1103/PhysRevD.75.012007"] }
+d = { coeff = -0.427, err = 0.013, units = "1", doi = "10.1103/PhysRevD.102.074018", references = ["10.1103/PhysRevD.98.030001", "10.1103/PhysRevD.75.012007"] }
+s = { coeff = -0.085, err = 0.018, units = "1", doi = "10.1103/PhysRevD.102.074018", references = ["10.1103/PhysRevD.98.030001", "10.1103/PhysRevD.75.012007"] }
 
-[radii.proton]
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = 0.7071, err = 0.0007 }
-]
+# F_{i,T}(0) in the proton basis; u and d interchange for the neutron.
+[tensor.proton.u]
+1 = { coeff = 0.784, err = 0.028, units = "1", doi = "10.1103/PhysRevD.98.091501" }
+2 = { coeff = -1.5, err = 1.0, units = "1", doi = "10.1103/PhysRevLett.122.122001", references = ["10.1103/PhysRevLett.124.199901"] }
+3 = { coeff = 0.1, err = 0.2, units = "1", doi = "10.1103/PhysRevLett.122.122001", references = ["10.1103/PhysRevLett.124.199901"] }
 
-[radii.neutron]
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = -0.1161, err = 0.0022 }
-]
+[tensor.proton.d]
+1 = { coeff = -0.204, err = 0.011, units = "1", doi = "10.1103/PhysRevD.98.091501" }
+2 = { coeff = 0.5, err = 0.3, units = "1", doi = "10.1103/PhysRevLett.122.122001", references = ["10.1103/PhysRevLett.124.199901"] }
+3 = { coeff = -0.6, err = 0.3, units = "1", doi = "10.1103/PhysRevLett.122.122001", references = ["10.1103/PhysRevLett.124.199901"] }
 
-[radii.strange]
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = -0.0048, err = 0.0006 }
-]
+[tensor.strange]
+1 = { coeff = -0.0027, err = 0.0016, units = "1", doi = "10.1103/PhysRevD.98.091501" }
+2 = { coeff = 0.009, err = 0.005, units = "1", doi = "10.1103/PhysRevD.102.074018", references = ["10.1103/PhysRevLett.122.122001", "10.1103/PhysRevLett.124.199901", "10.1103/PhysRevD.101.031501"] }
+3 = { coeff = -0.004, err = 0.003, units = "1", doi = "10.1103/PhysRevD.102.074018", references = ["10.1103/PhysRevLett.122.122001", "10.1103/PhysRevLett.124.199901", "10.1103/PhysRevD.101.031501"] }
 
-# ------------------------------------------------------------
-# Axial sector
-# ------------------------------------------------------------
+[scalar]
+xi_ud = { coeff = 0.370, err = 0.028, units = "1", doi = "10.1103/PhysRevD.102.074018", references = ["10.1016/j.physletb.2015.05.041", "10.1103/PhysRevLett.117.082001"] }
+strange = { coeff = 0.043, err = 0.020, units = "1", doi = "10.1103/PhysRevD.102.074018", references = ["10.1103/PhysRevLett.116.172001", "10.1103/PhysRevD.94.054503", "10.1103/PhysRevLett.116.252001", "10.1103/PhysRevD.93.094504"] }
 
-[axial.gA]
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = 1.27641, err = 0.00056 }
-]
+[scalar.proton]
+u = { coeff = 0.0208, err = 0.0015, units = "1", doi = "10.1103/PhysRevLett.115.092301" }
+d = { coeff = 0.0411, err = 0.0028, units = "1", doi = "10.1103/PhysRevLett.115.092301" }
 
-[axial.quark.u]
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = 0.842, err = 0.012 }
-]
+[scalar.neutron]
+u = { coeff = 0.0189, err = 0.0014, units = "1", doi = "10.1103/PhysRevLett.115.092301" }
+d = { coeff = 0.0451, err = 0.0027, units = "1", doi = "10.1103/PhysRevLett.115.092301" }
 
-[axial.quark.d]
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = -0.427, err = 0.013 }
-]
+[sigma]
+dot = { coeff = 0.27, err = 0.01, units = "GeV^-1", doi = "10.1103/PhysRevD.94.063505", references = ["10.1007/JHEP06(2012)063", "10.1007/JHEP06(2012)043"] }
+dot_strange = { coeff = 0.30, err = 0.20, units = "GeV^-1", doi = "10.1103/PhysRevD.94.063505", references = ["10.1007/JHEP06(2012)063", "10.1007/JHEP06(2012)043"] }
 
-[axial.quark.s]
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = -0.085, err = 0.018 }
-]
-
-[axial.radius]
-units = "fm^2"
-source = "PhysRevD.102.074018"
-year   = 2020
-terms = [
-  { coeff = 0.46, err = 0.16 }
-]
-
-# ------------------------------------------------------------
-# Tensor charges  F_{T}^{(n)}(0)
-# Indices: (quark, nucleon ; n)
-# ------------------------------------------------------------
-
-[tensor.proton.u.1]
-terms = [ { coeff = 0.784, err = 0.028 } ]
-
-[tensor.proton.d.1]
-terms = [ { coeff = -0.204, err = 0.011 } ]
-
-[tensor.proton.s.1]
-terms = [ { coeff = -0.0027, err = 0.0016 } ]
-
-[tensor.neutron.s.1]
-terms = [ { coeff = -0.0027, err = 0.0016 } ]
-
-
-[tensor.proton.u.2]
-terms = [ { coeff = -1.5, err = 1.0 } ]
-
-[tensor.proton.d.2]
-terms = [ { coeff = 0.5, err = 0.3 } ]
-
-[tensor.proton.s.2]
-terms = [ { coeff = 0.009, err = 0.005 } ]
-
-[tensor.neutron.s.2]
-terms = [ { coeff = 0.009, err = 0.005 } ]
-
-
-[tensor.proton.u.3]
-terms = [ { coeff = 0.1, err = 0.2 } ]
-
-[tensor.proton.d.3]
-terms = [ { coeff = -0.6, err = 0.3 } ]
-
-[tensor.proton.s.3]
-terms = [ { coeff = -0.004, err = 0.003 } ]
-
-[tensor.neutron.s.3]
-terms = [ { coeff = -0.004, err = 0.003 } ]
-
-
-# ------------------------------------------------------------
-# Scalar matrix elements (10^-3 absorbed explicitly)
-# ------------------------------------------------------------
-
-[scalar.proton.u]
-terms = [ { coeff = 0.0208, err = 0.0015 } ]
-
-[scalar.proton.d]
-terms = [ { coeff = 0.0411, err = 0.0028 } ]
-
-[scalar.neutron.u]
-terms = [ { coeff = 0.0189, err = 0.0014 } ]
-
-[scalar.neutron.d]
-terms = [ { coeff = 0.0451, err = 0.0027 } ]
-
-[scalar.strange]
-terms = [ { coeff = 0.043, err = 0.020 } ]
-
-[scalar.heavy]
-terms = [ { coeff = 0.068, err = 0.001 } ]
-
-# ------------------------------------------------------------
-# Sigma terms (GeV^-1)
-# ------------------------------------------------------------
-
-[sigma.dot]
-terms = [ { coeff = 0.27, err = 0.01 } ]
-
-[sigma.dot_strange]
-terms = [ { coeff = 0.30, err = 0.20 } ]
-
-# ------------------------------------------------------------
-# Pion matrix elements
-# ------------------------------------------------------------
-
-[pion.u]
-terms = [ { coeff = 0.315, err = 0.014 } ]
-
-[pion.d]
-terms = [ { coeff = 0.685, err = 0.014 } ]
+[derived.scalar.heavy]
+doi = "10.1103/PhysRevD.102.074018"
+references = ["10.1103/PhysRevLett.119.181803", "10.1103/PhysRevD.91.043505"]

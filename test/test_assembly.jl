@@ -1,7 +1,7 @@
 """
     test_assembly.jl
 
-Comprehensive tests for the Phase 2 Assembly module.
+Tests for the Assembly module.
 
 Tests cover:
 - Parameter merging with conflict detection
@@ -15,6 +15,16 @@ Tests cover:
 # Assembly is already included via test_setup.jl
 
 @testset "Assembly Module Tests" begin
+
+@testset "Form factor POI selection" begin
+    ff = Nuclere.CEvNSAxialFormFactor(Nuclere.Data[], (a=1.0, b=2.0),
+        (a=Normal(), b=Normal()), String[], p -> p.a + get(p, :b, 2.0), [:a, :b])
+    restricted = Assembly.set_poi(ff, [:a])
+    @test typeof(restricted) == typeof(ff)
+    @test restricted.poi == [:a] && keys(restricted.priors) == (:a,)
+    @test restricted.method((a=3.0, b=8.0)) == 5.0
+    @test ff.method((a=3.0, b=8.0)) == 11.0
+end
 
 # ============================================================================
 # Parameter Merging Tests
@@ -69,7 +79,9 @@ end
 @testset "Error to Prior Conversion" begin
     # Test 1: Simple numeric error
     errors = Dict("a" => 0.5)
-    result = Assembly.merge_errors([errors], String[])
+    merged = Assembly.merge_errors([errors], String[])
+    @test merged == errors
+    result = Assembly.build_priors(merged)
     
     @test haskey(result, "a")
     @test isa(result["a"], Normal)
@@ -84,8 +96,8 @@ end
     @test length(result) == 2
     @test haskey(result, "a")
     @test haskey(result, "b")
-    @test result["a"].σ == 0.5
-    @test result["b"].σ == 0.3
+    @test result["a"] == 0.5
+    @test result["b"] == 0.3
     
     # Test 3: First source wins on duplicate
     errors1 = Dict("a" => 0.5)
@@ -93,11 +105,11 @@ end
     result = Assembly.merge_errors([errors1, errors2], String[])
     
     @test length(result) == 1
-    @test result["a"].σ == 0.5  # From first source
+    @test result["a"] == 0.5  # From first source
     
     # Test 4: Bounds as (lower, upper)
     errors = Dict("a" => (0.0, 2.0))
-    result = Assembly.merge_errors([errors], String[])
+    result = Assembly.build_priors(Assembly.merge_errors([errors], String[]))
     
     @test haskey(result, "a")
     @test result["a"].μ == 1.0  # (0 + 2) / 2

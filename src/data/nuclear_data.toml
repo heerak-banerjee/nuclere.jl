@@ -8,8 +8,7 @@ b = 2.2976
 
 
 ["133Cs.M.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 133.0 },
@@ -21,8 +20,7 @@ terms = [
 ]
 
 ["133Cs.M.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -23.0 },
@@ -34,8 +32,7 @@ terms = [
 ]
 
 ["133Cs.PhiPrimePrime.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -28.2527 },
@@ -46,8 +43,7 @@ terms = [
 ]
 
 ["133Cs.PhiPrimePrime.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 8.98993 },
@@ -58,8 +54,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.253012 },
@@ -71,8 +66,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrime.p.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = 0.104388 },
@@ -83,8 +77,7 @@ terms = [
   ]
 
 ["133Cs.SigmaPrime.p.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = -0.0150628 },
@@ -94,8 +87,7 @@ terms = [
   ]
 
 ["133Cs.SigmaPrime.p.L7"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 3, coeff = 0.000657954 },
@@ -104,8 +96,7 @@ terms = [
   ]
 
 ["133Cs.SigmaPrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.00070445 },
@@ -117,8 +108,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrime.n.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.00507773 },
@@ -129,8 +119,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrime.n.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = 0.000728257 },
@@ -140,8 +129,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrime.n.L7"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 3, coeff = -0.0000513882 },
@@ -150,8 +138,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrimePrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.178908 },
@@ -163,8 +150,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrimePrime.p.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = 0.0904055 },
@@ -175,8 +161,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrimePrime.p.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = -0.0137503 },
@@ -186,8 +171,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrimePrime.p.L7"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 3, coeff = 0.000615352 },
@@ -196,8 +180,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrimePrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.000498115 },
@@ -209,8 +192,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrimePrime.n.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.00439751 },
@@ -221,8 +203,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrimePrime.n.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = 0.000664811 },
@@ -232,8 +213,7 @@ terms = [
 ]
 
 ["133Cs.SigmaPrimePrime.n.L7"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 3, coeff = -0.0000480682 },
@@ -249,8 +229,7 @@ M = 126.9045
 b = 2.2821
 
 ["127I.M.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 127.0 },
@@ -262,8 +241,7 @@ terms = [
 ]
 
 ["127I.M.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -21.0 },
@@ -275,8 +253,7 @@ terms = [
 ]
 
 ["127I.PhiPrimePrime.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -26.1218 },
@@ -287,8 +264,7 @@ terms = [
 ]
 
 ["127I.PhiPrimePrime.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 3.58476 },
@@ -299,8 +275,7 @@ terms = [
 ]
 
 ["127I.SigmaPrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.231258 },
@@ -312,8 +287,7 @@ terms = [
 ]
 
 ["127I.SigmaPrime.p.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.153173 },
@@ -324,8 +298,7 @@ terms = [
   ]
 
 ["127I.SigmaPrime.p.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = 0.0743581 },
@@ -335,8 +308,7 @@ terms = [
   ]
 
 ["127I.SigmaPrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.0205005 },
@@ -348,8 +320,7 @@ terms = [
 ]
 
 ["127I.SigmaPrime.n.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.00369561 },
@@ -360,8 +331,7 @@ terms = [
 ]
 
 ["127I.SigmaPrime.n.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = 0.0000803278 },
@@ -371,8 +341,7 @@ terms = [
 ]
 
 ["127I.SigmaPrimePrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.163523 },
@@ -384,8 +353,7 @@ terms = [
 ]
 
 ["127I.SigmaPrimePrime.p.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.132651 },
@@ -396,8 +364,7 @@ terms = [
 ]
 
 ["127I.SigmaPrimePrime.p.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = 0.0678788 },
@@ -407,8 +374,7 @@ terms = [
 ]
 
 ["127I.SigmaPrimePrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.0144959 },
@@ -420,8 +386,7 @@ terms = [
 ]
 
 ["127I.SigmaPrimePrime.n.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.00320049 },
@@ -432,8 +397,7 @@ terms = [
 ]
 
 ["127I.SigmaPrimePrime.n.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = 0.0000733265 },
@@ -450,8 +414,7 @@ M = 39.96238312
 b = 1.9399
 
 ["40Ar.M.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 40.0 },
@@ -461,8 +424,7 @@ terms = [
 ]
 
 ["40Ar.M.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -4.0 },
@@ -472,8 +434,7 @@ terms = [
 ]
 
 ["40Ar.PhiPrimePrime.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -4.79093 },
@@ -482,8 +443,7 @@ terms = [
 ]
 
 ["40Ar.PhiPrimePrime.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.326509 },
@@ -492,8 +452,7 @@ terms = [
 ]
 
 ["40Ar.FPi"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.706902 },
@@ -503,8 +462,7 @@ terms = [
 ]
 
 ["40Ar.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 5.82058 },
@@ -521,8 +479,7 @@ M = 18.9984
 b = 1.7623
 
 ["19F.FPi"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.316571 },
@@ -532,8 +489,7 @@ terms = [
 ]
 
 ["19F.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 2.37709 },
@@ -542,8 +498,7 @@ terms = [
 ]
 
 ["19F.M.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 19.0 },
@@ -552,8 +507,7 @@ terms = [
 ]
 
 ["19F.M.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -1.0 },
@@ -562,8 +516,7 @@ terms = [
 ]
 
 ["19F.PhiPrimePrime.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.764186 },
@@ -571,8 +524,7 @@ terms = [
 ]
 
 ["19F.PhiPrimePrime.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.36285 },
@@ -580,8 +532,7 @@ terms = [
 ]
 
 ["19F.SigmaPrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.269513 },
@@ -590,8 +541,7 @@ terms = [
 ]
 
 ["19F.SigmaPrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.00113172 },
@@ -600,8 +550,7 @@ terms = [
 ]
 
 ["19F.SigmaPrimePrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.190574 },
@@ -610,8 +559,7 @@ terms = [
 ]
 
 ["19F.SigmaPrimePrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.000800244 },
@@ -627,8 +575,7 @@ M = 22.9898
 b = 1.8048
 
 ["23Na.M.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 23.0 },
@@ -637,8 +584,7 @@ terms = [
 ]
 
 ["23Na.M.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -1.0 },
@@ -647,8 +593,7 @@ terms = [
 ]
 
 ["23Na.PhiPrimePrime.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -2.89325 },
@@ -656,8 +601,7 @@ terms = [
 ]
 
 ["23Na.PhiPrimePrime.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.336942 },
@@ -665,8 +609,7 @@ terms = [
 ]
 
 ["23Na.SigmaPrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.132973 },
@@ -675,8 +618,7 @@ terms = [
 ]
 
 ["23Na.SigmaPrime.p.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = 0.0899535 },
@@ -684,8 +626,7 @@ terms = [
 ]
 
 ["23Na.SigmaPrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.0141201 },
@@ -694,8 +635,7 @@ terms = [
 ]
 
 ["23Na.SigmaPrime.n.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.000878018 },
@@ -703,8 +643,7 @@ terms = [
 ]
 
 ["23Na.SigmaPrimePrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.0940265 },
@@ -713,8 +652,7 @@ terms = [
 ]
 
 ["23Na.SigmaPrimePrime.p.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = 0.0779019 },
@@ -722,8 +660,7 @@ terms = [
 ]
 
 ["23Na.SigmaPrimePrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.00998438 },
@@ -732,8 +669,7 @@ terms = [
 ]
 
 ["23Na.SigmaPrimePrime.n.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.000760388 },
@@ -748,8 +684,7 @@ M = 27.9769
 b = 1.8507
 
 ["28Si.FPi"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.471572 },
@@ -759,8 +694,7 @@ terms = [
 ]
 
 ["28Si.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 3.98723 },
@@ -776,8 +710,7 @@ M = 28.9765
 b = 1.8591
 
 ["29Si.FPi"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.490959 },
@@ -787,8 +720,7 @@ terms = [
 ]
 
 ["29Si.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 4.10777 },
@@ -804,8 +736,7 @@ M = 29.9738
 b = 1.8674
 
 ["30Si.FPi"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.510584 },
@@ -815,8 +746,7 @@ terms = [
 ]
 
 ["30Si.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 4.2599 },
@@ -832,8 +762,7 @@ M = 69.9242
 b = 2.0952
 
 ["70Ge.M.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 70.0 },
@@ -844,8 +773,7 @@ terms = [
 ]
 
 ["70Ge.M.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -6.0 },
@@ -856,8 +784,7 @@ terms = [
 ]
 
 ["70Ge.PhiPrimePrime.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -14.7388 },
@@ -867,8 +794,7 @@ terms = [
 ]
 
 ["70Ge.PhiPrimePrime.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -3.27309 },
@@ -878,8 +804,7 @@ terms = [
 ]
 
 ["70Ge.FPi"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -1.27589 },
@@ -890,8 +815,7 @@ terms = [
 ]
 
 ["70Ge.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 11.2084 },
@@ -909,8 +833,7 @@ M = 71.9221
 b = 2.1035
 
 ["72Ge.M.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 72.0 },
@@ -921,8 +844,7 @@ terms = [
 ]
 
 ["72Ge.M.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -8.0 },
@@ -933,8 +855,7 @@ terms = [
 ]
 
 ["72Ge.PhiPrimePrime.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -15.3806 },
@@ -944,8 +865,7 @@ terms = [
 ]
 
 ["72Ge.PhiPrimePrime.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.924438 },
@@ -955,8 +875,7 @@ terms = [
 ]
 
 ["72Ge.FPi"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -1.31107 },
@@ -967,8 +886,7 @@ terms = [
 ]
 
 ["72Ge.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 11.4547 },
@@ -986,8 +904,7 @@ M = 72.9235
 b = 2.1076
 
 ["73Ge.M.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 73.0 },
@@ -998,8 +915,7 @@ terms = [
 ]
 
 ["73Ge.M.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -9.0 },
@@ -1010,8 +926,7 @@ terms = [
 ]
 
 ["73Ge.PhiPrimePrime.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -15.5467 },
@@ -1021,8 +936,7 @@ terms = [
 ]
 
 ["73Ge.PhiPrimePrime.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.848625 },
@@ -1032,8 +946,7 @@ terms = [
 ]
 
 ["73Ge.FPi"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -1.32961 },
@@ -1044,8 +957,7 @@ terms = [
 ]
 
 ["73Ge.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 11.5443 },
@@ -1056,8 +968,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.0257064 },
@@ -1068,8 +979,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrime.p.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.00920991 },
@@ -1079,8 +989,7 @@ terms = [
   ]
 
 ["73Ge.SigmaPrime.p.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = 0.000347229 },
@@ -1089,8 +998,7 @@ terms = [
   ]
 
 ["73Ge.SigmaPrime.p.L7"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 3, coeff = -0.0000106207 },
@@ -1098,16 +1006,14 @@ terms = [
   ]
 
 ["73Ge.SigmaPrime.p.L9"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 4, coeff = 0.0000282336 }
   ]
 
 ["73Ge.SigmaPrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.353305 },
@@ -1118,8 +1024,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrime.n.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.233908 },
@@ -1129,8 +1034,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrime.n.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = 0.0549077 },
@@ -1139,8 +1043,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrime.n.L7"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 3, coeff = -0.00718702 },
@@ -1148,16 +1051,14 @@ terms = [
 ]
 
 ["73Ge.SigmaPrime.n.L9"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 4, coeff = 0.000752534 }
 ]
 
 ["73Ge.SigmaPrimePrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.0181769 },
@@ -1168,8 +1069,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrimePrime.p.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.00797608 },
@@ -1179,8 +1079,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrimePrime.p.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = 0.000316977 },
@@ -1189,8 +1088,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrimePrime.p.L7"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 3, coeff = -9.93462e-6 },
@@ -1198,16 +1096,14 @@ terms = [
 ]
 
 ["73Ge.SigmaPrimePrime.p.L9"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 4, coeff = 0.0000267848 }
 ]
 
 ["73Ge.SigmaPrimePrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.249824 },
@@ -1218,8 +1114,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrimePrime.n.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.202568 },
@@ -1229,8 +1124,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrimePrime.n.L5"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 2, coeff = 0.0501235 },
@@ -1239,8 +1133,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrimePrime.n.L7"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 3, coeff = -0.00672282 },
@@ -1248,8 +1141,7 @@ terms = [
 ]
 
 ["73Ge.SigmaPrimePrime.n.L9"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 4, coeff = 0.000713918 }
@@ -1263,8 +1155,7 @@ M = 73.9212
 b = 2.1117
 
 ["74Ge.M.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 74.0 },
@@ -1275,8 +1166,7 @@ terms = [
 ]
 
 ["74Ge.M.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -10.0 },
@@ -1287,8 +1177,7 @@ terms = [
 ]
 
 ["74Ge.PhiPrimePrime.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -16.2171 },
@@ -1298,8 +1187,7 @@ terms = [
 ]
 
 ["74Ge.PhiPrimePrime.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 2.04591 },
@@ -1309,8 +1197,7 @@ terms = [
 ]
 
 ["74Ge.FPi"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -1.34637 },
@@ -1321,8 +1208,7 @@ terms = [
 ]
 
 ["74Ge.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 11.6845 },
@@ -1340,8 +1226,7 @@ M = 75.9214
 b = 2.1120
 
 ["76Ge.M.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 76.0 },
@@ -1352,8 +1237,7 @@ terms = [
 ]
 
 ["76Ge.M.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -12.0 },
@@ -1364,8 +1248,7 @@ terms = [
 ]
 
 ["76Ge.PhiPrimePrime.plus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -16.7737 },
@@ -1375,8 +1258,7 @@ terms = [
 ]
 
 ["76Ge.PhiPrimePrime.minus"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 4.22205 },
@@ -1386,8 +1268,7 @@ terms = [
 ]
 
 ["76Ge.FPi"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -1.38268 },
@@ -1398,8 +1279,7 @@ terms = [
 ]
 
 ["76Ge.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 11.9066 },
@@ -1418,8 +1298,7 @@ M = 127.90353
 b = 2.2847
 
 ["128Xe.FPi"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -2.42605 },
@@ -1431,8 +1310,7 @@ terms = [
 ]
 
 ["128Xe.FPiTheta"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -24.8768 },
@@ -1451,8 +1329,7 @@ M = 128.90478
 b = 2.2873
 
 ["129Xe.SigmaPrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.00576416 },
@@ -1464,8 +1341,7 @@ terms = [
 ]
 
 ["129Xe.SigmaPrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.185828 },
@@ -1477,8 +1353,7 @@ terms = [
 ]
 
 ["129Xe.SigmaPrimePrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.00407586 },
@@ -1490,8 +1365,7 @@ terms = [
 ]
 
 ["129Xe.SigmaPrimePrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 0.131401 },
@@ -1503,8 +1377,7 @@ terms = [
 ]
 
 ["129Xe.FPi"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -2.44233 },
@@ -1516,8 +1389,7 @@ terms = [
 ]
 
 ["129Xe.FPiTheta"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -25.039 },
@@ -1536,8 +1408,7 @@ M = 129.90351
 b = 2.2899
 
 ["130Xe.FPi"]
-    source = "PhysRevD.99.055031"
-    year = 2019
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -2.45715 },
@@ -1548,8 +1419,7 @@ terms = [
   { pow = 5, coeff = 1.59249e-4 }
 ]
 ["130Xe.FPiTheta"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -25.2034 },
@@ -1568,8 +1438,7 @@ M = 130.90508
 b = 2.2925
 
 ["131Xe.SigmaPrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.00511011 },
@@ -1581,8 +1450,7 @@ terms = [
 ]
 
 ["131Xe.SigmaPrime.p.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.0000968882 },
@@ -1593,8 +1461,7 @@ terms = [
 ]
 
 ["131Xe.SigmaPrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.161697 },
@@ -1606,8 +1473,7 @@ terms = [
 ]
 
 ["131Xe.SigmaPrime.n.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = 0.0364067 },
@@ -1618,8 +1484,7 @@ terms = [
 ]
 
 ["131Xe.SigmaPrimePrime.p.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.00361339 },
@@ -1631,8 +1496,7 @@ terms = [
 ]
 
 ["131Xe.SigmaPrimePrime.p.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = -0.0000839117 },
@@ -1643,8 +1507,7 @@ terms = [
 ]
 
 ["131Xe.SigmaPrimePrime.n.L1"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -0.114337 },
@@ -1656,8 +1519,7 @@ terms = [
 ]
 
 ["131Xe.SigmaPrimePrime.n.L3"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.102.074018"
 parameterisation = "param0"
 terms = [
   { pow = 1, coeff = 0.0315279 },
@@ -1668,8 +1530,7 @@ terms = [
 ]
 
 ["131Xe.FPi"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -2.47546 },
@@ -1681,8 +1542,7 @@ terms = [
 ]
 
 ["131Xe.FPiTheta"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -25.3895 },
@@ -1701,8 +1561,7 @@ M = 131.90416
 b = 2.2950
 
 ["132Xe.FPi"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -2.49308 },
@@ -1714,8 +1573,7 @@ terms = [
 ]
 
 ["132Xe.FPiTheta"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -25.5691 },
@@ -1734,8 +1592,7 @@ M = 133.90540
 b = 2.3001
 
 ["134Xe.FPi"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -2.52965 },
@@ -1747,8 +1604,7 @@ terms = [
 ]
 
 ["134Xe.FPiTheta"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -25.9446 },
@@ -1767,8 +1623,7 @@ M = 135.90721
 b = 2.3051
 
 ["136Xe.FPi"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -2.56752 },
@@ -1780,8 +1635,7 @@ terms = [
 ]
 
 ["136Xe.FPiTheta"]
-source = "PhysRevD.102.074018"
-year = 2020
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -26.3396 },
@@ -1793,8 +1647,7 @@ terms = [
 ]
 
 ["128Xe.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 21.3873 },
@@ -1806,8 +1659,7 @@ terms = [
 ]
 
 ["129Xe.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 21.4776 },
@@ -1819,8 +1671,7 @@ terms = [
 ]
 
 ["130Xe.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 21.6039 },
@@ -1832,8 +1683,7 @@ terms = [
 ]
 
 ["131Xe.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 21.6894 },
@@ -1845,8 +1695,7 @@ terms = [
 ]
 
 ["132Xe.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 21.8095 },
@@ -1858,8 +1707,7 @@ terms = [
 ]
 
 ["134Xe.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 22.027 },
@@ -1871,8 +1719,7 @@ terms = [
 ]
 
 ["136Xe.FEb"]
-source = "PhysRevD.99.055031"
-year = 2019
+doi = "10.1103/PhysRevD.99.055031"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 22.211 },
@@ -1884,8 +1731,7 @@ terms = [
 ]
 
 ["128Xe.M.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 128.0 },
@@ -1897,8 +1743,7 @@ terms = [
 ]
 
 ["128Xe.M.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -20.0 },
@@ -1910,8 +1755,7 @@ terms = [
 ]
 
 ["128Xe.PhiPrimePrime.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -25.211 },
@@ -1922,8 +1766,7 @@ terms = [
 ]
 
 ["128Xe.PhiPrimePrime.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 3.89629 },
@@ -1934,8 +1777,7 @@ terms = [
 ]
 
 ["129Xe.M.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 129.0 },
@@ -1947,8 +1789,7 @@ terms = [
 ]
 
 ["129Xe.M.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -21.0 },
@@ -1960,8 +1801,7 @@ terms = [
 ]
 
 ["129Xe.PhiPrimePrime.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -26.1264 },
@@ -1972,8 +1812,7 @@ terms = [
 ]
 
 ["129Xe.PhiPrimePrime.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 5.47022 },
@@ -1984,8 +1823,7 @@ terms = [
 ]
 
 ["130Xe.M.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 130.0 },
@@ -1997,8 +1835,7 @@ terms = [
 ]
 
 ["130Xe.M.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -22.0 },
@@ -2010,8 +1847,7 @@ terms = [
 ]
 
 ["130Xe.PhiPrimePrime.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -27.7106 },
@@ -2022,8 +1858,7 @@ terms = [
 ]
 
 ["130Xe.PhiPrimePrime.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 6.28519 },
@@ -2034,8 +1869,7 @@ terms = [
 ]
 
 ["131Xe.M.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 131.0 },
@@ -2047,8 +1881,7 @@ terms = [
 ]
 
 ["131Xe.M.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -23.0 },
@@ -2060,8 +1893,7 @@ terms = [
 ]
 
 ["131Xe.PhiPrimePrime.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -28.0443 },
@@ -2072,8 +1904,7 @@ terms = [
 ]
 
 ["131Xe.PhiPrimePrime.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 6.90542 },
@@ -2084,8 +1915,7 @@ terms = [
 ]
 
 ["132Xe.M.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 132.0 },
@@ -2097,8 +1927,7 @@ terms = [
 ]
 
 ["132Xe.M.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -24.0 },
@@ -2110,8 +1939,7 @@ terms = [
 ]
 
 ["132Xe.PhiPrimePrime.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -28.7972 },
@@ -2122,8 +1950,7 @@ terms = [
 ]
 
 ["132Xe.PhiPrimePrime.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 7.93145 },
@@ -2134,8 +1961,7 @@ terms = [
 ]
 
 ["134Xe.M.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 134.0 },
@@ -2147,8 +1973,7 @@ terms = [
 ]
 
 ["134Xe.M.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -26.0 },
@@ -2160,8 +1985,7 @@ terms = [
 ]
 
 ["134Xe.PhiPrimePrime.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -29.5095 },
@@ -2172,8 +1996,7 @@ terms = [
 ]
 
 ["134Xe.PhiPrimePrime.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 9.3351 },
@@ -2184,8 +2007,7 @@ terms = [
 ]
 
 ["136Xe.M.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 136.0 },
@@ -2197,8 +2019,7 @@ terms = [
 ]
 
 ["136Xe.M.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -28.0 },
@@ -2210,8 +2031,7 @@ terms = [
 ]
 
 ["136Xe.PhiPrimePrime.plus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = -29.8571 },
@@ -2222,8 +2042,7 @@ terms = [
 ]
 
 ["136Xe.PhiPrimePrime.minus"]
-source = "PhysRevD.94.063505"
-year = 2016
+doi = "10.1103/PhysRevD.94.063505"
 parameterisation = "param0"
 terms = [
   { pow = 0, coeff = 10.1433 },
@@ -2231,4 +2050,1277 @@ terms = [
   { pow = 2, coeff = 2.48784 },
   { pow = 3, coeff = -0.212062 },
   { pow = 4, coeff = 0.00559688 }
+]
+
+["19F.Delta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.833
+terms = [
+  { pow = 0, coeff = 0.0251 },
+  { pow = 1, coeff = -0.0201 },
+  { pow = 2, coeff = 0.00401 }
+]
+
+["19F.Delta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.833
+terms = [
+  { pow = 0, coeff = -0.0213 },
+  { pow = 1, coeff = 0.017 },
+  { pow = 2, coeff = -0.00341 }
+]
+
+["19F.Delta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.833
+terms = [
+  { pow = 0, coeff = 0.0181 },
+  { pow = 1, coeff = -0.0145 },
+  { pow = 2, coeff = 0.0029 }
+]
+
+["19F.SigmaPrimeDelta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.833
+terms = [
+  { pow = 0, coeff = -0.213 },
+  { pow = 1, coeff = 0.371 },
+  { pow = 2, coeff = -0.21 },
+  { pow = 3, coeff = 0.0382 }
+]
+
+["19F.SigmaPrimeDelta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.833
+terms = [
+  { pow = 0, coeff = 0.181 },
+  { pow = 1, coeff = -0.315 },
+  { pow = 2, coeff = 0.178 },
+  { pow = 3, coeff = -0.0325 }
+]
+
+["19F.SigmaPrimeDelta.np"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.833
+terms = [
+  { pow = 0, coeff = 0.0039 },
+  { pow = 1, coeff = -0.00592 },
+  { pow = 2, coeff = 0.000163 },
+  { pow = 3, coeff = 0.000632 }
+]
+
+["19F.SigmaPrimeDelta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.833
+terms = [
+  { pow = 0, coeff = -0.00331 },
+  { pow = 1, coeff = 0.00503 },
+  { pow = 2, coeff = -0.000138 },
+  { pow = 3, coeff = -0.000537 }
+]
+
+["23Na.Delta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.835
+terms = [
+  { pow = 0, coeff = 0.231 },
+  { pow = 1, coeff = -0.185 },
+  { pow = 2, coeff = 0.0502 }
+]
+
+["23Na.Delta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.835
+terms = [
+  { pow = 0, coeff = 0.0812 },
+  { pow = 1, coeff = -0.065 },
+  { pow = 2, coeff = 0.0138 }
+]
+
+["23Na.Delta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.835
+terms = [
+  { pow = 0, coeff = 0.0286 },
+  { pow = 1, coeff = -0.0228 },
+  { pow = 2, coeff = 0.00462 }
+]
+
+["23Na.SigmaPrimeDelta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.835
+terms = [
+  { pow = 0, coeff = -0.25 },
+  { pow = 1, coeff = 0.48 },
+  { pow = 2, coeff = -0.29 },
+  { pow = 3, coeff = 0.049 }
+]
+
+["23Na.SigmaPrimeDelta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.835
+terms = [
+  { pow = 0, coeff = -0.088 },
+  { pow = 1, coeff = 0.17 },
+  { pow = 2, coeff = -0.081 },
+  { pow = 3, coeff = 0.011 }
+]
+
+["23Na.SigmaPrimeDelta.np"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.835
+terms = [
+  { pow = 0, coeff = -0.02 },
+  { pow = 1, coeff = 0.031 },
+  { pow = 2, coeff = -0.0076 },
+  { pow = 3, coeff = -0.00027 }
+]
+
+["23Na.SigmaPrimeDelta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 1.835
+terms = [
+  { pow = 0, coeff = -0.0071 },
+  { pow = 1, coeff = 0.011 },
+  { pow = 2, coeff = -0.003 }
+]
+
+["73Ge.Delta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.108
+terms = [
+  { pow = 0, coeff = 0.0069 },
+  { pow = 1, coeff = -0.012 },
+  { pow = 2, coeff = 0.0089 },
+  { pow = 3, coeff = -0.0031 },
+  { pow = 4, coeff = 0.00048 }
+]
+
+["73Ge.Delta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.108
+terms = [
+  { pow = 0, coeff = 0.14 },
+  { pow = 1, coeff = -0.3 },
+  { pow = 2, coeff = 0.25 },
+  { pow = 3, coeff = -0.099 },
+  { pow = 4, coeff = 0.018 },
+  { pow = 5, coeff = -0.0013 }
+]
+
+["73Ge.Delta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.108
+terms = [
+  { pow = 0, coeff = 3.0 },
+  { pow = 1, coeff = -7.2 },
+  { pow = 2, coeff = 6.9 },
+  { pow = 3, coeff = -3.1 },
+  { pow = 4, coeff = 0.72 },
+  { pow = 5, coeff = -0.08 },
+  { pow = 6, coeff = 0.0036 }
+]
+
+["73Ge.SigmaPrimeDelta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.108
+terms = [
+  { pow = 0, coeff = -0.0012 },
+  { pow = 1, coeff = 0.0024 },
+  { pow = 2, coeff = -0.0033 },
+  { pow = 3, coeff = 0.0023 },
+  { pow = 4, coeff = -0.00088 },
+  { pow = 5, coeff = 0.00015 }
+]
+
+["73Ge.SigmaPrimeDelta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.108
+terms = [
+  { pow = 0, coeff = -0.025 },
+  { pow = 1, coeff = 0.058 },
+  { pow = 2, coeff = -0.074 },
+  { pow = 3, coeff = 0.053 },
+  { pow = 4, coeff = -0.02 },
+  { pow = 5, coeff = 0.0036 },
+  { pow = 6, coeff = -0.00029 }
+]
+
+["73Ge.SigmaPrimeDelta.np"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.108
+terms = [
+  { pow = 0, coeff = -0.071 },
+  { pow = 1, coeff = 0.29 },
+  { pow = 2, coeff = -0.38 },
+  { pow = 3, coeff = 0.24 },
+  { pow = 4, coeff = -0.075 },
+  { pow = 5, coeff = 0.011 },
+  { pow = 6, coeff = -0.00066 }
+]
+
+["73Ge.SigmaPrimeDelta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.108
+terms = [
+  { pow = 0, coeff = -1.5 },
+  { pow = 1, coeff = 6.5 },
+  { pow = 2, coeff = -10.0 },
+  { pow = 3, coeff = 7.1 },
+  { pow = 4, coeff = -2.6 },
+  { pow = 5, coeff = 0.49 },
+  { pow = 6, coeff = -0.048 },
+  { pow = 7, coeff = 0.0019 }
+]
+
+["127I.Delta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.282
+terms = [
+  { pow = 0, coeff = 0.54 },
+  { pow = 1, coeff = -1.3 },
+  { pow = 2, coeff = 1.6 },
+  { pow = 3, coeff = -1.2 },
+  { pow = 4, coeff = 0.51 },
+  { pow = 5, coeff = -0.11 },
+  { pow = 6, coeff = 0.0097 }
+]
+
+["127I.Delta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.282
+terms = [
+  { pow = 0, coeff = 0.23 },
+  { pow = 1, coeff = -0.65 },
+  { pow = 2, coeff = 0.79 },
+  { pow = 3, coeff = -0.54 },
+  { pow = 4, coeff = 0.2 },
+  { pow = 5, coeff = -0.04 },
+  { pow = 6, coeff = 0.0039 },
+  { pow = 7, coeff = -0.00014 }
+]
+
+["127I.Delta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.282
+terms = [
+  { pow = 0, coeff = 0.1 },
+  { pow = 1, coeff = -0.32 },
+  { pow = 2, coeff = 0.4 },
+  { pow = 3, coeff = -0.25 },
+  { pow = 4, coeff = 0.084 },
+  { pow = 5, coeff = -0.016 },
+  { pow = 6, coeff = 0.0018 },
+  { pow = 7, coeff = -0.00011 }
+]
+
+["127I.SigmaPrimeDelta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.282
+terms = [
+  { pow = 0, coeff = -0.37 },
+  { pow = 1, coeff = 1.6 },
+  { pow = 2, coeff = -3.1 },
+  { pow = 3, coeff = 3.4 },
+  { pow = 4, coeff = -2.1 },
+  { pow = 5, coeff = 0.73 },
+  { pow = 6, coeff = -0.13 },
+  { pow = 7, coeff = 0.0086 }
+]
+
+["127I.SigmaPrimeDelta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.282
+terms = [
+  { pow = 0, coeff = -0.16 },
+  { pow = 1, coeff = 0.75 },
+  { pow = 2, coeff = -1.5 },
+  { pow = 3, coeff = 1.5 },
+  { pow = 4, coeff = -0.82 },
+  { pow = 5, coeff = 0.26 },
+  { pow = 6, coeff = -0.047 },
+  { pow = 7, coeff = 0.0043 },
+  { pow = 8, coeff = -0.00015 }
+]
+
+["127I.SigmaPrimeDelta.np"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.282
+terms = [
+  { pow = 0, coeff = -0.093 },
+  { pow = 1, coeff = 0.48 },
+  { pow = 2, coeff = -0.85 },
+  { pow = 3, coeff = 0.79 },
+  { pow = 4, coeff = -0.43 },
+  { pow = 5, coeff = 0.13 },
+  { pow = 6, coeff = -0.021 },
+  { pow = 7, coeff = 0.0017 }
+]
+
+["127I.SigmaPrimeDelta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.282
+terms = [
+  { pow = 0, coeff = -0.04 },
+  { pow = 1, coeff = 0.22 },
+  { pow = 2, coeff = -0.43 },
+  { pow = 3, coeff = 0.38 },
+  { pow = 4, coeff = -0.19 },
+  { pow = 5, coeff = 0.053 },
+  { pow = 6, coeff = -0.009 },
+  { pow = 7, coeff = 0.00088 }
+]
+
+["129Xe.Delta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.038 },
+  { pow = 1, coeff = -0.09 },
+  { pow = 2, coeff = 0.091 },
+  { pow = 3, coeff = -0.048 },
+  { pow = 4, coeff = 0.014 },
+  { pow = 5, coeff = -0.0021 },
+  { pow = 6, coeff = 0.00012 }
+]
+
+["129Xe.Delta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = -0.0041 },
+  { pow = 1, coeff = -0.012 },
+  { pow = 2, coeff = 0.012 },
+  { pow = 3, coeff = 0.00056 },
+  { pow = 4, coeff = -0.0032 },
+  { pow = 5, coeff = 0.00062 }
+]
+
+["129Xe.Delta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.00046 },
+  { pow = 1, coeff = 0.0038 },
+  { pow = 2, coeff = 0.0091 },
+  { pow = 3, coeff = 0.0054 },
+  { pow = 4, coeff = -0.00062 }
+]
+
+["129Xe.SigmaPrimeDelta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = -0.004 },
+  { pow = 1, coeff = 0.014 },
+  { pow = 2, coeff = -0.033 },
+  { pow = 3, coeff = 0.04 },
+  { pow = 4, coeff = -0.024 },
+  { pow = 5, coeff = 0.0076 },
+  { pow = 6, coeff = -0.0011 }
+]
+
+["129Xe.SigmaPrimeDelta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.00044 },
+  { pow = 1, coeff = 0.00083 },
+  { pow = 2, coeff = -0.001 },
+  { pow = 3, coeff = 0.0067 },
+  { pow = 4, coeff = -0.0009 },
+  { pow = 5, coeff = -0.0018 },
+  { pow = 6, coeff = 0.00037 }
+]
+
+["129Xe.SigmaPrimeDelta.np"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = -0.14 },
+  { pow = 1, coeff = 0.61 },
+  { pow = 2, coeff = -1.1 },
+  { pow = 3, coeff = 0.95 },
+  { pow = 4, coeff = -0.47 },
+  { pow = 5, coeff = 0.13 },
+  { pow = 6, coeff = -0.019 },
+  { pow = 7, coeff = 0.0011 }
+]
+
+["129Xe.SigmaPrimeDelta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.015 },
+  { pow = 1, coeff = 0.012 },
+  { pow = 2, coeff = -0.13 },
+  { pow = 3, coeff = 0.11 },
+  { pow = 4, coeff = 0.018 },
+  { pow = 5, coeff = -0.03 },
+  { pow = 6, coeff = 0.005 },
+  { pow = 7, coeff = 0.00051 },
+  { pow = 8, coeff = -0.00012 }
+]
+
+["131Xe.Delta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.022 },
+  { pow = 1, coeff = -0.054 },
+  { pow = 2, coeff = 0.053 },
+  { pow = 3, coeff = -0.026 },
+  { pow = 4, coeff = 0.0071 },
+  { pow = 5, coeff = -0.00098 }
+]
+
+["131Xe.Delta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.11 },
+  { pow = 1, coeff = -0.28 },
+  { pow = 2, coeff = 0.31 },
+  { pow = 3, coeff = -0.19 },
+  { pow = 4, coeff = 0.062 },
+  { pow = 5, coeff = -0.01 },
+  { pow = 6, coeff = 0.00073 }
+]
+
+["131Xe.Delta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.56 },
+  { pow = 1, coeff = -1.4 },
+  { pow = 2, coeff = 1.8 },
+  { pow = 3, coeff = -1.3 },
+  { pow = 4, coeff = 0.51 },
+  { pow = 5, coeff = -0.11 },
+  { pow = 6, coeff = 0.0097 },
+  { pow = 7, coeff = -0.00015 }
+]
+
+["131Xe.SigmaPrimeDelta.pp"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.0016 },
+  { pow = 1, coeff = -0.0081 },
+  { pow = 2, coeff = 0.0047 },
+  { pow = 3, coeff = 0.0049 },
+  { pow = 4, coeff = -0.0061 },
+  { pow = 5, coeff = 0.0023 },
+  { pow = 6, coeff = -0.00039 }
+]
+
+["131Xe.SigmaPrimeDelta.pn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.008 },
+  { pow = 1, coeff = -0.041 },
+  { pow = 2, coeff = 0.027 },
+  { pow = 3, coeff = 0.02 },
+  { pow = 4, coeff = -0.038 },
+  { pow = 5, coeff = 0.02 },
+  { pow = 6, coeff = -0.0042 },
+  { pow = 7, coeff = 0.00032 }
+]
+
+["131Xe.SigmaPrimeDelta.np"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.063 },
+  { pow = 1, coeff = -0.37 },
+  { pow = 2, coeff = 0.72 },
+  { pow = 3, coeff = -0.68 },
+  { pow = 4, coeff = 0.35 },
+  { pow = 5, coeff = -0.098 },
+  { pow = 6, coeff = 0.014 },
+  { pow = 7, coeff = -0.00077 }
+]
+
+["131Xe.SigmaPrimeDelta.nn"]
+doi = "10.1088/1475-7516/2013/02/004"
+parameterisation = "param_2y"
+b = 2.292
+terms = [
+  { pow = 0, coeff = 0.31 },
+  { pow = 1, coeff = -1.9 },
+  { pow = 2, coeff = 3.8 },
+  { pow = 3, coeff = -4.1 },
+  { pow = 4, coeff = 2.5 },
+  { pow = 5, coeff = -0.87 },
+  { pow = 6, coeff = 0.15 },
+  { pow = 7, coeff = -0.011 }
+]
+
+["19F.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 1.7622289047646993
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 4.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 4.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 5.6568542 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 1.2252593 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.2036611 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 0.8583583 },
+  { L = 0, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 0.3698483 },
+  { L = 0, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.0479437 },
+  { L = 0, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 0.3246722 },
+  { L = 1, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 0.4451426 },
+  { L = 1, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 1, coeff = -0.0119775 },
+  { L = 1, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 3, coeff = 0.0119775 },
+  { L = 1, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = -0.0542883 },
+  { L = 1, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 3, coeff = -0.1217257 },
+  { L = 1, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 5, coeff = 0.1217257 },
+  { L = 1, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 0.1228063 },
+  { L = 1, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = -0.4078034 },
+  { L = 1, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 1, coeff = -0.0127852 },
+  { L = 1, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 3, coeff = 0.0127852 },
+  { L = 1, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.0120967 },
+  { L = 1, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 3, coeff = 0.1054748 },
+  { L = 1, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 5, coeff = -0.1054748 },
+  { L = 1, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = -0.2411054 },
+]
+
+["28Si.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 1.8506093628508002
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 2.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 2.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 2.82843 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 0.70383 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.4757098 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 2.6691689 },
+]
+
+["29Si.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 1.859045587823281
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 4.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 4.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 5.65685 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 1.6791266 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.8589358 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 5.8344745 },
+  { L = 0, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 0.5065078 },
+  { L = 0, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.1242974 },
+  { L = 0, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 0.1833635 },
+  { L = 1, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 0.5720814 },
+  { L = 1, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 1, coeff = 0.0249074 },
+  { L = 1, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 3, coeff = -0.0249074 },
+  { L = 1, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = -0.0803281 },
+  { L = 1, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 3, coeff = 0.1966218 },
+  { L = 1, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 5, coeff = -0.1966218 },
+  { L = 1, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 0.1152554 },
+  { L = 1, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 0.5528034 },
+  { L = 1, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 1, coeff = 0.0142132 },
+  { L = 1, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 3, coeff = -0.0142132 },
+  { L = 1, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = -0.087539 },
+  { L = 1, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 3, coeff = 0.1856207 },
+  { L = 1, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 5, coeff = -0.1856207 },
+  { L = 1, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 0.1110496 },
+]
+
+["30Si.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 1.8672650037709926
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 3.4641 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 3.4641 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 4.89898 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 1.6386966 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 1.0012031 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 5.2361869 },
+  { L = 0, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 0.5920034 },
+  { L = 0, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.3893739 },
+  { L = 0, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 0.1567129 },
+]
+
+["127I.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.2819812609762127
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 22.9782505 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 22.9782505 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 32.4961536 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 22.9782505 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 32.4961536 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 39.7994974 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 22.9782505 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 32.4961536 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 39.7994974 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 45.9565011 },
+  { L = 0, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 12.2143316 },
+  { L = 0, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 17.2413539 },
+  { L = 0, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 27.6852741 },
+  { L = 0, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 23.7869625 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 51.3809303 },
+  { L = 0, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 9.3807897 },
+  { L = 0, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 6.5035815 },
+  { L = 0, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 9.2169838 },
+  { L = 0, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 7.3193388 },
+  { L = 0, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 13.3948955 },
+  { L = 0, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 5.6680417 },
+  { L = 1, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 0.0237469 },
+  { L = 1, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 1, coeff = -0.0894454 },
+  { L = 1, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 3, coeff = 0.0894454 },
+  { L = 1, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 0.1124782 },
+  { L = 1, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 3, coeff = 0.1683758 },
+  { L = 1, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 5, coeff = -0.1683758 },
+  { L = 1, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 2.203263 },
+  { L = 1, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = 0.1716681 },
+  { L = 1, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = -0.1716681 },
+  { L = 1, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 0.0601998 },
+  { L = 1, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.3344252 },
+  { L = 1, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = -0.0143481 },
+  { L = 1, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 1, coeff = 0.0540445 },
+  { L = 1, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 3, coeff = -0.0540445 },
+  { L = 1, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = -0.0679603 },
+  { L = 1, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 3, coeff = -0.1017357 },
+  { L = 1, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 5, coeff = 0.1017357 },
+  { L = 1, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = -1.3312444 },
+  { L = 1, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = -0.103725 },
+  { L = 1, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = 0.103725 },
+  { L = 1, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = -0.036369 },
+  { L = 1, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.202065 },
+  { L = 2, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 1, coeff = -0.0367672 },
+  { L = 2, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 1, coeff = 0.0331361 },
+  { L = 2, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 3, coeff = 0.0367672 },
+  { L = 2, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 0.0016208 },
+  { L = 2, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 3, coeff = 0.3246385 },
+  { L = 2, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 3, coeff = 0.0094186 },
+  { L = 2, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 5, coeff = 0.0331361 },
+  { L = 2, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 5, coeff = -0.3246385 },
+  { L = 2, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 0.4757186 },
+  { L = 2, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = 0.0257897 },
+  { L = 2, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 7, coeff = 0.0094186 },
+  { L = 2, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = -0.0257897 },
+  { L = 2, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 0.0655241 },
+  { L = 2, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.0840819 },
+  { L = 2, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 1, coeff = 0.0222154 },
+  { L = 2, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 1, coeff = -0.0200214 },
+  { L = 2, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 3, coeff = -0.0222154 },
+  { L = 2, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = -0.0009804 },
+  { L = 2, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 3, coeff = -0.1961524 },
+  { L = 2, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 3, coeff = -0.0056909 },
+  { L = 2, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 5, coeff = -0.0200214 },
+  { L = 2, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 5, coeff = 0.1961524 },
+  { L = 2, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = -0.2874359 },
+  { L = 2, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = -0.0155826 },
+  { L = 2, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 7, coeff = -0.0056909 },
+  { L = 2, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = 0.0155826 },
+  { L = 2, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = -0.0395901 },
+  { L = 2, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.0508037 },
+  { L = 3, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 1, coeff = -0.0619387 },
+  { L = 3, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 1, coeff = -0.0134526 },
+  { L = 3, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = -0.1709088 },
+  { L = 3, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 3, coeff = 0.0448811 },
+  { L = 3, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 3, coeff = 0.0183765 },
+  { L = 3, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 5, coeff = -0.0619387 },
+  { L = 3, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 5, coeff = -0.0448811 },
+  { L = 3, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 2.5543096 },
+  { L = 3, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = -0.1067677 },
+  { L = 3, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 7, coeff = 0.0134526 },
+  { L = 3, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 7, coeff = 0.0183765 },
+  { L = 3, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = 0.1067677 },
+  { L = 3, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = -0.0290251 },
+  { L = 3, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.1036858 },
+  { L = 3, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 1, coeff = 0.0374245 },
+  { L = 3, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 1, coeff = 0.0081283 },
+  { L = 3, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 0.103266 },
+  { L = 3, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 3, coeff = -0.0271179 },
+  { L = 3, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 3, coeff = -0.0111034 },
+  { L = 3, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 5, coeff = 0.0374245 },
+  { L = 3, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 5, coeff = 0.0271179 },
+  { L = 3, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = -1.5433611 },
+  { L = 3, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = 0.0645109 },
+  { L = 3, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 7, coeff = -0.0081283 },
+  { L = 3, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 7, coeff = -0.0111034 },
+  { L = 3, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = -0.0645109 },
+  { L = 3, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 0.0175367 },
+  { L = 3, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.0626488 },
+  { L = 4, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 1, coeff = 0.138549 },
+  { L = 4, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 3, coeff = -0.4515199 },
+  { L = 4, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 3, coeff = -0.0719338 },
+  { L = 4, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 5, coeff = 0.4515199 },
+  { L = 4, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 0.4072144 },
+  { L = 4, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = 0.2055684 },
+  { L = 4, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 7, coeff = -0.138549 },
+  { L = 4, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 7, coeff = -0.0719338 },
+  { L = 4, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = -0.2055684 },
+  { L = 4, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = -0.0768913 },
+  { L = 4, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = -0.7408876 },
+  { L = 4, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 1, coeff = -0.0837138 },
+  { L = 4, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 3, coeff = 0.2728165 },
+  { L = 4, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 3, coeff = 0.0434637 },
+  { L = 4, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 5, coeff = -0.2728165 },
+  { L = 4, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = -0.2460467 },
+  { L = 4, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = -0.1242081 },
+  { L = 4, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 7, coeff = 0.0837138 },
+  { L = 4, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 7, coeff = 0.0434637 },
+  { L = 4, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = 0.1242081 },
+  { L = 4, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 0.046461 },
+  { L = 4, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = -0.4476574 },
+  { L = 5, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 3, coeff = -0.015747 },
+  { L = 5, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 2.1534283 },
+  { L = 5, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = -0.0039983 },
+  { L = 5, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 7, coeff = -0.015747 },
+  { L = 5, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = 0.0039983 },
+  { L = 5, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = -0.0466446 },
+  { L = 5, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.1435908 },
+  { L = 5, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 3, coeff = 0.0095146 },
+  { L = 5, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = -1.3011404 },
+  { L = 5, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = 0.0024158 },
+  { L = 5, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 7, coeff = 0.0095146 },
+  { L = 5, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = -0.0024158 },
+  { L = 5, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 0.0281839 },
+  { L = 5, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.0867601 },
+]
+
+["70Ge.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.0950940312343764
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 5.291502 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 5.291502 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 7.483314 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 5.291502 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 7.483314 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 9.165151 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 2.5701432 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 4.4035658 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 4.5331907 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 10.583 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 0.8274453 },
+  { L = 0, tau = 1, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 0.3360468 },
+  { L = 0, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 0.9629148 },
+  { L = 0, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 1.4160823 },
+  { L = 0, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 0.5058569 },
+]
+
+["72Ge.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.103422988659618
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 6.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 6.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 8.485281 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 6.0 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 8.485281 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 10.3923 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 3.5592558 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 7.232727 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 5.420978 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 12.0 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 0.3664625 },
+  { L = 0, tau = 1, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 1.4485508 },
+  { L = 0, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 0.6166944 },
+  { L = 0, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 2.968755 },
+  { L = 0, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 0.1259596 },
+]
+
+["73Ge.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.1075192079385663
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 20.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 20.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 28.28427 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 20.0 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 28.28427 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 34.64101 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 12.417387 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 21.5749149 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 19.4369812 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 40.0 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 3.7456708 },
+  { L = 0, tau = 1, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 4.1355395 },
+  { L = 0, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 3.5267536 },
+  { L = 0, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 8.6396446 },
+  { L = 0, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 2.0663068 },
+  { L = 1, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 0.0224806 },
+  { L = 1, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 1, coeff = 0.0169551 },
+  { L = 1, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 3, coeff = -0.0169551 },
+  { L = 1, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 0.1571694 },
+  { L = 1, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 3, coeff = 0.0053792 },
+  { L = 1, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 5, coeff = -0.0053792 },
+  { L = 1, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 0.1165488 },
+  { L = 1, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 2.1414728 },
+  { L = 1, tau = 1, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = -0.0163453 },
+  { L = 1, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 1, coeff = -0.0088582 },
+  { L = 1, tau = 1, Np = 3, jp2 = 1, N = 3, j2 = 3, coeff = 0.0088582 },
+  { L = 1, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = -0.0709766 },
+  { L = 1, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 3, coeff = -0.0109537 },
+  { L = 1, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 5, coeff = 0.0109537 },
+  { L = 1, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = -0.0443756 },
+  { L = 1, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.3447058 },
+  { L = 2, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 1, coeff = 0.9937153 },
+  { L = 2, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 1, coeff = 0.4791123 },
+  { L = 2, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 3, coeff = -0.9937153 },
+  { L = 2, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 0.791295 },
+  { L = 2, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 3, coeff = -0.3084388 },
+  { L = 2, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 5, coeff = 0.4791123 },
+  { L = 2, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 5, coeff = 0.3084388 },
+  { L = 2, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 0.950252 },
+  { L = 2, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.7906727 },
+  { L = 2, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 1, coeff = -0.5251137 },
+  { L = 2, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 1, coeff = -0.1589314 },
+  { L = 2, tau = 1, Np = 3, jp2 = 1, N = 3, j2 = 3, coeff = 0.5251137 },
+  { L = 2, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = -0.4086682 },
+  { L = 2, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 3, coeff = 0.1220642 },
+  { L = 2, tau = 1, Np = 3, jp2 = 1, N = 3, j2 = 5, coeff = -0.1589314 },
+  { L = 2, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 5, coeff = -0.1220642 },
+  { L = 2, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = -0.4476262 },
+  { L = 2, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.1154441 },
+  { L = 3, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 1, coeff = 0.0106724 },
+  { L = 3, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = -0.0092243 },
+  { L = 3, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 3, coeff = -0.0063204 },
+  { L = 3, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 5, coeff = 0.0106724 },
+  { L = 3, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 5, coeff = 0.0063204 },
+  { L = 3, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 0.0843433 },
+  { L = 3, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.8186721 },
+  { L = 3, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 1, coeff = -0.0093953 },
+  { L = 3, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 0.0144374 },
+  { L = 3, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 3, coeff = 0.0036504 },
+  { L = 3, tau = 1, Np = 3, jp2 = 1, N = 3, j2 = 5, coeff = -0.0093953 },
+  { L = 3, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 5, coeff = -0.0036504 },
+  { L = 3, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = -0.0575719 },
+  { L = 3, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.1527181 },
+  { L = 4, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 3, coeff = -0.3054407 },
+  { L = 4, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 5, coeff = 0.3054407 },
+  { L = 4, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 0.1956187 },
+  { L = 4, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.4346717 },
+  { L = 4, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 3, coeff = 0.1603219 },
+  { L = 4, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 5, coeff = -0.1603219 },
+  { L = 4, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = -0.1069728 },
+  { L = 4, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 0.9149673 },
+  { L = 5, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 0.0239712 },
+  { L = 5, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.5819857 },
+  { L = 5, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = -0.0229403 },
+  { L = 5, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.0073045 },
+  { L = 6, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.363059 },
+  { L = 6, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 0.8746149 },
+  { L = 7, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.5237149 },
+  { L = 7, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 0.971661 },
+  { L = 8, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.3834725 },
+  { L = 8, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 0.8862418 },
+  { L = 9, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.9384257 },
+  { L = 9, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.2358058 },
+]
+
+["74Ge.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.1115713756495627
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 6.633249 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 6.633249 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 9.380831 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 6.633249 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 9.380831 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 11.48912 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 4.1213665 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 6.2867717 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 6.9126963 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 13.26649 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 2.1649847 },
+  { L = 0, tau = 1, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 1.1887984 },
+  { L = 0, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 1.6090327 },
+  { L = 0, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 2.3665826 },
+  { L = 0, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 1.3026152 },
+]
+
+["76Ge.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.1195476824775157
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 7.211102 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 7.211102 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 10.19803 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 7.211102 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 10.19803 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 12.48999 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 4.412106 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 6.4540329 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 7.8256316 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 14.4222 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 3.9898245 },
+  { L = 0, tau = 1, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 1.210398 },
+  { L = 0, tau = 1, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 1.85887 },
+  { L = 0, tau = 1, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 2.4187805 },
+  { L = 0, tau = 1, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 2.4333946 },
+]
+
+["23Na.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 1.8046657069316638
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 5.6568542 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 5.6568542 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 8.0 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 1.2899591 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.7714725 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 4.3408126 },
+  { L = 0, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = -0.0364236 },
+  { L = 0, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.2040327 },
+  { L = 0, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 0.6709343 },
+  { L = 1, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = -0.1075534 },
+  { L = 1, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 1, coeff = -0.0171936 },
+  { L = 1, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 3, coeff = 0.0171936 },
+  { L = 1, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.1014424 },
+  { L = 1, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 3, coeff = -0.0577659 },
+  { L = 1, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 5, coeff = 0.0577659 },
+  { L = 1, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 0.4984805 },
+  { L = 1, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 0.0969449 },
+  { L = 1, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 1, coeff = 0.0724723 },
+  { L = 1, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 3, coeff = -0.0724723 },
+  { L = 1, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = -0.0308415 },
+  { L = 1, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 3, coeff = 0.099421 },
+  { L = 1, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 5, coeff = -0.099421 },
+  { L = 1, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = -0.2917088 },
+  { L = 2, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 1, coeff = 0.1636153 },
+  { L = 2, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 1, coeff = -0.5865685 },
+  { L = 2, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 3, coeff = -0.1636153 },
+  { L = 2, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = -0.0314851 },
+  { L = 2, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 3, coeff = -0.2891304 },
+  { L = 2, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 5, coeff = -0.5865685 },
+  { L = 2, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 5, coeff = 0.2891304 },
+  { L = 2, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = -0.5494576 },
+  { L = 2, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 1, coeff = 0.0462096 },
+  { L = 2, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 1, coeff = 0.0988956 },
+  { L = 2, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 3, coeff = -0.0462096 },
+  { L = 2, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.014952 },
+  { L = 2, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 3, coeff = -0.0731602 },
+  { L = 2, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 5, coeff = 0.0988956 },
+  { L = 2, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 5, coeff = 0.0731602 },
+  { L = 2, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = -0.1166088 },
+  { L = 3, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 1, coeff = 0.0429231 },
+  { L = 3, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 0.0594685 },
+  { L = 3, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 3, coeff = 0.055861 },
+  { L = 3, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 5, coeff = 0.0429231 },
+  { L = 3, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 5, coeff = -0.055861 },
+  { L = 3, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = -0.5268011 },
+  { L = 3, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 1, coeff = -0.0570678 },
+  { L = 3, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = -0.0853394 },
+  { L = 3, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 3, coeff = -0.0815626 },
+  { L = 3, tau = 1, Np = 2, jp2 = 1, N = 2, j2 = 5, coeff = -0.0570678 },
+  { L = 3, tau = 1, Np = 2, jp2 = 3, N = 2, j2 = 5, coeff = 0.0815626 },
+  { L = 3, tau = 1, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 0.5382747 },
+]
+
+["128Xe.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.2845956364531257
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 9.1651 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 9.1651 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 12.961 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 9.1651 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 12.961 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 15.874 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 9.1651 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 12.961 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 15.874 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 18.33 },
+  { L = 0, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 5.0163569 },
+  { L = 0, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 7.1678524 },
+  { L = 0, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 11.5199689 },
+  { L = 0, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 9.9389543 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 20.493 },
+  { L = 0, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 3.7415199 },
+  { L = 0, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 2.5114359 },
+  { L = 0, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 3.5071084 },
+  { L = 0, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 2.635447 },
+  { L = 0, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 5.079647 },
+  { L = 0, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 2.2656025 },
+]
+
+["129Xe.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.2871937024334894
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 13.26649 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 13.26649 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 18.76166 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 13.26649 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 18.76166 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 22.97825 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 13.26649 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 18.76166 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 22.97825 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 26.53299 },
+  { L = 0, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 5.7196121 },
+  { L = 0, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 7.6784286 },
+  { L = 0, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 15.2459268 },
+  { L = 0, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 16.6382923 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 29.66479 },
+  { L = 0, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 8.1228113 },
+  { L = 0, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 3.4558932 },
+  { L = 0, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 4.6394448 },
+  { L = 0, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 4.6675825 },
+  { L = 0, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 5.9734473 },
+  { L = 0, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 4.9079494 },
+  { L = 1, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 0.9042038 },
+  { L = 1, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 1, coeff = -0.0024811 },
+  { L = 1, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 3, coeff = 0.0024811 },
+  { L = 1, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = -0.7546895 },
+  { L = 1, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 0.1387504 },
+  { L = 1, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = -0.0121087 },
+  { L = 1, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = 0.0121087 },
+  { L = 1, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 0.1139526 },
+  { L = 1, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.1732518 },
+  { L = 1, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 0.5463362 },
+  { L = 1, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 1, coeff = -0.0014991 },
+  { L = 1, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 3, coeff = 0.0014991 },
+  { L = 1, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = -0.4559973 },
+  { L = 1, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = -0.0838353 },
+  { L = 1, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = 0.0073162 },
+  { L = 1, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = -0.0073162 },
+  { L = 1, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = -0.0688515 },
+  { L = 1, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.1046819 },
+]
+
+["130Xe.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.2897756832598466
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 9.5916 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 9.5916 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 13.564 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 9.5916 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 13.564 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 16.613 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 9.5916 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 13.564 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 16.613 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 19.183 },
+  { L = 0, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 5.244266 },
+  { L = 0, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 7.4567446 },
+  { L = 0, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 11.3239822 },
+  { L = 0, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 11.0671272 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 21.447 },
+  { L = 0, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 5.8730974 },
+  { L = 0, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 2.6201291 },
+  { L = 0, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 3.6811604 },
+  { L = 0, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 3.1870365 },
+  { L = 0, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 4.8913521 },
+  { L = 0, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 3.5416116 },
+]
+
+["131Xe.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.2923417985218975
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 19.59591 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 19.59591 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 27.71281 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 19.59591 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 27.71281 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 33.94112 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 19.59591 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 27.71281 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 33.94112 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 39.19183 },
+  { L = 0, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 9.0950002 },
+  { L = 0, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 10.8862533 },
+  { L = 0, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 21.2939682 },
+  { L = 0, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 25.6417293 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 43.8178 },
+  { L = 0, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 15.9975309 },
+  { L = 0, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 5.4745469 },
+  { L = 0, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 6.5527534 },
+  { L = 0, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 7.608242 },
+  { L = 0, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 8.1510658 },
+  { L = 0, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 9.6293792 },
+  { L = 1, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = -0.3117988 },
+  { L = 1, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 1, coeff = 0.6189256 },
+  { L = 1, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 3, coeff = -0.6189256 },
+  { L = 1, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 2.1510624 },
+  { L = 1, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 0.1025763 },
+  { L = 1, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = -0.0276369 },
+  { L = 1, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = 0.0276369 },
+  { L = 1, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 0.1557883 },
+  { L = 1, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.1432732 },
+  { L = 1, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = -0.1876811 },
+  { L = 1, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 1, coeff = 0.3725494 },
+  { L = 1, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 3, coeff = -0.3725494 },
+  { L = 1, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 1.2947871 },
+  { L = 1, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = -0.0617405 },
+  { L = 1, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = 0.0166354 },
+  { L = 1, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = -0.0166354 },
+  { L = 1, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = -0.0937705 },
+  { L = 1, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.08624 },
+  { L = 2, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 1, coeff = 0.2741695 },
+  { L = 2, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 3, coeff = -0.2741695 },
+  { L = 2, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = -1.3365351 },
+  { L = 2, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = -1.111533 },
+  { L = 2, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = 0.2959931 },
+  { L = 2, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = -0.2959931 },
+  { L = 2, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = -1.4990736 },
+  { L = 2, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = -1.7205836 },
+  { L = 2, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 1, coeff = 0.1650306 },
+  { L = 2, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 3, coeff = -0.1650306 },
+  { L = 2, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = -0.8044994 },
+  { L = 2, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 0.6690664 },
+  { L = 2, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = -0.1781669 },
+  { L = 2, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = 0.1781669 },
+  { L = 2, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 0.9023374 },
+  { L = 2, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = -1.0356696 },
+  { L = 3, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 2.1419019 },
+  { L = 3, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 0.0558688 },
+  { L = 3, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = -0.0105682 },
+  { L = 3, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = 0.0105682 },
+  { L = 3, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 0.047456 },
+  { L = 3, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.0672938 },
+  { L = 3, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 1.2892731 },
+  { L = 3, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = -0.0336297 },
+  { L = 3, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 5, coeff = 0.0063613 },
+  { L = 3, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 7, coeff = -0.0063613 },
+  { L = 3, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = -0.0285656 },
+  { L = 3, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 0.040506 },
+]
+
+["132Xe.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.2948922631920268
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 10.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 10.0 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 14.14213 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 10.0 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 14.14213 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 17.3205 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 10.0 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 14.14213 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 17.3205 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 20.0 },
+  { L = 0, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 5.4107909 },
+  { L = 0, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 7.6701021 },
+  { L = 0, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 11.3384866 },
+  { L = 0, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 12.0487699 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 22.36068 },
+  { L = 0, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 8.1643047 },
+  { L = 0, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 2.7571082 },
+  { L = 0, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 3.8882699 },
+  { L = 0, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 3.5936 },
+  { L = 0, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 4.7767691 },
+  { L = 0, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 4.9061365 },
+]
+
+["134Xe.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.2999470783389384
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 10.3923 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 10.3923 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 14.69693 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 10.3923 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 14.69693 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 18.0 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 10.3923 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 14.69693 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 18.0 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 20.78461 },
+  { L = 0, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 4.4653115 },
+  { L = 0, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 6.2070241 },
+  { L = 0, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 9.8459224 },
+  { L = 0, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 14.1426544 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 23.2379 },
+  { L = 0, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 12.1316423 },
+  { L = 0, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 2.5399527 },
+  { L = 0, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 3.4498467 },
+  { L = 0, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 4.6284947 },
+  { L = 0, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 3.8375825 },
+  { L = 0, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 7.0794744 },
+]
+
+["136Xe.Anand.OBDM"]
+doi = "10.1103/PhysRevC.89.065501"
+parameterisation = "anand_obdm"
+b = 2.304941760984924
+terms = [
+  { L = 0, tau = 0, Np = 0, jp2 = 1, N = 0, j2 = 1, coeff = 10.77033 },
+  { L = 0, tau = 0, Np = 1, jp2 = 1, N = 1, j2 = 1, coeff = 10.77033 },
+  { L = 0, tau = 0, Np = 1, jp2 = 3, N = 1, j2 = 3, coeff = 15.23154 },
+  { L = 0, tau = 0, Np = 2, jp2 = 1, N = 2, j2 = 1, coeff = 10.77033 },
+  { L = 0, tau = 0, Np = 2, jp2 = 3, N = 2, j2 = 3, coeff = 15.23154 },
+  { L = 0, tau = 0, Np = 2, jp2 = 5, N = 2, j2 = 5, coeff = 18.65475 },
+  { L = 0, tau = 0, Np = 3, jp2 = 1, N = 3, j2 = 1, coeff = 10.77033 },
+  { L = 0, tau = 0, Np = 3, jp2 = 3, N = 3, j2 = 3, coeff = 15.23154 },
+  { L = 0, tau = 0, Np = 3, jp2 = 5, N = 3, j2 = 5, coeff = 18.65475 },
+  { L = 0, tau = 0, Np = 3, jp2 = 7, N = 3, j2 = 7, coeff = 21.54065 },
+  { L = 0, tau = 0, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 5.4804468 },
+  { L = 0, tau = 0, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 7.8045373 },
+  { L = 0, tau = 0, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 10.4772539 },
+  { L = 0, tau = 0, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 14.7770242 },
+  { L = 0, tau = 0, Np = 4, jp2 = 9, N = 4, j2 = 9, coeff = 24.08318 },
+  { L = 0, tau = 0, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 13.355381 },
+  { L = 0, tau = 1, Np = 4, jp2 = 1, N = 4, j2 = 1, coeff = 3.1612961 },
+  { L = 0, tau = 1, Np = 4, jp2 = 3, N = 4, j2 = 3, coeff = 4.4384675 },
+  { L = 0, tau = 1, Np = 4, jp2 = 5, N = 4, j2 = 5, coeff = 4.886971 },
+  { L = 0, tau = 1, Np = 4, jp2 = 7, N = 4, j2 = 7, coeff = 4.0420193 },
+  { L = 0, tau = 1, Np = 5, jp2 = 11, N = 5, j2 = 11, coeff = 7.784748 },
 ]

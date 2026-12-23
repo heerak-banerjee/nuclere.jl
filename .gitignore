@@ -3,4 +3,5 @@
 .extra/
 .venv/
 docs/build/
+docs/Manifest.toml
 docs/src/generated/

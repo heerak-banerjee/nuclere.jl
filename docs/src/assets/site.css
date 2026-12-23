@@ -1,0 +1,10 @@
+#documenter .docs-menu :is(a, label), #documenter .content h1 code { overflow-wrap: anywhere; }
+#documenter .content table { font-size: .92em; }
+#documenter .content td { overflow-wrap: anywhere; }
+#documenter .content img { display: block; margin: 1.3rem auto; }
+.nu-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem,1fr)); gap: .7rem; margin: 1.4rem 0; }
+.nu-flow > div { border-top: .25rem solid #138880; background: rgba(20,150,140,.09); padding: .9rem; border-radius: .2rem; }
+.nu-flow > div:nth-child(even) { border-color: #5486ca; background: rgba(75,125,192,.09); }
+.nu-flow b { display: block; margin-bottom: .4rem; }
+.nu-sources label { display: grid; grid-template-columns: minmax(0, 14rem) minmax(4rem, 1fr) 2rem; gap: .6rem; align-items: center; font-size: .9rem; overflow-wrap: anywhere; }
+.nu-sources progress { width: 100%; height: .7rem; accent-color: #138880; }

@@ -1,88 +1,36 @@
-using Statistics
 using LinearAlgebra
 
-@testset "WIMP bilinear construction and 1203 overlap" begin
-    GEV2_TO_FM2_INV = 5.067730716156395^2
-    Nuclere.load(Nuclere.NuclearData(), joinpath(@__DIR__, "../src/data/nuclear_data.toml"))
-
-    eval_response(isotope, response, q2_fm2; source=nothing) = begin
-        model = isnothing(source) ?
-            Nuclere.configure(Nuclere.NuclearResponseLayer(); isotope=isotope, response=response) :
-            Nuclere.configure(Nuclere.NuclearResponseLayer(); isotope=isotope, response=response, source=source)
-        return model.response(q2_fm2)(model.params)
-    end
-
-    eval_1203_poly(coeffs, y) = exp(-2y) * sum(coeffs[i] * y^(i - 1) for i in eachindex(coeffs))
-
-    @testset "single-nucleon to bilinear construction identities" begin
-        q_grid_gev = collect(range(0.01, 0.3; length=64))
-        q2_grid_fm2 = (q_grid_gev .^ 2) .* GEV2_TO_FM2_INV
-
-        multipoles = Dict("129Xe" => (1,), "131Xe" => (1, 3))
-        for isotope in ("129Xe", "131Xe"), L in multipoles[isotope]
-            p = [eval_response(isotope, Symbol("SigmaPrime.p.L$L"), q2; source="PhysRevD.102.074018") for q2 in q2_grid_fm2]
-            n = [eval_response(isotope, Symbol("SigmaPrime.n.L$L"), q2; source="PhysRevD.102.074018") for q2 in q2_grid_fm2]
-
-            Wpp = p .^ 2
-            Wpn = p .* n
-            Wnp = n .* p
-            Wnn = n .^ 2
-
-            @test Wpn ≈ Wnp
-            @test all(Wpp .>= 0)
-            @test all(Wnn .>= 0)
-        end
-    end
-
-    @testset "Xe M/Phi bilinears overlap with 1203 direct entries" begin
-        reference_1203 = Dict(
-            "129Xe" => (
-                Mpp = [2900.0, -11000.0, 15000.0, -10000.0, 3900.0, -840.0, 98.0, -5.6, 0.12],
-                Mnn = [5600.0, -24000.0, 39000.0, -34000.0, 17000.0, -4900.0, 850.0, -82.0, 3.9, -0.065, 0.00034],
-                Phipp = [130.0, -300.0, 280.0, -130.0, 30.0, -3.5, 0.16],
-                Phinn = [120.0, -360.0, 440.0, -270.0, 93.0, -18.0, 1.9, -0.10, 0.0021],
-            ),
-            "131Xe" => (
-                Mpp = [2900.0, -11000.0, 15000.0, -10000.0, 3800.0, -810.0, 92.0, -5.1, 0.11],
-                Mnn = [5900.0, -25000.0, 43000.0, -37000.0, 19000.0, -5500.0, 980.0, -97.0, 4.9, -0.096, 0.00061],
-                Phipp = [100.0, -250.0, 230.0, -100.0, 24.0, -2.7, 0.12],
-                Phinn = [200.0, -640.0, 780.0, -480.0, 160.0, -31.0, 3.3, -0.18, 0.0038],
-            ),
-        )
-
-        q_grid_gev = collect(range(0.01, 0.3; length=120))
-        q2_grid_fm2 = (q_grid_gev .^ 2) .* GEV2_TO_FM2_INV
-
-        for isotope in ("129Xe", "131Xe")
-            b = Nuclere.DataRegistryStore.get_isotope_raw(isotope).b
-            y_grid = q2_grid_fm2 .* b^2 ./ 4
-
-            M_plus = [eval_response(isotope, Symbol("M.plus"), q2; source="PhysRevD.94.063505") for q2 in q2_grid_fm2]
-            M_minus = [eval_response(isotope, Symbol("M.minus"), q2; source="PhysRevD.94.063505") for q2 in q2_grid_fm2]
-            Phi_plus = [eval_response(isotope, Symbol("PhiPrimePrime.plus"), q2; source="PhysRevD.94.063505") for q2 in q2_grid_fm2]
-            Phi_minus = [eval_response(isotope, Symbol("PhiPrimePrime.minus"), q2; source="PhysRevD.94.063505") for q2 in q2_grid_fm2]
-
-            reconstructed = Dict(
-                :Mpp => M_plus .- M_minus,
-                :Mnn => M_plus .+ M_minus,
-                :Phipp => Phi_plus .- Phi_minus,
-                :Phinn => Phi_plus .+ Phi_minus,
-            )
-
-            for (key, expected_sign) in ((:Mpp, 1.0), (:Mnn, 1.0), (:Phipp, -1.0), (:Phinn, -1.0))
-                reference = [eval_1203_poly(getfield(reference_1203[isotope], key), y) for y in y_grid]
-                built = reconstructed[key]
-
-                corr = cor(built, reference)
-                α = dot(built, reference) / dot(built, built)
-                rel_rms = norm(α .* built .- reference) / norm(reference)
-
-                @test isfinite(corr)
-                @test isfinite(α)
-                @test abs(corr) > 0.93
-                @test rel_rms < 0.35
-                @test sign(α) == expected_sign
-            end
-        end
-    end
+@testset "Nuclear W and normalized bilinears" begin
+    w = WIMPNuclearTensors.configure("129Xe")
+    @test w isa FormFactor
+    @test !any(k -> k in keys(w.params), (:v_rel, :m_chi, :c1_p))
+    W = w.method(0.0)((;))
+    norm_factor = 2π
+    @test norm_factor * W.M ≈ [54^2 54*75; 54*75 75^2] rtol=2e-4
+    @test only(w.data).tag == "129Xe.Anand.OBDM"
+    @test sum(W.M)/4 ≈ 662.0513124596586
+    @test sum(W.PhiPrimePrimeM)/4 ≈ -112.79562567981989
+    @test sum(W.SigmaPrime)/4 ≈ 0.020808872289191243
+    @test sum(W.Delta)/4 ≈ 0.0011820311074370736
+    @test sum(W.DeltaSigmaPrime)/4 ≈ -0.004959509487490609
+    @test W.DeltaSigmaPrime[1,2] ≈ -0.0216622 rtol=1e-5
+    @test W.SigmaPrime ≈ 2 * W.SigmaPrimePrime rtol=2e-5
+    @test_logs (:warn, r"Rejected WIMP sample") @test ismissing(w.method(-0.01)((;)))
+    @test_logs (:warn, r"Rejected WIMP sample") @test ismissing(w.method(NaN)((;)))
+    @test haskey(WIMPNuclearTensors.w_tensors_at_q2("29Si",0.0),:Delta)
+    q2 = 0.1
+    xe = NuclearResponse.get_nuclear_response("131Xe","Anand.OBDM")
+    y = q2 * xe.params.Anand_OBDM_131Xe_b^2 / 4
+    fit = evalpoly(y, (0.047689697659013076,-0.1474884515100577,0.17477880693068024,
+        -0.10279016453142593,0.03326116166119734,-0.005982810234444755,
+        0.0005520304993181702,-0.000020526606880820276,2.561332445831225e-7))
+    @test sum(xe.method(q2).PhiTildePrime)/4 ≈ exp(-2y) * fit
+    ho = WIMPNuclearTensors.configure("129Xe"; prescription=:hoferichter)
+    @test all(d -> occursin("PhysRevD",d.bib),ho.data)
+    @test !haskey(ho.method(q2)((;)),:Delta)
+    @test norm_factor * ho.method(0.0)((;)).PhiPrimePrimeM ≈ [-10.32809, -15.79831] * [54 75]
+    cs = @test_logs (:warn, r"133Cs.*hoferichter") WIMPNuclearTensors.configure("133Cs").method(q2)((;))
+    response(n, L) = NuclearResponse.get_nuclear_response("133Cs", "SigmaPrime.$n.L$L").method(q2)
+    @test cs.SigmaPrime[1,2] ≈ 4sum(response("p", L)*response("n", L) for L in 1:2:7)
+    @test !haskey(cs, :Delta)
 end

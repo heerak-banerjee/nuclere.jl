@@ -1,22 +1,20 @@
 [meta]
-schema = "nuclere-data-versions-catalog-v1"
-generated_from_repo_scan = true
-notes = "Catalog of data variants and source metadata available in this repository."
-external_scan_date = "2026-11-23"
+schema = "nuclere-data-versions-catalog-v2"
+notes = "Counts use the primary DOI of each numerical leaf. Supporting references and derived quantities do not count as additional measurements."
 
 [nuclear]
 data_file = "src/data/nuclear_data.toml"
 isotope_count = 20
-response_entry_count = 181
+response_entry_count = 241
 
 [[nuclear.versions]]
 id = "nuclear_prd102_074018_2020"
-authors = ["P. Klos", "J. Menendez", "D. Gazit", "A. Schwenk", "N. Barnea"]
+authors = ["M. Hoferichter", "J. Menéndez", "A. Schwenk"]
 source = "PhysRevD.102.074018"
 doi = "10.1103/PhysRevD.102.074018"
 year = 2020
 parameterisation = "param0"
-entry_count = 125
+entry_count = 112
 response_families = ["M", "PhiPrimePrime", "SigmaPrime", "SigmaPrimePrime"]
 model = "shell_model"
 method = "tabulated_polynomial_coefficients"
@@ -30,11 +28,11 @@ doi = "10.1103/PhysRevD.99.055031"
 year = 2019
 parameterisation = "param0"
 entry_count = 28
-response_families = ["M", "PhiPrimePrime", "FEb", "FPi", "FPiTheta"]
+response_families = ["FEb", "FPi"]
 model = "effective_response_parameterisation"
 method = "tabulated_polynomial_coefficients"
 assumptions = ["isotope-specific tabulations", "fixed source-specific coefficients"]
-data_location = "publication tables mirrored in src/data/nuclear_data.toml"
+data_location = "Auxiliary fit tables, including 132Xe.FPi (powers 1-5 differ from the 2016 Table VII)."
 auxiliary_material = "ChiralEFT4DM/ChiralEFT4DM_v1_0.ipynb"
 auxiliary_material_role = "helper_notebook_only_not_a_distinct_data_source"
 
@@ -45,12 +43,12 @@ source = "PhysRevD.94.063505"
 doi = "10.1103/PhysRevD.94.063505"
 year = 2016
 parameterisation = "param0"
-entry_count = 28
-response_families = ["M", "PhiPrimePrime"]
+entry_count = 41
+response_families = ["M", "PhiPrimePrime", "FPi", "FPiTheta"]
 model = "shell_model"
 method = "tabulated_polynomial_coefficients"
 assumptions = ["dimensionless u=q^2*b^2/2 fit basis", "fixed c0=A for M.plus and c0=Z-N for M.minus", "m=5 for M and m=4 for PhiPrimePrime"]
-data_location = "Table IV mirrored in src/data/nuclear_data.toml"
+data_location = "Xenon: Table IV (M and PhiPrimePrime), Table VII (FPi except 132Xe, and all FPiTheta)."
 
 [[nuclear.versions]]
 id = "nuclear_prd88_083516_2013"
@@ -69,7 +67,7 @@ ingestion = "metadata_only"
 
 [[nuclear.versions]]
 id = "nuclear_prl128_072502_2022"
-authors = ["P. Klos", "A. Lovato", "J. Menendez", "et al."]
+authors = ["B. S. Hu", "J. Padua-Argüelles", "S. Leutheusser", "T. Miyagi", "S. R. Stroberg", "J. D. Holt"]
 source = "PhysRevLett.128.072502"
 doi = "10.1103/PhysRevLett.128.072502"
 year = 2022
@@ -88,14 +86,13 @@ authors = ["N. Anand", "A. L. Fitzpatrick", "W. C. Haxton"]
 source = "PhysRevC.89.065501"
 doi = "10.1103/PhysRevC.89.065501"
 year = 2014
-parameterisation = "literature_metadata_only"
-entry_count = 0
-response_families = ["nreft_response_basis"]
-model = "nreft_response_operator_basis"
-method = "nuclear_response_factorization"
-assumptions = ["operator basis beyond SI/SD reduction", "response decomposition by multipole/operator channel", "supplemental Mathematica package uses y=(qb/2)^2 and Exp[-2y] structure factors"]
-data_location = "supplemental/dmformfactor-prc.m"
-ingestion = "metadata_only"
+parameterisation = "anand_obdm"
+entry_count = 18
+response_families = ["Anand.OBDM"]
+model = "shell_model"
+method = "one_body_density_matrix"
+assumptions = ["T=abs(A/2-Z)", "b in fm from sqrt(41.467/(45 A^(-1/3)-25 A^(-2/3)))", "601 rows: density, L, tau, N', 2j', N, 2j"]
+data_location = "https://www.ocf.berkeley.edu/~nanand/software/dmformfactor/v6.zip · v6/dmformfactor-V6.m, default density matrices"
 
 [[nuclear.versions]]
 id = "nuclear_jcap_2013_02_004"
@@ -103,38 +100,177 @@ authors = ["A. L. Fitzpatrick", "W. C. Haxton", "E. Katz", "N. Lubbers", "Y. Xu"
 source = "JCAP.2013.02.004"
 doi = "10.1088/1475-7516/2013/02/004"
 year = 2013
-parameterisation = "literature_metadata_only"
-entry_count = 0
-response_families = ["nreft_operator_basis", "nuclear_response_taxonomy"]
-model = "galilean_invariant_nreft"
-method = "operator_basis_and_response_factorization"
-assumptions = ["non-relativistic operator basis up to O(q^2)", "nuclear responses tabulated in related follow-up/supplemental materials", "single-particle form factors of form exp(-y) p(y), y=(qb/2)^2"]
-data_location = "publication/main_text"
-ingestion = "metadata_only"
+parameterisation = "param_2y"
+entry_count = 42
+response_families = ["Delta", "SigmaPrimeDelta"]
+model = "shell_model"
+method = "tabulated_polynomial_coefficients"
+assumptions = ["F = 4π W/(2J+1)", "y=(qb/2)^2 with source-specific b", "mixed indices ordered SigmaPrime, Delta"]
+data_location = "arXiv:1203.3542v3 Appendix A.3, pp. 36-37, 39-40, 43-44; b from Sec. 3.3"
 
 [hadronic]
 data_file = "src/data/hadronic_data.toml"
-entry_count = 37
+entry_count = 53
+
+[hadronic.conventions]
+axial = "Table I [54,63]: phenomenological proton spin fractions; u/d exchange for neutrons. The independent neutron beta-decay measurement [62] is not a second determination of each flavor."
+axial_sm = "Relative neutral-current signs in a convention with twice the weak isospin; not fitted charges."
+vector_strange = "Table I and text following Eq. (10): average of [60,61], not a single lattice measurement."
+tensor = "Table I [65,66]: include the erratum to [66] and the updated strange inputs [61] for F2 and F3. A single strange charge applies to both nucleons."
+scalar_strange = "Table I [68-71] with the enlarged uncertainty described after Eq. (23)."
+heavy = "Derived for each nucleon as 2(1-fu-fd-fs)/27, Eq. (24) at t=0 and Dent D2. Table I [34,72] quotes 0.068(1); this is reference-only, not a separate prior."
+pion = "Table I [32,75] and Eq. (27): 0.315(14), 0.685(14) imply xi_ud=0.370(28). Use the same draw for Eq. (23), not the different 0.35(2) printed in Eq. (25)."
+
+[[hadronic.versions]]
+id = "pdg2018"
+authors = ["M. Tanabashi et al. (Particle Data Group)"]
+source = "PhysRevD.98.030001"
+doi = "10.1103/PhysRevD.98.030001"
+year = 2018
+entry_count = 2
+method = "review"
+assumptions = ["Neutron mean-square charge radius [54,58,59]", "Fpi = 92.28(9) MeV in the convention after Eq. (19)"]
+
+[[hadronic.versions]]
+id = "pdg2020"
+authors = ["P. A. Zyla et al. (Particle Data Group)"]
+source = "PTEP.2020.083C01"
+doi = "10.1093/ptep/ptaa104"
+year = 2020
+entry_count = 3
+method = "light_quark_masses"
+assumptions = ["MSbar at 2 GeV; retain upper PDG errors as symmetric widths; original lower errors u,d,s = 0.26,0.17,5 MeV"]
+
+[[hadronic.versions]]
+id = "codata_2014"
+authors = ["P. J. Mohr", "D. B. Newell", "B. N. Taylor"]
+source = "RevModPhys.88.035009"
+doi = "10.1103/RevModPhys.88.035009"
+year = 2016
+entry_count = 3
+method = "recommended_physical_constants"
+assumptions = ["Fixed nucleon masses in GeV", "neutron moment in nuclear magnetons"]
+
+[[hadronic.versions]]
+id = "proton_moment"
+authors = ["G. Schneider et al."]
+source = "Science.358.1081"
+doi = "10.1126/science.aan0207"
+year = 2017
+entry_count = 1
+method = "double_trap"
+assumptions = ["Subtract the unit Dirac moment"]
+
+[[hadronic.versions]]
+id = "proton_radius"
+authors = ["A. Antognini et al."]
+source = "Science.339.417"
+doi = "10.1126/science.1230016"
+year = 2013
+entry_count = 1
+method = "muonic_hydrogen"
+assumptions = ["Square of 0.84087(39) fm, rounded as in Table I"]
+
+[[hadronic.versions]]
+id = "axial_isovector"
+authors = ["B. Märkisch et al."]
+source = "PhysRevLett.122.242501"
+doi = "10.1103/PhysRevLett.122.242501"
+year = 2019
+entry_count = 1
+method = "neutron_beta_decay"
+assumptions = ["Positive magnitude"]
+
+[[hadronic.versions]]
+id = "axial_radius"
+authors = ["R. J. Hill", "P. Kammel", "W. J. Marciano", "A. Sirlin"]
+source = "RepProgPhys.81.096301"
+doi = "10.1088/1361-6633/aac190"
+year = 2018
+entry_count = 1
+method = "axial_radius_review"
+assumptions = ["Mean-square radius in fm^2"]
+
+[[hadronic.versions]]
+id = "tensor_charges"
+authors = ["R. Gupta et al."]
+source = "PhysRevD.98.091501"
+doi = "10.1103/PhysRevD.98.091501"
+year = 2018
+entry_count = 3
+method = "lattice_QCD"
+assumptions = ["F1,T at zero momentum"]
+
+[[hadronic.versions]]
+id = "tensor_normalizations"
+authors = ["M. Hoferichter", "B. Kubis", "J. Ruiz de Elvira", "P. Stoffer"]
+source = "PhysRevLett.122.122001"
+doi = "10.1103/PhysRevLett.122.122001"
+year = 2019
+entry_count = 4
+method = "dispersive"
+assumptions = ["Light F2,T and F3,T at zero momentum"]
+
+[[hadronic.versions]]
+id = "light_scalars"
+authors = ["M. Hoferichter", "J. Ruiz de Elvira", "B. Kubis", "U.-G. Meißner"]
+source = "PhysRevLett.115.092301"
+doi = "10.1103/PhysRevLett.115.092301"
+year = 2015
+entry_count = 4
+method = "Roy-Steiner"
+assumptions = ["Dimensionless mq times scalar density divided by mN; Table I factor of 10^-3 included"]
+
+[[hadronic.versions]]
+id = "scalar_slopes"
+authors = ["M. Hoferichter", "P. Klos", "J. Menéndez", "A. Schwenk"]
+source = "PhysRevD.94.063505"
+doi = "10.1103/PhysRevD.94.063505"
+year = 2016
+entry_count = 2
+method = "dispersive"
+assumptions = ["Eqs. (19),(23); derivatives with respect to invariant t in GeV^2"]
+
+[[hadronic.versions]]
+id = "pseudoscalar_prd90_015012"
+authors = ["K. R. Dienes", "J. Kumar", "B. Thomas", "D. Yaylali"]
+source = "PhysRevD.90.015012"
+doi = "10.1103/PhysRevD.90.015012"
+year = 2014
+entry_count = 8
+method = "pseudoscalar_quark_and_gluon_matrix_elements"
+assumptions = ["Zero momentum transfer", "individual marginal errors"]
+data_location = "Table II; gluon coefficients converted from MeV to GeV"
+
+[[hadronic.versions]]
+id = "pdg2024"
+authors = ["Particle Data Group"]
+source = "PhysRevD.110.030001"
+doi = "10.1103/PhysRevD.110.030001"
+year = 2024
+entry_count = 5
+method = "particle_masses"
+assumptions = ["Masses in GeV; charged and neutral pions, c and b running masses, direct top measurement"]
+
+[[hadronic.versions]]
+id = "codata_2022"
+authors = ["P. J. Mohr", "D. B. Newell", "B. N. Taylor", "E. Tiesinga"]
+source = "RevModPhys.97.025002"
+doi = "10.1103/RevModPhys.97.025002"
+year = 2025
+entry_count = 3
+method = "recommended_physical_constants"
+assumptions = ["atomic mass unit and electron mass in GeV", "hbarc in GeV fm"]
 
 [[hadronic.versions]]
 id = "hadronic_prd102_074018_2020"
-authors = ["M. Hoferichter", "P. Klos", "J. Menendez", "A. Schwenk"]
+authors = ["M. Hoferichter", "J. Menéndez", "A. Schwenk"]
 source = "PhysRevD.102.074018"
 doi = "10.1103/PhysRevD.102.074018"
 year = 2020
 entry_count = 12
 method = "tabulated_central_values_and_uncertainties"
 assumptions = ["coefficients used as direct inputs to matching/form-factor layers"]
-
-[[hadronic.versions]]
-id = "hadronic_unversioned_repository_entries"
-authors = ["unknown"]
-source = "unversioned_in_file"
-doi = "unknown"
-year = 0
-entry_count = 25
-method = "tabulated_central_values_and_uncertainties"
-assumptions = ["entries exist in file without explicit source/year tags"]
 
 [[hadronic.versions]]
 id = "hadronic_prd102_054517_2020"
@@ -150,7 +286,7 @@ ingestion = "metadata_only"
 
 [[hadronic.versions]]
 id = "hadronic_prl131_261902_2023"
-authors = ["RQCD Collaboration"]
+authors = ["A. Agadjanov et al."]
 source = "PhysRevLett.131.261902"
 doi = "10.1103/PhysRevLett.131.261902"
 year = 2023
@@ -163,3 +299,242 @@ ingestion = "metadata_only"
 [proposed_future_versions]
 template_required_fields = ["id", "source", "doi", "year", "model", "method", "assumptions", "data_location"]
 ingestion_policy = "add as new version entries without replacing existing versions"
+
+# Keys match the DOI strings in both data tables. Article numbers occupy pages.
+[bibliography]
+"10.1103/PhysRevD.102.074018" = '''@article{Hoferichter2020CEvNS,
+  author = {Hoferichter, M. and Menéndez, J. and Schwenk, A.},
+  title = {Coherent elastic neutrino-nucleus scattering: {EFT} analysis and nuclear responses},
+  journal = {Phys. Rev. D}, volume = {102}, pages = {074018}, year = {2020},
+  doi = {10.1103/PhysRevD.102.074018}
+}'''
+"10.1103/PhysRevD.99.055031" = '''@article{Hoferichter2019WIMP,
+  author = {Hoferichter, M. and Klos, P. and Menéndez, J. and Schwenk, A.},
+  title = {Nuclear structure factors for general spin-independent {WIMP}-nucleus scattering},
+  journal = {Phys. Rev. D}, volume = {99}, pages = {055031}, year = {2019},
+  doi = {10.1103/PhysRevD.99.055031}
+}'''
+"10.1103/PhysRevD.94.063505" = '''@article{Hoferichter2016WIMP,
+  author = {Hoferichter, M. and Klos, P. and Menéndez, J. and Schwenk, A.},
+  title = {Analysis strategies for general spin-independent {WIMP}-nucleus scattering},
+  journal = {Phys. Rev. D}, volume = {94}, pages = {063505}, year = {2016},
+  doi = {10.1103/PhysRevD.94.063505}
+}'''
+"10.1103/PhysRevD.88.083516" = '''@article{Klos2013,
+  author = {Klos, P. and Menéndez, J. and Gazit, D. and Schwenk, A.},
+  title = {Large-scale nuclear structure calculations for spin-dependent {WIMP} scattering with chiral effective field theory currents},
+  journal = {Phys. Rev. D}, volume = {88}, pages = {083516}, year = {2013},
+  doi = {10.1103/PhysRevD.88.083516}
+}'''
+"10.1103/PhysRevLett.128.072502" = '''@article{Hu2022,
+  author = {Hu, B. S. and Padua-Argüelles, J. and Leutheusser, S. and Miyagi, T. and Stroberg, S. R. and Holt, J. D.},
+  title = {Ab Initio Structure Factors for Spin-Dependent Dark Matter Direct Detection},
+  journal = {Phys. Rev. Lett.}, volume = {128}, pages = {072502}, year = {2022},
+  doi = {10.1103/PhysRevLett.128.072502}
+}'''
+"10.1103/PhysRevC.89.065501" = '''@article{Anand2014,
+  author = {Anand, N. and Fitzpatrick, A. L. and Haxton, W. C.},
+  title = {Weakly interacting massive particle-nucleus elastic scattering response},
+  journal = {Phys. Rev. C}, volume = {89}, pages = {065501}, year = {2014},
+  doi = {10.1103/PhysRevC.89.065501}
+}'''
+"10.1088/1475-7516/2013/02/004" = '''@article{Fitzpatrick2013,
+  author = {Fitzpatrick, A. L. and Haxton, W. and Katz, E. and Lubbers, N. and Xu, Y.},
+  title = {The effective field theory of dark matter direct detection},
+  journal = {J. Cosmol. Astropart. Phys.}, volume = {2013}, number = {02}, pages = {004}, year = {2013},
+  doi = {10.1088/1475-7516/2013/02/004}
+}'''
+"10.1103/PhysRevD.92.063515" = '''@article{Dent2015,
+  author = {Dent, J. B. and Krauss, L. M. and Newstead, J. L. and Sabharwal, S.},
+  title = {General analysis of direct dark matter detection: From microphysics to observational signatures},
+  journal = {Phys. Rev. D}, volume = {92}, pages = {063515}, year = {2015},
+  doi = {10.1103/PhysRevD.92.063515}
+}'''
+"10.1103/PhysRevD.90.015012" = '''@article{Dienes2014,
+  author = {Dienes, K. R. and Kumar, J. and Thomas, B. and Yaylali, D.},
+  title = {Overcoming velocity suppression in dark-matter direct-detection experiments},
+  journal = {Phys. Rev. D}, volume = {90}, pages = {015012}, year = {2014},
+  doi = {10.1103/PhysRevD.90.015012}
+}'''
+"10.1103/PhysRevD.102.054517" = '''@article{Alexandrou2020Charges,
+  author = {Alexandrou, C. and Bacchio, S. and Constantinou, M. and Finkenrath, J. and Hadjiyiannakou, K. and Jansen, K. and Koutsou, G. and Vaquero Aviles-Casco, A.},
+  title = {Nucleon axial, tensor, and scalar charges and $\sigma$-terms in lattice {QCD}},
+  journal = {Phys. Rev. D}, volume = {102}, pages = {054517}, year = {2020},
+  doi = {10.1103/PhysRevD.102.054517}
+}'''
+"10.1103/PhysRevLett.131.261902" = '''@article{Agadjanov2023,
+  author = {Agadjanov, A. and Djukanovic, D. and von Hippel, G. and Meyer, H. B. and Ottnad, K. and Wittig, H.},
+  title = {Nucleon Sigma Terms with $N_f=2+1$ Flavors of $O(a)$-Improved Wilson Fermions},
+  journal = {Phys. Rev. Lett.}, volume = {131}, pages = {261902}, year = {2023},
+  doi = {10.1103/PhysRevLett.131.261902}
+}'''
+"10.1103/RevModPhys.97.025002" = '''@article{CODATA2022,
+  author = {Mohr, P. J. and Newell, D. B. and Taylor, B. N. and Tiesinga, E.},
+  title = {{CODATA} recommended values of the fundamental physical constants: 2022},
+  journal = {Rev. Mod. Phys.}, volume = {97}, pages = {025002}, year = {2025},
+  doi = {10.1103/RevModPhys.97.025002}
+}'''
+"10.1093/ptep/ptaa104" = '''@article{PDG2020,
+  author = {Zyla, P. A. and others}, collaboration = {Particle Data Group},
+  title = {Review of Particle Physics},
+  journal = {Prog. Theor. Exp. Phys.}, volume = {2020}, pages = {083C01}, year = {2020},
+  doi = {10.1093/ptep/ptaa104}
+}'''
+"10.1103/PhysRevD.110.030001" = '''@article{PDG2024,
+  author = {Navas, S. and others}, collaboration = {Particle Data Group},
+  title = {Review of Particle Physics},
+  journal = {Phys. Rev. D}, volume = {110}, pages = {030001}, year = {2024},
+  doi = {10.1103/PhysRevD.110.030001}
+}'''
+
+# Hoferichter, Menéndez and Schwenk, Table I: [32-34] and [54-75].
+"10.1016/j.physletb.2015.05.041" = '''@article{Hoferichter2015Currents,
+  author = {Hoferichter, M. and Klos, P. and Schwenk, A.},
+  title = {Chiral power counting of one- and two-body currents in direct detection of dark matter},
+  journal = {Phys. Lett. B}, volume = {746}, pages = {410--416}, year = {2015},
+  doi = {10.1016/j.physletb.2015.05.041}
+}'''
+"10.1103/PhysRevLett.119.181803" = '''@article{Hoferichter2017Higgs,
+  author = {Hoferichter, M. and Klos, P. and Menéndez, J. and Schwenk, A.},
+  title = {Improved Limits for {Higgs}-Portal Dark Matter from {LHC} Searches},
+  journal = {Phys. Rev. Lett.}, volume = {119}, pages = {181803}, year = {2017},
+  doi = {10.1103/PhysRevLett.119.181803}
+}'''
+"10.1103/PhysRevD.98.030001" = '''@article{PDG2018,
+  author = {Tanabashi, M. and others}, collaboration = {Particle Data Group},
+  title = {Review of Particle Physics},
+  journal = {Phys. Rev. D}, volume = {98}, pages = {030001}, year = {2018},
+  doi = {10.1103/PhysRevD.98.030001}
+}'''
+"10.1126/science.aan0207" = '''@article{Schneider2017,
+  author = {Schneider, G. and others},
+  title = {Double-trap measurement of the proton magnetic moment at 0.3 parts per billion precision},
+  journal = {Science}, volume = {358}, pages = {1081--1084}, year = {2017},
+  doi = {10.1126/science.aan0207}
+}'''
+"10.1103/RevModPhys.88.035009" = '''@article{CODATA2014,
+  author = {Mohr, P. J. and Newell, D. B. and Taylor, B. N.},
+  title = {{CODATA} recommended values of the fundamental physical constants: 2014},
+  journal = {Rev. Mod. Phys.}, volume = {88}, pages = {035009}, year = {2016},
+  doi = {10.1103/RevModPhys.88.035009}
+}'''
+"10.1126/science.1230016" = '''@article{Antognini2013,
+  author = {Antognini, A. and others},
+  title = {Proton Structure from the Measurement of {2S-2P} Transition Frequencies of Muonic Hydrogen},
+  journal = {Science}, volume = {339}, pages = {417--420}, year = {2013},
+  doi = {10.1126/science.1230016}
+}'''
+"10.1103/PhysRevC.51.3363" = '''@article{Koester1995,
+  author = {Koester, L. and Waschkowski, W. and Mitsyna, L. V. and Samosvat, G. S. and Prokofevs, P. and Tambergs, J.},
+  title = {Neutron-electron scattering length and electric polarizability of the neutron derived from cross sections of bismuth and of lead and its isotopes},
+  journal = {Phys. Rev. C}, volume = {51}, pages = {3363}, year = {1995},
+  doi = {10.1103/PhysRevC.51.3363}
+}'''
+"10.1103/PhysRevC.56.2229" = '''@article{Kopecky1997,
+  author = {Kopecky, S. and Harvey, J. A. and Hill, N. W. and Krenn, M. and Pernicka, M. and Riehs, P. and Steiner, S.},
+  title = {Neutron charge radius determined from the energy dependence of the neutron transmission of liquid $^{208}$Pb and $^{209}$Bi},
+  journal = {Phys. Rev. C}, volume = {56}, pages = {2229}, year = {1997},
+  doi = {10.1103/PhysRevC.56.2229}
+}'''
+"10.1103/PhysRevLett.123.212001" = '''@article{Djukanovic2019,
+  author = {Djukanovic, D. and Ottnad, K. and Wilhelm, J. and Wittig, H.},
+  title = {Strange Electromagnetic Form Factors of the Nucleon with $N_f=2+1$ $O(a)$-Improved Wilson Fermions},
+  journal = {Phys. Rev. Lett.}, volume = {123}, pages = {212001}, year = {2019},
+  doi = {10.1103/PhysRevLett.123.212001}
+}'''
+"10.1103/PhysRevD.101.031501" = '''@article{Alexandrou2020Strange,
+  author = {Alexandrou, C. and Bacchio, S. and Constantinou, M. and Finkenrath, J. and Hadjiyiannakou, K. and Jansen, K. and Koutsou, G.},
+  title = {Nucleon strange electromagnetic form factors},
+  journal = {Phys. Rev. D}, volume = {101}, pages = {031501}, year = {2020},
+  doi = {10.1103/PhysRevD.101.031501}
+}'''
+"10.1103/PhysRevLett.122.242501" = '''@article{Maerkisch2019,
+  author = {Märkisch, B. and others},
+  title = {Measurement of the Weak Axial-Vector Coupling Constant in the Decay of Free Neutrons Using a Pulsed Cold Neutron Beam},
+  journal = {Phys. Rev. Lett.}, volume = {122}, pages = {242501}, year = {2019},
+  doi = {10.1103/PhysRevLett.122.242501}
+}'''
+"10.1103/PhysRevD.75.012007" = '''@article{HERMES2007,
+  author = {Airapetian, A. and others}, collaboration = {HERMES},
+  title = {Precise determination of the spin structure function $g_1$ of the proton, deuteron, and neutron},
+  journal = {Phys. Rev. D}, volume = {75}, pages = {012007}, year = {2007},
+  doi = {10.1103/PhysRevD.75.012007}
+}'''
+"10.1088/1361-6633/aac190" = '''@article{Hill2018,
+  author = {Hill, R. J. and Kammel, P. and Marciano, W. J. and Sirlin, A.},
+  title = {Nucleon axial radius and muonic hydrogen---a new analysis and review},
+  journal = {Rep. Prog. Phys.}, volume = {81}, pages = {096301}, year = {2018},
+  doi = {10.1088/1361-6633/aac190}
+}'''
+"10.1103/PhysRevD.98.091501" = '''@article{Gupta2018,
+  author = {Gupta, R. and Yoon, B. and Bhattacharya, T. and Cirigliano, V. and Jang, Y.-C. and Lin, H.-W.},
+  title = {Flavor diagonal tensor charges of the nucleon from $(2+1+1)$-flavor lattice {QCD}},
+  journal = {Phys. Rev. D}, volume = {98}, pages = {091501}, year = {2018},
+  doi = {10.1103/PhysRevD.98.091501}
+}'''
+"10.1103/PhysRevLett.122.122001" = '''@article{Hoferichter2019Tensor,
+  author = {Hoferichter, M. and Kubis, B. and Ruiz de Elvira, J. and Stoffer, P.},
+  title = {Nucleon Matrix Elements of the Antisymmetric Quark Tensor},
+  journal = {Phys. Rev. Lett.}, volume = {122}, pages = {122001}, year = {2019},
+  doi = {10.1103/PhysRevLett.122.122001}
+}'''
+"10.1103/PhysRevLett.124.199901" = '''@article{Hoferichter2020TensorErratum,
+  author = {Hoferichter, M. and Kubis, B. and Ruiz de Elvira, J. and Stoffer, P.},
+  title = {Erratum: Nucleon Matrix Elements of the Antisymmetric Quark Tensor [Phys. Rev. Lett. 122, 122001 (2019)]},
+  journal = {Phys. Rev. Lett.}, volume = {124}, pages = {199901}, year = {2020},
+  doi = {10.1103/PhysRevLett.124.199901}
+}'''
+"10.1103/PhysRevLett.115.092301" = '''@article{Hoferichter2015Sigma,
+  author = {Hoferichter, M. and Ruiz de Elvira, J. and Kubis, B. and Meißner, U.-G.},
+  title = {High-Precision Determination of the Pion-Nucleon $\sigma$ Term from {Roy-Steiner} Equations},
+  journal = {Phys. Rev. Lett.}, volume = {115}, pages = {092301}, year = {2015},
+  doi = {10.1103/PhysRevLett.115.092301}
+}'''
+"10.1103/PhysRevLett.116.172001" = '''@article{Durr2016,
+  author = {Dürr, S. and others}, collaboration = {BMW},
+  title = {Lattice Computation of the Nucleon Scalar Quark Contents at the Physical Point},
+  journal = {Phys. Rev. Lett.}, volume = {116}, pages = {172001}, year = {2016},
+  doi = {10.1103/PhysRevLett.116.172001}
+}'''
+"10.1103/PhysRevD.94.054503" = '''@article{Yang2016,
+  author = {Yang, Y.-B. and Alexandru, A. and Draper, T. and Liang, J. and Liu, K.-F.},
+  title = {$\pi N$ and strangeness sigma terms at the physical point with chiral fermions},
+  journal = {Phys. Rev. D}, volume = {94}, pages = {054503}, year = {2016},
+  doi = {10.1103/PhysRevD.94.054503}
+}'''
+"10.1103/PhysRevLett.116.252001" = '''@article{AbdelRehim2016,
+  author = {Abdel-Rehim, A. and Alexandrou, C. and Constantinou, M. and Hadjiyiannakou, K. and Jansen, K. and Kallidonis, Ch. and Koutsou, G. and Avilés-Casco, A. V.},
+  title = {Direct Evaluation of the Quark Content of Nucleons from Lattice {QCD} at the Physical Point},
+  journal = {Phys. Rev. Lett.}, volume = {116}, pages = {252001}, year = {2016},
+  doi = {10.1103/PhysRevLett.116.252001}
+}'''
+"10.1103/PhysRevD.93.094504" = '''@article{Bali2016,
+  author = {Bali, G. S. and Collins, S. and Richtmann, D. and Schäfer, A. and Söldner, W. and Sternbeck, A.},
+  title = {Direct determinations of the nucleon and pion $\sigma$ terms at nearly physical quark masses},
+  journal = {Phys. Rev. D}, volume = {93}, pages = {094504}, year = {2016},
+  doi = {10.1103/PhysRevD.93.094504}
+}'''
+"10.1103/PhysRevD.91.043505" = '''@article{HillSolon2015,
+  author = {Hill, R. J. and Solon, M. P.},
+  title = {Standard Model anatomy of {WIMP} dark matter direct detection. II. {QCD} analysis and hadronic matrix elements},
+  journal = {Phys. Rev. D}, volume = {91}, pages = {043505}, year = {2015},
+  doi = {10.1103/PhysRevD.91.043505}
+}'''
+"10.1007/JHEP06(2012)063" = '''@article{Hoferichter2012Scalar,
+  author = {Hoferichter, M. and Ditsche, C. and Kubis, B. and Meißner, U.-G.},
+  title = {Dispersive analysis of the scalar form factor of the nucleon},
+  journal = {J. High Energy Phys.}, volume = {2012}, number = {06}, pages = {063}, year = {2012},
+  doi = {10.1007/JHEP06(2012)063}
+}'''
+"10.1007/JHEP06(2012)043" = '''@article{Ditsche2012,
+  author = {Ditsche, C. and Hoferichter, M. and Kubis, B. and Meißner, U.-G.},
+  title = {{Roy-Steiner} equations for pion-nucleon scattering},
+  journal = {J. High Energy Phys.}, volume = {2012}, number = {06}, pages = {043}, year = {2012},
+  doi = {10.1007/JHEP06(2012)043}
+}'''
+"10.1103/PhysRevLett.117.082001" = '''@article{Fodor2016,
+  author = {Fodor, Z. and Hoelbling, C. and Krieg, S. and Lellouch, L. and Lippert, T. and Portelli, A. and Sastre, A. and Szabo, K. K. and Varnhorst, L.},
+  title = {Up and Down Quark Masses and Corrections to {Dashen's} Theorem from Lattice {QCD} and Quenched {QED}},
+  journal = {Phys. Rev. Lett.}, volume = {117}, pages = {082001}, year = {2016},
+  doi = {10.1103/PhysRevLett.117.082001}
+}'''

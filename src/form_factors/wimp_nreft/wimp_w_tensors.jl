@@ -1,112 +1,145 @@
+"""Reduced elastic nuclear response matrices in proton, neutron order."""
 module WIMPNuclearTensors
 
-using ..DataRegistryStore
-using ..NuclearResponses
-using ..RuntimeLogs
+using ..Nuclere: WIMPNREFTResponseMatrix
+using ..DataRegistry: get_isotope_info, list_responses, _parse_spin
+using ..NuclearResponse: _coherent_responses, _nucleon_pair
+using ..Assembly: POIMethod, build_priors, merge_bibliographies
+using ..RuntimeLogs: log_runtime!
 
-export w_tensors_at_q2
+export configure, w_tensors_at_q2
 
-const _CHANNELS = (
-    (name=:M, response_prefix="M", response_pm=true),
-    (name=:PhiPrimePrime, response_prefix="PhiPrimePrime", response_pm=true),
-    (name=:SigmaPrimeL1, response_prefix="SigmaPrime", L=1, response_pm=false),
-    (name=:SigmaPrimeL3, response_prefix="SigmaPrime", L=3, response_pm=false),
-    (name=:SigmaPrimePrimeL1, response_prefix="SigmaPrimePrime", L=1, response_pm=false),
-    (name=:SigmaPrimePrimeL3, response_prefix="SigmaPrimePrime", L=3, response_pm=false),
-)
-
-function _fail_with_runtime_log(message::String; context::NamedTuple=NamedTuple())
-    RuntimeLogs.log_runtime!(:error, message; context=context)
-    throw(DomainError(context, message))
+function _domain(value, message)
+    throw(DomainError(value, message))
 end
 
-function _validate_q2_fm2(q2_fm2::Real, isotope::String)
-    isfinite(q2_fm2) || _fail_with_runtime_log(
-        "Unphysical momentum transfer q2_fm2 for W tensors: value must be finite.";
-        context=(isotope=isotope, q2_fm2=q2_fm2)
-    )
-    q2_fm2 >= 0 || _fail_with_runtime_log(
-        "Unphysical momentum transfer q2_fm2 for W tensors: value must be non-negative.";
-        context=(isotope=isotope, q2_fm2=q2_fm2)
-    )
-    return nothing
-end
-
-function _validate_tensor_finite(tensor::NamedTuple, isotope::String, channel::Symbol, q2_fm2::Real)
-    values = (tensor.pp, tensor.pn, tensor.np, tensor.nn)
-    all(isfinite, values) || _fail_with_runtime_log(
-        "Non-finite value encountered in W tensor channel.";
-        context=(isotope=isotope, channel=channel, q2_fm2=q2_fm2)
-    )
-    return nothing
-end
-
-function _eval_response(isotope::String, key::Symbol, q2_fm2::Real)
-    dataset = DataRegistryStore.get_response_raw(isotope, key)
-    b = DataRegistryStore.get_isotope_raw(isotope).b
-    model = NuclearResponses.configure(; dataset=dataset, b=b)
-    return model.response(q2_fm2)(model.params)
-end
-
-function _maybe_eval_response(isotope::String, key::Symbol, q2_fm2::Real)
-    key in DataRegistryStore.list_responses(isotope) || return nothing
-    return _eval_response(isotope, key, q2_fm2)
-end
-
-function _approximate_cross(pp, nn)
-    s = sign(pp * nn)
-    return s * sqrt(abs(pp * nn))
-end
-
-function _warn_approximation(isotope::String, channel::Symbol, reason::String)
-    key = "w_tensor_approx:$isotope:$channel:$reason"
-    message = "Using approximated W-tensor cross terms for isotope '$isotope', channel '$channel': $reason"
-    RuntimeLogs.warn_once!(key, message; context=(isotope=isotope, channel=channel, reason=reason))
-end
-
-function _pm_channel_tensor(isotope::String, prefix::String, q2_fm2::Real)
-    plus = _eval_response(isotope, Symbol("$prefix.plus"), q2_fm2)
-    minus = _eval_response(isotope, Symbol("$prefix.minus"), q2_fm2)
-    pp = plus - minus
-    nn = plus + minus
-
-    pn_direct = _maybe_eval_response(isotope, Symbol("$prefix.pn"), q2_fm2)
-    np_direct = _maybe_eval_response(isotope, Symbol("$prefix.np"), q2_fm2)
-    if !isnothing(pn_direct) && !isnothing(np_direct)
-        return (pp=pp, pn=pn_direct, np=np_direct, nn=nn, source=:direct_mixed)
+function _sample(f, isotope, q2)
+    try
+        return f(q2)
+    catch err
+        err isa DomainError || rethrow()
+        message = "Rejected WIMP sample: $(err.msg)"
+        log_runtime!(:warn, message; context=(; isotope, q2, value=err.val))
+        @warn message isotope q2 value=err.val
+        return missing
     end
-
-    _warn_approximation(isotope, Symbol(prefix), "mixed pn/np not available; geometric-mean approximation used")
-    pn = _approximate_cross(pp, nn)
-    np = pn
-    return (pp=pp, pn=pn, np=np, nn=nn, source=:pm_with_approx_mixed)
 end
 
-function _single_nucleon_channel_tensor(isotope::String, prefix::String, L::Int, q2_fm2::Real)
-    p = _eval_response(isotope, Symbol("$prefix.p.L$L"), q2_fm2)
-    n = _eval_response(isotope, Symbol("$prefix.n.L$L"), q2_fm2)
-    _warn_approximation(isotope, Symbol("$(prefix)L$L"), "constructed bilinears from single-nucleon responses")
-    return (pp=p * p, pn=p * n, np=n * p, nn=n * n, source=:single_nucleon_reconstruction)
+function _check_q2(q2::Real)
+    isfinite(q2) && q2 >= 0 || _domain(q2, "Unphysical momentum transfer q2_fm2: expected finite q² ≥ 0")
 end
 
-"""
-    w_tensors_at_q2(isotope::String, q2_fm2::Real) -> NamedTuple
+function _target(isotope)
+    info = get_isotope_info(isotope)
+    J = info.J isa AbstractString ? first(_parse_spin(info.J)) : info.J
+    J isa Real && isfinite(J) && J >= 0 && isinteger(2J) || error("Invalid spin for $isotope")
+    return merge(info, (; J))
+end
 
-Return base nuclear W tensors (independent of WIMP couplings) for the six supported channels.
-Each channel contains `(pp, pn, np, nn)` nucleon-index bilinears.
-"""
-function w_tensors_at_q2(isotope::String, q2_fm2::Real)
-    _validate_q2_fm2(q2_fm2, isotope)
-    RuntimeLogs.log_activity!("Building base W tensors"; context=(isotope=isotope, q2_fm2=q2_fm2))
-    channels = Pair{Symbol,NamedTuple}[]
-    for channel in _CHANNELS
-        tensor = channel.response_pm ?
-            _pm_channel_tensor(isotope, channel.response_prefix, q2_fm2) :
-            _single_nucleon_channel_tensor(isotope, channel.response_prefix, channel.L, q2_fm2)
-        _validate_tensor_finite(tensor, isotope, channel.name, q2_fm2)
-        push!(channels, channel.name => tensor)
+const _requirements = (
+    M=(1,5,8,11,17), PhiPrimePrime=(3,12,15), SigmaPrime=(3,4,7,9,12,14,15,18),
+    SigmaPrimePrime=(4,6,10,12,13,18), Delta=(5,8,17), PhiTildePrime=(12,13))
+
+function _selection(isotope, J, prescription; warn=true)
+    prescription in (:auto,:fitzpatrick,:hoferichter) ||
+        throw(ArgumentError("Expected :auto, :fitzpatrick or :hoferichter, got $prescription"))
+    tags = Set(r.tag for r in list_responses(isotope))
+    density = "Anand.OBDM"
+    found = "$isotope.$density" in tags
+    if prescription == :auto
+        prescription = found ? :fitzpatrick : :hoferichter
+        if !found && warn
+            @warn "$isotope: Anand.OBDM unavailable; using :hoferichter for all WIMP responses"
+        end
     end
-    return NamedTuple(channels)
+    missing = Dict{Symbol,String}()
+    if prescription == :fitzpatrick
+        found || (missing[:OBDM] = density)
+        return (; prescription, tags=[density], missing)
+    end
+    selected = String[]
+    for channel in (:M,:PhiPrimePrime,:SigmaPrime,:SigmaPrimePrime)
+        group = channel in (:M,:PhiPrimePrime) ? ["$channel.plus","$channel.minus"] :
+            ["$channel.$n.L$L" for L in 1:2:Int(2J) for n in ("p","n")]
+        absent = filter(tag -> "$isotope.$tag" ∉ tags, group)
+        isempty(absent) ? append!(selected,group) : (missing[channel] = join(absent,", "))
+    end
+    J > 0 && (missing[:Delta] = "Delta (and DeltaSigmaPrime for O4-O5/O8-O9)")
+    J >= 1 && (missing[:PhiTildePrime] = "PhiTildePrime")
+    return (; prescription, tags=selected, missing)
 end
+
+_needs(i, channel) = channel == :OBDM || i in _requirements[channel]
+
+function _require(isotope, selection, ops)
+    for (channel, tag) in selection.missing
+        affected = filter(i -> _needs(i,channel),ops)
+        isempty(affected) && continue
+        labels = join(("O$i" for i in affected),", ")
+        error("$isotope :$(selection.prescription): unavailable $tag required by $labels")
+    end
+end
+
+function _configure(isotope, J, selection)
+    tags = selection.tags
+    nuc = _coherent_responses(isotope, tags)
+    methods = NamedTuple{Tuple(Symbol.(tags))}(nuc.methods)
+    scale = (2J + 1) / (4π)
+    function at(q2, inputs)
+        _check_q2(q2)
+        if selection.prescription == :fitzpatrick
+            return only(methods)(q2, inputs)
+        end
+        response(tag) = methods[Symbol(tag)](q2, inputs)
+        pair(tag) = collect(_nucleon_pair(methods[Symbol(tag, ".plus")],
+            methods[Symbol(tag, ".minus")], q2, inputs))
+        W = (;)
+        if !haskey(selection.missing,:M)
+            M = pair("M")
+            W = (; M=scale * (M*M'))
+        end
+        if !haskey(selection.missing,:PhiPrimePrime)
+            P = pair("PhiPrimePrime")
+            W = merge(W,(PhiPrimePrime=scale * (P*P'),))
+            haskey(W,:M) && (W = merge(W,(PhiPrimePrimeM=scale * (P*M'),)))
+        end
+        if J > 0
+            function spin(tag)
+                # The tabulated spin amplitudes contain half the standard operator.
+                return sum(1:2:Int(2J)) do L
+                    v = [response("$tag.p.L$L"), response("$tag.n.L$L")]
+                    4 * (v*v')
+                end
+            end
+            for channel in (:SigmaPrime,:SigmaPrimePrime)
+                haskey(selection.missing,channel) && continue
+                W = merge(W,NamedTuple{(channel,)}((spin(channel),)))
+            end
+        end
+        return W
+    end
+    function checked(q2, inputs)
+        W = at(q2, inputs)
+        all(A -> all(isfinite, A), W) || _domain(q2, "Non-finite nuclear response for $isotope")
+        return W
+    end
+    evaluate(q2, inputs) = broadcast(t -> _sample(x -> checked(x, inputs), isotope, t), q2)
+    priors = build_priors(nuc.params, nuc.errors)
+    method = POIMethod(evaluate, nuc.errors, NamedTuple{keys(priors)}(nuc.params);
+                       curried=true, allowed=keys(nuc.params))
+    bibs = merge_bibliographies([d.bib for d in nuc.data])
+    return WIMPNREFTResponseMatrix(nuc.data, nuc.params, priors, bibs, method, collect(Symbol, keys(priors)))
+end
+
+"""Configure the available nuclear W channels without WIMP kinematics or couplings."""
+function configure(isotope::String; prescription=:auto)
+    J = _target(isotope).J
+    selection = _selection(isotope,J,prescription)
+    if isempty(selection.tags) || haskey(selection.missing,:OBDM)
+        _require(isotope,selection,1:15)
+    end
+    return _configure(isotope,J,selection)
+end
+w_tensors_at_q2(isotope::String, q2; kwargs...) = configure(isotope; kwargs...).method(q2)((;))
 
 end # module WIMPNuclearTensors

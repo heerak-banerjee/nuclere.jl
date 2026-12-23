@@ -1,198 +1,80 @@
-"""
-    charge_form_factor.jl
-
-Nuclear charge form factor F_ch(q²) for nuclere.jl.
-
-Implements:
-
-    Fch(q²) = 1/Z * [ (1 + <r_E^2>_p * t/6) F_M^p(q²)
-                      + (<r_E^2>_n * t/6)   F_M^n(q²)
-                      - (1 + 2 κ_p) * t/(4 m_N^2) * F_{Φ''}^p(q²)
-                      -                t/(4 m_N^2) * F_{Φ''}^n(q²) ]
-
-with t = -q².
-
-Conventions / data mapping:
-  * `nuclear_data.toml` stores `M` and `PhiPrimePrime` in the isospin ± basis.
-  * We convert to proton/neutron basis:
-      F^p = (F^+ + F^-)/2,
-      F^n = (F^+ - F^-)/2.
-
-Registry keys used:
-  * Nuclear responses: `Symbol("M.plus")`, `Symbol("M.minus")`,
-    `Symbol("PhiPrimePrime.plus")`, `Symbol("PhiPrimePrime.minus")`.
-  * Hadronic inputs from hadronic_data.toml:
-      radii.proton/neutron  -> <r_E^2>_{p,n}
-      magnetic_moments.proton -> κ_p
-      masses.nucleon.{proton,neutron} -> m_N (averaged), converted to fm⁻¹.
-
-Modeling notes:
-  * Use the overload with explicit hadronic inputs when those values are
-    treated as free parameters.
-  * This module does not rely on mutable global overrides.
-
-Units (all dimensionful inputs/outputs):
-  * `q2_fm2` : fm⁻² (NOT GeV²; convert via `q2_fm = (q_GeV * 5.0677)^2`)
-  * `mN` : fm⁻¹
-  * `r2Ep`, `r2En` : fm²
-  * `κp` : dimensionless
-"""
-
+"""Nuclear electric charge amplitude, normalized to unity at zero momentum."""
 module ChargeFormFactor
 
-using ..NuclearResponses
-using ..DataRegistryStore
-using ..FormFactorInputs
+using ..Nuclere: CEvNSChargeFormFactor, HadronicMatching, MatchMaker, Data
+using ..DataRegistry: get_isotope_info, get_hadronic_data
+using ..Matchmakers: _nucleon_inputs, _match, _names, _reset_params
+using ..NuclearResponse: _coherent_responses, _nucleon_pair
+using ..Assembly: POIMethod, build_priors, merge_bibliographies
 
-export charge_form_factor,
-       charge_inputs
+export configure, ChargeMatching, ProtonRadius
 
-# ============================================================
-# Internal helpers
-# ============================================================
+const ChargeMatching = HadronicMatching{:charge}
 
-const _GEV_TO_FM_INV = 5.067730716156395  # 1 GeV = 5.0677... fm^{-1}
-
-_resp(sym::AbstractString) = Symbol(sym)
-
-function _nominal_response(isotope::String, response::Symbol, q2_fm2)
-    dataset = DataRegistryStore.get_response_raw(isotope, response)
-    b = DataRegistryStore.get_isotope_raw(isotope).b
-    model = NuclearResponses.configure(; dataset=dataset, b=b)
-    return model.response(q2_fm2)(model.params)
+"""Match the proton rms charge radius `rp` (fm) to `r2Ep` (fm²)."""
+function ProtonRadius()
+    radius = get_hadronic_data(_TAGS.r2Ep)
+    rp = sqrt(radius.params.value)
+    uncertainty = get(radius.errors, :error, nothing)
+    err = isnothing(uncertainty) ? nothing : uncertainty / (2rp)
+    return ChargeMatching((:rp,), p -> (r2Ep=p.rp^2,), (:r2Ep,),
+                          (; rp), (rp=err,), radius.bib, Data[radius])
 end
 
-"""Convert isospin ± responses to proton/neutron basis."""
-_pn_from_pm(Fplus, Fminus) = (0.5 .* (Fplus .+ Fminus), 0.5 .* (Fplus .- Fminus))
+const _TAGS = (r2Ep="radii.proton", r2En="radii.neutron",
+               kappa_p="magnetic_moments.proton", kappa_n="magnetic_moments.neutron")
 
-function _had_coeff_err(path::Symbol...; index::Int = 1)
-    term = DataRegistryStore.get_term_raw(path...; index=index)
-    coeff = term.coeff
-    err = haskey(term, :err) ? term.err : nothing
-    return coeff, err
+function _charge(q2, Z, methods, nuclear, p, hbarc)
+    Mplus, Mminus, Pplus, Pminus = methods
+    Mp, Mn = _nucleon_pair(Mplus, Mminus, q2, nuclear)
+    Pp, Pn = _nucleon_pair(Pplus, Pminus, q2, nuclear)
+    t = -q2
+    recoil = t * (hbarc / p.mN)^2 / 4
+    electric = (1 + p.r2Ep*t/6 + recoil/2)*Mp + p.r2En*t/6*Mn
+    spin_orbit = (1 + 2 * p.kappa_p)*Pp + 2 * p.kappa_n*Pn
+    return (electric - recoil*spin_orbit) / Z
 end
-
-function _mN_fm_inv()
-    mp, _ = _had_coeff_err(:masses, :nucleon, :proton)
-    mn, _ = _had_coeff_err(:masses, :nucleon, :neutron)
-    mN_GeV = 0.5 * (mp + mn)
-    return mN_GeV * _GEV_TO_FM_INV
-end
-
-# ============================================================
-# Public: hadronic inputs (+ errors)
-# ============================================================
 
 """
-    charge_inputs(; with_errors=false)
-
-Return hadronic inputs used by `charge_form_factor`.
-
-If `with_errors=true`, each entry is `(value, err)` where `err` is taken from
-`hadronic_data.toml` if present.
-
-Units/conventions:
-  * `mN` is returned in fm⁻¹.
-  * radii are in fm².
-  * κ values are dimensionless.
+Build `method(q2)(poi)` for q² in fm⁻², radii squared in fm² and `mN` in GeV.
+Use `matchmaker=ProtonRadius()` or match any subset of `r2Ep`, `r2En`,
+`kappa_p`, `kappa_n` with `rules(inputs)` or `rules(q2, inputs)`.
 """
-function charge_inputs(; with_errors::Bool = false)
-
-    r2Ep, er2Ep = _had_coeff_err(:radii, :proton)
-    r2En, er2En = _had_coeff_err(:radii, :neutron)
-
-    κp, eκp = _had_coeff_err(:magnetic_moments, :proton)
-
-    mN = _mN_fm_inv()
-
-    if with_errors
-        return (
-            mN  = (value = mN,  err = nothing),
-            r2Ep = (value = r2Ep, err = er2Ep),
-            r2En = (value = r2En, err = er2En),
-            κp  = (value = κp,  err = eκp)
-        )
+function configure(isotope::String; matchmaker::Union{Nothing,MatchMaker}=nothing)
+    Z = get_isotope_info(isotope).Z
+    iszero(Z) && error("Charge form factor undefined for $isotope (Z = 0)")
+    had = _nucleon_inputs(_TAGS)
+    nuc = _coherent_responses(isotope, ("M.plus", "M.minus", "PhiPrimePrime.plus", "PhiPrimePrime.minus"))
+    data = vcat(had.data, nuc.data)
+    params = merge(had.params, nuc.params)
+    errors = merge(had.errors, nuc.errors)
+    bibs = [d.bib for d in data]
+    if !isnothing(matchmaker)
+        issubset(_names(matchmaker.target), keys(_TAGS)) ||
+            throw(ArgumentError("Charge matching must target electric radii or magnetic moments"))
+        params, errors = _reset_params(matchmaker, params, errors)
+        push!(bibs, matchmaker.bib)
+        if matchmaker isa ChargeMatching
+            for d in matchmaker.data
+                any(existing -> existing.tag == d.tag, data) && continue
+                push!(data, d)
+                push!(bibs, d.bib)
+            end
+        end
     end
-
-    return (mN=mN, r2Ep=r2Ep, r2En=r2En, κp=κp)
-end
-
-# ============================================================
-# Core implementation
-# ============================================================
-
-"""Internal pure core for Fch(q²) with explicit hadronic inputs."""
-function _charge_form_factor_core(
-    isotope::String,
-    q2_fm2;
-    mN = _mN_fm_inv(),
-    r2Ep = charge_inputs().r2Ep,
-    r2En = charge_inputs().r2En,
-    κp = charge_inputs().κp,
-    response = symbol -> _nominal_response(isotope, symbol, q2_fm2),
-    iso = DataRegistryStore.get_isotope_raw(isotope)
-)
-    Z = iso.Z
-
-    Z == 0 && error("Charge form factor undefined for Z = 0 (isotope '$isotope').")
-
-    # Responses from TOML (isospin +/-), then convert to p/n via Eq. (44)
-    FM_plus  = response(_resp("M.plus"))
-    FM_minus = response(_resp("M.minus"))
-    FMp, FMn = _pn_from_pm(FM_plus, FM_minus)
-
-    FPhi_plus  = response(_resp("PhiPrimePrime.plus"))
-    FPhi_minus = response(_resp("PhiPrimePrime.minus"))
-    FPhip, FPhin = _pn_from_pm(FPhi_plus, FPhi_minus)
-
-    t = -q2_fm2
-
-    # Expression as provided by user
-    num =
-        (1 .+ r2Ep .* t ./ 6) .* FMp .+
-        (r2En .* t ./ 6) .* FMn .-
-        ((1 .+ 2κp) .* t ./ (4mN^2)) .* FPhip .-
-        (t ./ (4mN^2)) .* FPhin
-
-    return num ./ Z
-end
-
-function configure(isotope::String)
-    hadronic = FormFactorInputs.inputs(charge_inputs(; with_errors=true))
-    nuclear = FormFactorInputs.responses(isotope, Symbol.(
-        ("M.plus", "M.minus", "PhiPrimePrime.plus", "PhiPrimePrime.minus")))
-    iso = DataRegistryStore.get_isotope_raw(isotope)
-    return (
-        params=merge(hadronic.params, nuclear.params),
-        priors=merge(hadronic.priors, nuclear.priors),
-        response=q2_fm2 -> params -> _charge_form_factor_core(
-            isotope, q2_fm2; mN=params.mN, r2Ep=params.r2Ep, r2En=params.r2En,
-            κp=params.κp, response=nuclear.response(q2_fm2)(params), iso=iso),
-    )
-end
-
-"""
-    charge_form_factor(isotope, q2_fm2; mN, r2Ep, r2En, κp)
-
-Compute the nuclear charge form factor Fch(q²). Hadronic inputs default to the
-loaded `hadronic_data.toml` values, and can be overridden explicitly (e.g. as
-BAT.jl nuisance parameters).
-
-Arguments:
-  * `isotope::String`
-  * `q2_fm2` :: Real or AbstractArray (fm⁻²)
-
-Returns the same shape as `q2_fm2`.
-"""
-function charge_form_factor(
-    isotope::String,
-    q2_fm2;
-    mN::Real = _mN_fm_inv(),
-    r2Ep::Real = charge_inputs().r2Ep,
-    r2En::Real = charge_inputs().r2En,
-    κp::Real = charge_inputs().κp,
-)
-    return _charge_form_factor_core(isotope, q2_fm2; mN=mN, r2Ep=r2Ep, r2En=r2En, κp=κp)
+    priors = build_priors(params, errors)
+    function evaluate(q2, inputs)
+        p = merge(params, inputs)
+        nuclear = NamedTuple{filter(k -> haskey(nuc.params, k), keys(inputs))}(inputs)
+        matched = isnothing(matchmaker) ? nothing : _match(matchmaker, p)
+        function at(t)
+            inputs = isnothing(matched) ? p : merge(p, matched(t))
+            return _charge(t, Z, nuc.methods, nuclear, inputs, had.hbarc)
+        end
+        return at.(q2)
+    end
+    method = POIMethod(evaluate, errors, NamedTuple{keys(priors)}(params); curried=true)
+    return CEvNSChargeFormFactor(data, params, priors, merge_bibliographies(bibs), method, collect(Symbol, keys(priors)))
 end
 
 end # module ChargeFormFactor

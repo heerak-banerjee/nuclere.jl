@@ -1,85 +1,63 @@
-@testset "database sanity" begin
-    nuclear_path = joinpath(@__DIR__, "../src/data/nuclear_data.toml")
-    hadronic_path = joinpath(@__DIR__, "../src/data/hadronic_data.toml")
-    catalog_path = joinpath(@__DIR__, "../src/data/data_versions_catalog.toml")
-
-    nuclear = TOML.parsefile(nuclear_path)
-    hadronic = TOML.parsefile(hadronic_path)
-    catalog = TOML.parsefile(catalog_path)
-
-    @test haskey(catalog, "nuclear")
-    @test haskey(catalog, "hadronic")
-
-    isotope_keys = [k for k in keys(nuclear) if !occursin(".", k)]
-    response_keys = [k for k in keys(nuclear) if occursin(".", k)]
-
-    @test !isempty(isotope_keys)
-    @test !isempty(response_keys)
-
-    for key in isotope_keys
-        block = nuclear[key]
-        @test haskey(block, "A")
-        @test haskey(block, "Z")
-        @test haskey(block, "J")
-        @test haskey(block, "M")
-        @test haskey(block, "b")
+@testset "Database and catalog integrity" begin
+    catalog = DataRegistry.get_data_versions()
+    refs = catalog["bibliography"]
+    @test allunique(lowercase.(collect(keys(refs))))
+    @test allunique(first(split(record, ',')) for record in values(refs))
+    for (doi, record) in refs
+        @test startswith(doi, "10.") && occursin("doi = {$doi}", record)
+        @test startswith(record, "@article{") && endswith(record, "}")
+        @test all(field -> occursin("$field = {", record),
+                  ("author", "title", "journal", "year", "volume", "pages"))
     end
 
-    uncited_nuclear = String[]
-    for key in response_keys
-        block = nuclear[key]
-        @test haskey(block, "parameterisation")
-        @test haskey(block, "terms")
-        if !haskey(block, "source") || !haskey(block, "year")
-            push!(uncited_nuclear, key)
+    table(label) = TOML.parsefile(joinpath(@__DIR__, "..", catalog[label]["data_file"]))
+    nuclear = table("nuclear")
+    nuclear_dois = String[]
+    for (key, block) in nuclear
+        if occursin('.', key)
+            @test !isempty(block["parameterisation"]) && !isempty(block["terms"])
+            push!(nuclear_dois, block["doi"])
+        else
+            @test all(k -> haskey(block, k), ("A", "Z", "J", "M", "b"))
         end
     end
-    @test isempty(uncited_nuclear)
+    @test length(nuclear) - length(nuclear_dois) == catalog["nuclear"]["isotope_count"] > 0
+    @test length(nuclear_dois) == catalog["nuclear"]["response_entry_count"] > 0
 
-    uncited_hadronic = String[]
-    function scan_hadronic(obj, path::Vector{String})
-        if obj isa Dict
-            if haskey(obj, "terms")
-                has_source = haskey(obj, "source")
-                has_year = haskey(obj, "year")
-                if !(has_source && has_year)
-                    push!(uncited_hadronic, join(path, "."))
-                end
+    hadronic_dois = String[]
+    function scan_hadronic(obj, path)
+        if !haskey(obj, "doi")
+            for (name, child) in obj
+                scan_hadronic(child, isempty(path) ? name : "$path.$name")
             end
-            for (k, v) in obj
-                if v isa Dict
-                    scan_hadronic(v, vcat(path, [String(k)]))
-                end
-            end
+            return
         end
+        sources = [obj["doi"]; get(obj, "references", String[])]
+        @test all(doi -> haskey(refs, doi), sources)
+        data = DataRegistry.get_hadronic_data(path)
+        @test split(data.bib, '\n') == sources
+        if startswith(path, "derived.")
+            @test isempty(data.params) && !haskey(obj, "coeff")
+            return
+        end
+        push!(hadronic_dois, obj["doi"])
+        @test !isempty(obj["units"]) && isfinite(obj["coeff"])
+        @test data.params.value == obj["coeff"]
+        @test get(data.errors, :error, nothing) == get(obj, "err", nothing)
+        @test 0 <= get(obj, "err", 0) < Inf
     end
-    scan_hadronic(hadronic, String[])
+    scan_hadronic(table("hadronic"), "")
+    @test length(hadronic_dois) == catalog["hadronic"]["entry_count"] > 0
 
-    if !isempty(uncited_hadronic)
-        @warn "Uncited hadronic entries found (missing source/year)." count=length(uncited_hadronic) entries=uncited_hadronic
-    end
-
-    @test haskey(catalog["nuclear"], "versions")
-    @test haskey(catalog["hadronic"], "versions")
-
-    function check_version_block(blocks, label)
+    for (label, dois) in (("nuclear", nuclear_dois), ("hadronic", hadronic_dois))
+        blocks = catalog[label]["versions"]
+        @test allunique(v["id"] for v in blocks)
+        @test allunique(v["doi"] for v in blocks)
+        @test issubset(dois, [v["doi"] for v in blocks])
         for v in blocks
-            @test haskey(v, "id")
-            @test haskey(v, "authors")
-            @test haskey(v, "source")
-            @test haskey(v, "doi")
-            @test haskey(v, "year")
-            @test haskey(v, "method")
-            @test haskey(v, "assumptions")
-            @test v["year"] isa Integer
-            @test v["authors"] isa Vector
-
-            if v["doi"] == "unknown" || v["year"] == 0
-                @warn "Catalog version has incomplete citation metadata." dataset=label id=v["id"] source=v["source"] doi=v["doi"] year=v["year"]
-            end
+            @test all(k -> !isempty(v[k]), ("id", "authors", "source", "method", "assumptions"))
+            @test occursin("year = {$(v["year"])}", refs[v["doi"]])
+            @test count(==(v["doi"]), dois) == v["entry_count"]
         end
     end
-
-    check_version_block(catalog["nuclear"]["versions"], "nuclear")
-    check_version_block(catalog["hadronic"]["versions"], "hadronic")
 end

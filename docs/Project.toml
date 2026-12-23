@@ -1,12 +1,10 @@
 [deps]
-DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
-Literate = "98b081ad-f1c9-55d3-8b20-4c87d4299306"
-LiveServer = "16fef848-5104-11e9-1b77-fb7a48bbb589"
+ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
 Nuclere = "c148d3bd-34df-4d3c-8aae-130bd9895193"
 
 [compat]
-DocStringExtensions = "0.9"
 Documenter = "1"
-Literate = "2"
-LiveServer = "1"
+ForwardDiff = "0.10"
+JSON = "0.21, 1"

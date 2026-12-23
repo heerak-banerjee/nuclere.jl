@@ -2,17 +2,17 @@ name: Docs
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
   workflow_run:
     workflows: ["CI"]
     types: [completed]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: docs-${{ github.event.pull_request.number || github.event.workflow_run.head_sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -20,20 +20,15 @@ jobs:
     name: Build docs
     runs-on: ubuntu-latest
     if: >
-      github.event_name == 'workflow_dispatch' ||
+      github.event_name != 'workflow_run' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_branch == 'main')
     steps:
-      - name: Checkout (workflow_run)
-        if: github.event_name == 'workflow_run'
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-
-      - name: Checkout (manual)
-        if: github.event_name == 'workflow_dispatch'
-        uses: actions/checkout@v4
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
 
       - uses: julia-actions/setup-julia@v2
         with:
@@ -41,16 +36,16 @@ jobs:
 
       - uses: julia-actions/cache@v2
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
       - name: Instantiate docs environment
         run: julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
 
       - name: Build documentation
+        env:
+          DOCS_REF: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: julia --project=docs docs/make.jl
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs/build
@@ -58,14 +53,15 @@ jobs:
   deploy-pages:
     name: Deploy to GitHub Pages
     needs: build-docs
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        continue-on-error: true
-        uses: actions/deploy-pages@v4
-      - id: deployment_retry
-        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
