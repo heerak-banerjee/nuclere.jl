@@ -491,36 +491,6 @@ println(Bibliography.format_bibliography(ff.bibs, :bibtex))
 
 Unknown DOIs raise `KeyError` rather than producing placeholder citations.
 
-## References
-
-- **CEvNS Theory**: 
-  - Anand et al. (2014) [arXiv:1405.5908](https://arxiv.org/abs/1405.5908) - CEvNS form factors
-  - Hoferichter et al. (2016) [arXiv:1605.08043](https://arxiv.org/abs/1605.08043) - Response functions
-
-- **WIMP NREFT**:
-  - Fitzpatrick et al. (2013) [arXiv:1203.3542](https://arxiv.org/abs/1203.3542) - NREFT formalism
-  - Anand et al. (2014) [arXiv:1308.6288](https://arxiv.org/abs/1308.6288) - Response matrices
-  - Hoferichter et al. (2015) [arXiv:1507.08928](https://arxiv.org/abs/1507.08928) - Updated responses
-  - Hoferichter et al. (2015) [PRD 99, 055031](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.99.055031) - EFT mapping
-
-- **Hadronic Matrix Elements**:
-  - Extracted from nucleon structure data and lattice QCD
-
-## Contributing
-
-Contributions are welcome. To add new features:
-
-1. **Custom Matching Prescriptions**: Construct a `MatchMaker` and pass it to the channel's `configure` method.
-2. **New Form Factor Types**: Implement `FormFactor` and add a channel module in `src/form_factors/`.
-3. **Additional Nuclear Data**: Add cited entries to `src/data/nuclear_data.toml` and update the catalog.
-
-See documentation for extension patterns and testing requirements.
-
 ## License
 
 MIT License
-
-## Authors
-
-- Heerak Banerjee
-- With contributions from Copilot (Copilot-assisted development)
