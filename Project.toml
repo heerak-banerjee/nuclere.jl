@@ -1,7 +1,7 @@
 name = "Nuclere"
 uuid = "c148d3bd-34df-4d3c-8aae-130bd9895193"
 license = "MIT"
-version = "0.1.0"
+version = "0.0.1"
 authors = ["Heerak Banerjee"]
 
 [deps]
